@@ -31,3 +31,26 @@ def test_emwave_field_point_shapes_and_transverse():
     p_b = wave.field_point(zq, 0.0, which="B")
     assert abs((p_e - axes.c2p(0, 0, zq))[0]) > 0.5   # E displaced in x
     assert abs((p_b - axes.c2p(0, 0, zq))[1]) > 0.5   # B displaced in y
+
+
+from manim import NumberPlane
+from shared import optics
+from shared.em import CovarianceCloud
+
+
+def test_covariance_cloud_counts_and_ellipse():
+    plane = NumberPlane()
+    J = optics.jones_to_coherence(np.array([1.0, 1.0j], dtype=complex) / np.sqrt(2))
+    cloud = CovarianceCloud.from_coherence(plane, J, n=250)
+    assert len(cloud.scatter) == 250
+    assert cloud.ellipse is not None
+
+
+def test_covariance_cloud_linear_ellipse_is_thin():
+    plane = NumberPlane()
+    J = optics.jones_to_coherence(np.array([1.0, 0.0], dtype=complex))
+    cloud = CovarianceCloud.from_coherence(plane, J, n=100)
+    # Ellipse bounding box should be much wider than tall for horizontal linear.
+    w = cloud.ellipse.width
+    h = cloud.ellipse.height
+    assert w > 5 * max(h, 1e-6)
