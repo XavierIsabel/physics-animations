@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "manim>=0.19.1",
+    "numpy>=1.26",
 ]
 
 [build-system]
@@ -17,3 +18,9 @@ build-backend = "hatchling.build"
 # is invoked from.
 [tool.hatch.build.targets.wheel]
 packages = ["shared"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
