@@ -71,9 +71,12 @@ def polarization_ellipse(J) -> dict:
 
 
 def covariance_ellipse(J) -> dict:
-    """1-sigma covariance ellipse of the transverse field, from the FULL
-    covariance 0.5*Re(J). Unlike polarization_ellipse (dominant/polarized part
-    only), this always matches the scatter cloud: isotropic J -> circle,
+    """Peak-amplitude ellipse (sqrt(2)*sigma) of the transverse field, from the
+    FULL covariance 0.5*Re(J). The sqrt(2*eval) semi-axis factor is intentional:
+    it scales the 1-sigma covariance ellipse up to match the pure-state field
+    trajectory (polarization_ellipse), not a plain 1-sigma ellipse. Unlike
+    polarization_ellipse (dominant/polarized part only), this always matches
+    the scatter cloud's orientation and aspect ratio: isotropic J -> circle,
     linear -> degenerate line. Ellipse is theta -> a cos(theta) + b sin(theta);
     a, b are the principal semi-axis vectors, so it drops into the same drawing
     code as polarization_ellipse."""
@@ -123,7 +126,14 @@ def spatial_mu(field_r1, field_r2) -> complex:
 
 
 def cross_spectral_density(fields_r1, fields_r2) -> np.ndarray:
-    """2x2 cross-spectral density W[i,j] = <E_i*(r1) E_j(r2)> from (N,2) ensembles."""
+    """2x2 cross-spectral density W[i,j] = <E_i*(r1) E_j(r2)> from (N,2) ensembles.
+
+    Note the index convention is the mirror of J: W conjugates the FIRST index,
+    J the second (J[i,j] = <E_i E_j*>). So at coincident points (r1 = r2),
+    W(r,r) = conj(J) = J^T, and the single-point reduction J = W(r,r) holds only
+    up to that index-ordering conjugation/transpose. P, trace, det, and the
+    ellipse are all unaffected since they don't depend on that ordering.
+    """
     A = np.asarray(fields_r1, dtype=complex)
     B = np.asarray(fields_r2, dtype=complex)
     return np.einsum("ni,nj->ij", A.conj(), B) / A.shape[0]

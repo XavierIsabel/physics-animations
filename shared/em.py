@@ -7,7 +7,7 @@ import numpy as np
 from manim import (
     VGroup, ParametricFunction, always_redraw, ValueTracker,
     Dot, TracedPath, Arrow, Line, Sphere, Dot3D, Line3D, Text,
-    Rectangle, MathTex, Matrix, RIGHT, DOWN, UP,
+    Rectangle, MathTex, Matrix, RIGHT, UP,
 )
 
 from . import theme
@@ -15,13 +15,12 @@ from . import optics
 
 
 class EMWave(VGroup):
-    def __init__(self, axes, k=2.0, amplitude=1.5, n=60, arrow_count=16,
+    def __init__(self, axes, k=2.0, amplitude=1.5, arrow_count=16,
                  e_color=theme.ACCENT_1, b_color=theme.ACCENT_3, z_span=(-4, 4), **kw):
         super().__init__(**kw)
         self.axes = axes
         self.k = k
         self.amplitude = amplitude
-        self.n = n
         self.arrow_count = arrow_count
         self.z_span = z_span
         self.e_color = e_color
@@ -77,7 +76,8 @@ class TransverseField(VGroup):
         super().__init__(**kw)
         self.plane = plane
         self.jones_fn = jones_fn
-        self.scale = scale
+        self._scale = scale
+        self.e_color = e_color
         self.t = ValueTracker(0.0)
         self.vector = always_redraw(self._vector)
         self.trace = TracedPath(self.tip, stroke_color=e_color,
@@ -86,11 +86,11 @@ class TransverseField(VGroup):
 
     def tip(self):
         ex, ey = self.jones_fn(self.t.get_value())
-        return self.plane.c2p(self.scale * ex.real, self.scale * ey.real)
+        return self.plane.c2p(self._scale * ex.real, self._scale * ey.real)
 
     def _vector(self):
         return Arrow(self.plane.c2p(0, 0), self.tip(), buff=0,
-                     color=theme.ACCENT_1)
+                     color=self.e_color)
 
 
 class CovarianceCloud(VGroup):

@@ -100,3 +100,22 @@ def test_interference_set_angles_updates_visibility():
     tbi = TwoBeamInterference(angle1=0.0, angle2=0.0)
     tbi.set_angles(0.0, np.pi / 3)
     assert tbi.visibility == pytest.approx(np.cos(np.pi / 3) ** 2)
+
+
+from shared.em import MatrixField
+
+
+def test_matrixfield_default_entries_match_convention():
+    # Pins the J[i,j] = <E_i E_j*> convention (conjugate on the SECOND index)
+    # in MatrixField's default entries_tex, so a future edit can't silently
+    # regress it back to <E_x^* E_y>-style ordering.
+    mf = MatrixField()
+    entries = mf.matrix.get_entries()
+    tex = [e.get_tex_string() for e in entries]
+    assert len(tex) == 4
+    off_diag = [tex[1], tex[2]]  # [0,1] and [1,0] entries
+    assert r"E_x E_y^*" in off_diag[0]
+    assert r"E_y E_x^*" in off_diag[1]
+    # Explicitly rule out the conjugate-on-first-index convention.
+    assert r"E_x^* E_y" not in off_diag[0]
+    assert r"E_y^* E_x" not in off_diag[1]
