@@ -5,10 +5,18 @@
 #   make gif    SCENE=... CLASS=...
 #   make preview SCENE=... CLASS=...               # render + open
 #   make sync                                      # install/update deps
+#   make series                                    # render all 10 + stitch to one mp4
+#   make series Q=h                                # ...at 1080p
 
 Q ?= l
 
-.PHONY: render preview gif sync clean test pol-all
+# Manim's output resolution subdir per quality flag.
+QDIR_l = 480p15
+QDIR_m = 720p30
+QDIR_h = 1080p60
+QDIR_k = 2160p60
+
+.PHONY: render preview gif sync clean test pol-all series
 
 sync:
 	uv sync
@@ -40,3 +48,7 @@ pol-all:
 	uv run manim render projects/02_polarization/s8_faces.py S8Faces -q$(Q)
 	uv run manim render projects/02_polarization/s9_unified.py S9Unified -q$(Q)
 	uv run manim render projects/02_polarization/s10_frontier.py S10Frontier -q$(Q)
+
+# Render all 10 scenes at quality Q and stitch them into media/polarization.mp4.
+series: pol-all
+	scripts/build_series.sh $(QDIR_$(Q))

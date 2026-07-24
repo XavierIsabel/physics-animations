@@ -53,6 +53,14 @@ make pol-all           # low quality (-ql)
 make pol-all Q=h       # 1080p
 ```
 
+**Full stitched film** — render all ten and concatenate them, in order, into a
+single video at `media/polarization.mp4`:
+
+```bash
+make series            # low quality
+make series Q=h        # 1080p
+```
+
 Add `-p` to any individual `manim render` command to open the result after
 rendering, or use `make preview SCENE=... CLASS=...` (see the top-level
 `Makefile`/`README.md`).
