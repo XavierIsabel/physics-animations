@@ -7,10 +7,9 @@ Render with (from the repo root):
 
 from __future__ import annotations
 
-from manim import FadeIn, FadeOut, Create, Text, Dot, MathTex, UP, DOWN, LEFT, RIGHT
+from manim import FadeIn, Text, Dot, MathTex, UP, DOWN, LEFT, RIGHT
 
 from shared.scenes import BaseScene
-from shared.em import MatrixField
 from shared import theme
 
 

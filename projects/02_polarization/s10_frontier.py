@@ -1,5 +1,5 @@
 """S10 — Conceptual frontier: eta vs mu, coherence–polarization nonseparability."""
-from manim import FadeIn, Create, Text, MathTex, UP, DOWN
+from manim import FadeIn, Text, UP, DOWN
 from shared.scenes import BaseScene
 from shared.mobjects import Card
 from shared import theme

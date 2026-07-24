@@ -1,6 +1,6 @@
 """S6 — Random phase washes out correlations; degree of polarization P."""
 import numpy as np
-from manim import NumberPlane, Create, FadeIn, FadeOut, Text, UP, DOWN
+from manim import NumberPlane, Create, FadeIn, FadeOut, Text, DOWN
 from shared.scenes import BaseScene
 from shared.em import CovarianceCloud
 from shared import optics, theme
