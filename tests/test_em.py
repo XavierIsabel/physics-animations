@@ -54,3 +54,25 @@ def test_covariance_cloud_linear_ellipse_is_thin():
     w = cloud.ellipse.width
     h = cloud.ellipse.height
     assert w > 5 * max(h, 1e-6)
+
+
+from shared.em import PoincareSphere
+
+
+def test_stokes_to_point_h_polarization_on_equator_s1():
+    S = np.array([1, 1, 0, 0])
+    p = PoincareSphere.stokes_to_point(S, radius=2.0)
+    np.testing.assert_allclose(p, [2, 0, 0], atol=1e-9)
+
+
+def test_stokes_to_point_circular_on_pole():
+    S = np.array([1, 0, 0, -1])
+    p = PoincareSphere.stokes_to_point(S, radius=2.0)
+    np.testing.assert_allclose(p, [0, 0, -2], atol=1e-9)
+
+
+def test_add_state_unpolarized_at_center():
+    sph = PoincareSphere(radius=2.0)
+    J = np.eye(2, dtype=complex) * 0.5
+    dot = sph.add_state(J, color=None)
+    np.testing.assert_allclose(dot.get_center(), [0, 0, 0], atol=1e-9)

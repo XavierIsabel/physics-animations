@@ -6,7 +6,7 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     Arrow3D, VGroup, ParametricFunction, always_redraw, ValueTracker,
-    Dot, TracedPath, Arrow,
+    Dot, TracedPath, Arrow, Sphere, Dot3D, Line3D, Text,
 )
 
 from . import theme
@@ -114,3 +114,49 @@ class CovarianceCloud(VGroup):
             t_range=[0, 2 * np.pi, 0.02], color=ellipse_color, stroke_width=4,
         )
         return cls(scatter, ellipse)
+
+
+class PoincareSphere(VGroup):
+    """Translucent sphere with S1/S2/S3 axes; plot polarization states on it.
+
+    A Stokes vector normalizes to a unit direction (s1,s2,s3)/S0; a state's
+    degree of polarization P places its point at radius P·radius along that
+    direction (fully polarized states sit on the surface, unpolarized at
+    the center).
+    """
+
+    def __init__(self, radius=2.0, **kw):
+        super().__init__(**kw)
+        self.radius = radius
+        self.sphere = Sphere(radius=radius, resolution=(24, 24),
+                             fill_opacity=0.12, checkerboard_colors=False,
+                             stroke_width=0.5, stroke_opacity=0.3)
+        self.sphere.set_color(theme.MUTED)
+        axes = VGroup()
+        for vec, name, col in [((1, 0, 0), "S1", theme.ACCENT_1),
+                               ((0, 1, 0), "S2", theme.ACCENT_2),
+                               ((0, 0, 1), "S3", theme.ACCENT_3)]:
+            v = np.array(vec) * radius * 1.3
+            axes.add(Line3D(-v, v, color=col, thickness=0.01))
+        self.axes = axes
+        self.add(self.sphere, axes)
+
+    @staticmethod
+    def stokes_to_point(stokes, radius) -> np.ndarray:
+        S = np.asarray(stokes, dtype=float)
+        if S[0] <= 0:
+            return np.zeros(3)
+        return radius * S[1:4] / S[0]
+
+    def add_state(self, J, color=None, label=None):
+        S = optics.coherence_to_stokes(J)
+        P = optics.degree_of_polarization(J)
+        direction = self.stokes_to_point(S, radius=1.0)  # unit-normalized
+        point = P * self.radius * direction
+        dot = Dot3D(point, radius=0.07, color=color or theme.HIGHLIGHT)
+        self.add(dot)
+        if label:
+            txt = Text(label, font=theme.FONT, font_size=theme.LABEL_SIZE)
+            txt.next_to(dot, np.array([1, 1, 0]) * 0.2)
+            self.add(txt)
+        return dot
