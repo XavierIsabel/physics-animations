@@ -11,9 +11,12 @@ polarization from scratch. The spine: *you can't watch the optical field, so you
 characterize it statistically — those statistics have a shape, the shape has
 meaning, and every state maps to one point on a sphere.*
 
-Full statistical optics is covered, but spread across **7 short scenes** (one
-clean idea each) so it never feels dense. Audience: physics-literate viewers
-comfortable with vectors and complex numbers.
+Full statistical optics is covered, but spread across **10 short scenes** (one
+clean idea each) so it never feels dense. The series runs from the single-point
+coherence matrix **J** all the way to the modern **unified theory of coherence
+and polarization** (Wolf, 2003) — via the Fresnel–Arago laws as the bridge that
+shows coherence and polarization are inseparable. Audience: physics-literate
+viewers comfortable with vectors and complex numbers.
 
 **Visual polish:** high — gradients/glow, depth cueing, deliberate camera
 choreography, smooth easing.
@@ -44,6 +47,15 @@ Pinning these keeps every scene mutually consistent.
 - **Poincaré sphere:** normalized `(s1,s2,s3) = (S1,S2,S3)/S0`, radius `P`.
   Surface (P=1) = fully polarized; center (P=0) = unpolarized. Equator = linear
   states, poles = circular.
+- **Cross-spectral density matrix (two-point generalization of J):**
+  `W_ij(r1, r2, ω) = ⟨Ei*(r1, ω) Ej(r2, ω)⟩`. The single-point limit recovers
+  the coherence matrix: `J(r, ω) = W(r, r, ω)`.
+- **Spectral degree of coherence (Wolf):**
+  `η(r1, r2, ω) = tr W(r1, r2, ω) / √[ tr W(r1,r1,ω) · tr W(r2,r2,ω) ]`.
+- **Electromagnetic degree of coherence (Tervo–Setälä–Friberg):**
+  `μ²(r1, r2, ω) = tr[ W†(r1,r2) W(r1,r2) ] / [ tr W(r1,r1) · tr W(r2,r2) ]`
+  (Frobenius-norm normalization; differs from Wolf's η — this distinction is the
+  subject of S10).
 
 ## Story arc — 7 scenes
 
@@ -91,6 +103,36 @@ or concatenated into the full film. Target ~15–30s each.
   poles, unpolarized at the center (radius = P). Drop in a few labeled example
   states. Payoff: every polarization state is one point on/in this sphere.
 
+### S8 — *Fresnel–Arago laws* (`s8_fresnel_arago.py` → `S8FresnelArago`)
+- Two-beam interference (Young-style) where the relative polarization of the two
+  beams is varied. Walk the four laws:
+  1. Orthogonally polarized beams → **no fringes**.
+  2. Parallel polarized beams → **full fringes** (like ordinary light).
+  3. Orthogonal components of *unpolarized* light, rotated parallel → still **no
+     fringes** (no fixed phase relation).
+  4. Those same orthogonal components taken from a *common linear* source → **do
+     interfere** once realigned.
+- Beat: interference visibility is gated by polarization ⇒ **coherence and
+  polarization are not independent**. This is the bridge to the unified theory.
+
+### S9 — *The unified theory: J → W* (`s9_unified.py` → `S9Unified`)
+- Generalize the single-point coherence matrix to the **two-point cross-spectral
+  density matrix** `W(r1, r2, ω) = ⟨E*(r1) Eᵀ(r2)⟩` (Wolf, 2003).
+- Show the reduction `J(r) = W(r, r)` — everything in S1–S7 is the single-point
+  special case. Introduce Wolf's **spectral degree of coherence** η, and show the
+  degree of polarization P(r) emerging from the single-point block W(r,r).
+- Beat: one 2×2 matrix field unifies interference *and* polarization.
+
+### S10 — *The modern frontier* (`s10_frontier.py` → `S10Frontier`) — conceptual
+- Conceptual overview (light on formalism):
+  - Two inequivalent "degrees of coherence": Wolf's η vs the electromagnetic
+    degree μ (Tervo–Setälä–Friberg) — same field, different questions.
+  - **Coherence–polarization nonseparability** ("classical entanglement",
+    Eberly/Qian): the CP matrix factorizes like an entangled state, linking this
+    classical theory to quantum-information language.
+- Beat: the humble 2×2 correlation matrix we built in S3 is still an active
+  research frontier. Series capstone.
+
 ## Shared components (reused across scenes, live in `shared/`)
 
 Building these once keeps the series DRY and lets future polarization videos
@@ -106,6 +148,10 @@ reuse them.
 - `sample_transverse_field(J, n, seed) -> (Ex[], Ey[])` — deterministic sample
   cloud consistent with J (seeded; **no** `Math.random`/`np.random` without a
   fixed seed, so renders are reproducible).
+- `cross_spectral_density(fields_r1, fields_r2) -> 2x2 complex` — W(r1,r2,ω) from
+  ensembles at two points; `W(r,r)` reduces to J (used S9).
+- `wolf_degree_of_coherence(W12, W11, W22) -> complex` — Wolf's η (S9).
+- `em_degree_of_coherence(W12, W11, W22) -> float` — Tervo–Setälä–Friberg μ (S10).
 
 ### `shared/em.py` — polarization/EM mobjects
 - `EMWave` — 3D travelling-wave group: E-field arrows/curve (blue) + B-field
@@ -117,6 +163,11 @@ reuse them.
   Used S3–S6.
 - `PoincareSphere` — sphere, S1/S2/S3 axes, `add_state(stokes, label)` plotting
   points on/inside by degree of polarization. Used S7.
+- `TwoBeamInterference` — Young-style two-source interference with per-beam
+  polarization (arrow) and a fringe pattern whose visibility tracks the beams'
+  polarization overlap. Used S8.
+- `MatrixField` — a lightweight visual of the two-point W(r1,r2) as a 2×2 matrix
+  attached to a pair of points, with the `J = W(r,r)` collapse animation. Used S9.
 
 ### `shared/scenes.py` additions
 - `Base3DScene(ThreeDScene)` — applies the shared background and provides camera
@@ -133,11 +184,15 @@ projects/02_polarization/
 ├── s4_phase.py        # S4Phase
 ├── s5_amplitude.py    # S5Amplitude
 ├── s6_depol.py        # S6Depolarization
-└── s7_poincare.py     # S7Poincare
+├── s7_poincare.py     # S7Poincare
+├── s8_fresnel_arago.py# S8FresnelArago
+├── s9_unified.py      # S9Unified
+└── s10_frontier.py    # S10Frontier
 
 shared/
-├── optics.py          # NEW — polarization math
-├── em.py              # NEW — EMWave, TransverseField, CovarianceCloud, PoincareSphere
+├── optics.py          # NEW — polarization & coherence math (J, Stokes, W, η, μ)
+├── em.py              # NEW — EMWave, TransverseField, CovarianceCloud,
+│                      #        PoincareSphere, TwoBeamInterference, MatrixField
 ├── scenes.py          # + Base3DScene
 ├── theme.py           # (existing; may add depth-cue / glow helpers)
 └── mobjects.py        # (existing)
@@ -160,7 +215,7 @@ shared/
   them — check the wave, camera end-on transition, scatter/ellipse, sphere.
 - Final passes at `-qh` (1080p).
 - **Full-series concat:** a `make series` target / small ffmpeg concat step
-  stitches S1…S7 into one `polarization.mp4` (added once individual scenes pass).
+  stitches S1…S10 into one `polarization.mp4` (added once individual scenes pass).
 
 ## Non-goals (this series)
 
@@ -168,6 +223,23 @@ shared/
 - Polarizers & Malus's law (a separate future video; the shared `EMWave` and
   `TransverseField` will be reused there).
 - Real detector physics beyond the "too fast to measure" motivation.
+- Deep frontier formalism in S10 (kept conceptual by choice). Rigorous treatment
+  of classical entanglement, intrinsic degrees of coherence (Réfrégier–Goudail),
+  and the η-vs-μ debate is a **future extension**, noted here so the shared
+  `optics.py` primitives (`wolf_degree_of_coherence`, `em_degree_of_coherence`)
+  are already in place to support it.
+
+## References (for physical accuracy)
+
+- E. Wolf, *Unified theory of coherence and polarization of random
+  electromagnetic beams*, Phys. Lett. A **312**, 263 (2003).
+- E. Wolf, *Introduction to the Theory of Coherence and Polarization of Light*,
+  Cambridge (2007).
+- J. Tervo, T. Setälä, A. Friberg, *Degree of coherence for electromagnetic
+  fields*, Opt. Express **11**, 1137 (2003).
+- Born & Wolf, *Principles of Optics* — Stokes/coherence-matrix conventions.
+- X.-F. Qian & J. Eberly, *Entanglement and classical polarization states*,
+  Opt. Lett. **36**, 4110 (2011) — coherence–polarization nonseparability.
 
 ## Open risks
 
