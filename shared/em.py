@@ -110,7 +110,7 @@ class CovarianceCloud(VGroup):
             Dot(plane.c2p(x, y), radius=0.02, color=dot_color, fill_opacity=0.5)
             for x, y in pts
         ])
-        e = optics.polarization_ellipse(J)
+        e = optics.covariance_ellipse(J)
         a, b = e["a"], e["b"]
         ellipse = ParametricFunction(
             lambda th: plane.c2p(a[0] * np.cos(th) + b[0] * np.sin(th),

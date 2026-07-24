@@ -61,6 +61,25 @@ def test_ellipse_45deg_tilt():
     assert e["tilt"] == pytest.approx(np.pi / 4, abs=1e-6)
 
 
+def test_covariance_ellipse_unpolarized_is_circle():
+    e = optics.covariance_ellipse(np.eye(2, dtype=complex))
+    assert e["semi_major"] == pytest.approx(e["semi_minor"], rel=1e-9)
+    assert e["semi_major"] == pytest.approx(1.0, rel=1e-9)  # sqrt(2*0.5)
+
+
+def test_covariance_ellipse_matches_polarization_for_pure_state():
+    J = optics.jones_to_coherence(np.array([1.1, 0.7j], dtype=complex))
+    ce = optics.covariance_ellipse(J)
+    pe = optics.polarization_ellipse(J)
+    assert ce["semi_major"] == pytest.approx(pe["semi_major"], rel=1e-6)
+    assert ce["semi_minor"] == pytest.approx(pe["semi_minor"], rel=1e-6)
+
+
+def test_covariance_ellipse_linear_is_thin():
+    e = optics.covariance_ellipse(optics.jones_to_coherence(np.array([1.0, 0.0], dtype=complex)))
+    assert e["semi_minor"] == pytest.approx(0.0, abs=1e-9)
+
+
 def test_sampling_reproducible_and_shaped():
     J = optics.jones_to_coherence(np.array([0.8, 0.6], dtype=complex))
     a = optics.sample_transverse_field(J, 500)

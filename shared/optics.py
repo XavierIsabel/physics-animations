@@ -70,6 +70,29 @@ def polarization_ellipse(J) -> dict:
     return {"a": a, "b": b, "semi_major": semi_major, "semi_minor": semi_minor, "tilt": tilt}
 
 
+def covariance_ellipse(J) -> dict:
+    """1-sigma covariance ellipse of the transverse field, from the FULL
+    covariance 0.5*Re(J). Unlike polarization_ellipse (dominant/polarized part
+    only), this always matches the scatter cloud: isotropic J -> circle,
+    linear -> degenerate line. Ellipse is theta -> a cos(theta) + b sin(theta);
+    a, b are the principal semi-axis vectors, so it drops into the same drawing
+    code as polarization_ellipse."""
+    J = np.asarray(J, dtype=complex)
+    C = 0.5 * J.real
+    C = 0.5 * (C + C.T)  # symmetrize against fp drift
+    evals, evecs = np.linalg.eigh(C)  # ascending, real symmetric
+    semi_minor = float(np.sqrt(2.0 * max(evals[0], 0.0)))
+    semi_major = float(np.sqrt(2.0 * max(evals[1], 0.0)))
+    a = semi_major * evecs[:, 1]
+    b = semi_minor * evecs[:, 0]
+    tilt = float(np.arctan2(evecs[1, 1], evecs[0, 1]))
+    if tilt > np.pi / 2:
+        tilt -= np.pi
+    elif tilt <= -np.pi / 2:
+        tilt += np.pi
+    return {"a": a, "b": b, "semi_major": semi_major, "semi_minor": semi_minor, "tilt": tilt}
+
+
 def sample_transverse_field(J, n, seed=SEED) -> np.ndarray:
     """Seeded real (n,2) samples with covariance 0.5*Re(J) (zero mean)."""
     J = np.asarray(J, dtype=complex)
