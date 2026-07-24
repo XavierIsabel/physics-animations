@@ -1,4 +1,9 @@
-"""S5 — Unequal amplitudes squeeze the ellipse.
+"""S5 — Amplitude ratio sets the angle of linearly polarized light.
+
+For linearly polarized light (Ex and Ey in phase), the amplitude ratio maps
+directly to the tilt angle: tan(θ) = Ay / Ax. Sweeping the ratio rotates the
+line — the cleanest way to see amplitude's effect (phase, in S4, sets the
+shape; amplitude here sets the angle).
 
 Render with (from the repo root):
 
@@ -8,7 +13,10 @@ Render with (from the repo root):
 from __future__ import annotations
 
 import numpy as np
-from manim import NumberPlane, Create, FadeIn, Text, DOWN, ValueTracker, always_redraw
+from manim import (
+    NumberPlane, Create, FadeIn, Text, DOWN, DEGREES, ValueTracker,
+    always_redraw, rate_functions,
+)
 
 from shared.scenes import BaseScene
 from shared.em import TransverseField
@@ -17,34 +25,37 @@ from shared import theme
 
 class S5Amplitude(BaseScene):
     def construct(self):
-        title = self.pin_title("unequal amplitudes squeeze the light")
+        title = self.pin_title("amplitude ratio sets the angle (linear light)")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],
                             background_line_style={"stroke_color": theme.MUTED,
                                                    "stroke_opacity": 0.25})
         self.play(Create(plane), FadeIn(title))
 
-        ax = ValueTracker(1.6)
-        ay = ValueTracker(1.6)
+        theta = ValueTracker(20 * DEGREES)
+        amp = 2.2
 
         def jones_fn(t):
-            # 90 deg phase so the shape is an ellipse whose axes are ax, ay.
-            return ax.get_value() * np.exp(1j * t), ay.get_value() * np.exp(1j * (t + np.pi / 2))
+            # In phase (delta = 0) -> linearly polarized. The amplitude ratio
+            # Ay/Ax = tan(theta) sets the tilt of the line.
+            ax = amp * np.cos(theta.get_value())
+            ay = amp * np.sin(theta.get_value())
+            return ax * np.exp(1j * t), ay * np.exp(1j * t)
 
         field = TransverseField(plane, jones_fn)
         self.add(field)
 
         def readout_label():
-            a, b = ax.get_value(), ay.get_value()
-            ratio = b / a if a else 0.0
-            return f"Ax = {a:.2f}   Ay = {b:.2f}   (Ay/Ax = {ratio:.2f})"
+            th = theta.get_value()
+            return f"Ay/Ax = {np.tan(th):.2f}   →   angle = {np.degrees(th):.0f}°"
 
         readout = always_redraw(lambda: Text(
             readout_label(), font=theme.FONT, font_size=theme.BODY_SIZE,
             color=theme.HIGHLIGHT).to_edge(DOWN))
         self.add(readout)
 
-        # Start circular (equal amplitudes, 90 deg phase).
-        self.play(field.t.animate.set_value(2 * np.pi), run_time=2)
-        # Squeeze: shrink Ey amplitude -> ellipse flattens toward horizontal.
-        self.play(ay.animate.set_value(0.5), field.t.animate.set_value(8 * np.pi), run_time=4)
+        # Oscillate along the line, then rotate it by changing the amplitude ratio.
+        self.play(field.t.animate.set_value(2 * np.pi), run_time=1.5)
+        self.play(theta.animate.set_value(70 * DEGREES),
+                  field.t.animate.set_value(10 * np.pi), run_time=5,
+                  rate_func=rate_functions.linear)
         self.wait(0.5)
