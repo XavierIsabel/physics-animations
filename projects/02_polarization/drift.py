@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    NumberPlane, Arrow, TracedPath, Tex, MathTex, VGroup, FadeIn, FadeOut,
+    NumberPlane, Dot, ParametricFunction, Tex, MathTex, VGroup, FadeIn, FadeOut,
     always_redraw, ValueTracker, rate_functions, UP, DOWN,
 )
 
@@ -31,43 +31,57 @@ class Drift(BaseScene):
         ).scale(0.9)
         self.play(FadeIn(title), FadeIn(plane))
 
-        a, b = 1.9, 0.85          # a definite polarization ellipse (semi-axes)
-        psi = ValueTracker(0.4)   # ellipse orientation (drifts)
-        phasor = ValueTracker(0.0)
+        a, b = 1.9, 0.8           # a definite polarization ellipse (semi-axes)
+        psi = ValueTracker(0.5)   # its orientation -- this is what drifts
 
-        def tip():
-            th = phasor.get_value()
-            px, py = a * np.cos(th), b * np.sin(th)
-            c, s = np.cos(psi.get_value()), np.sin(psi.get_value())
+        def point(theta, orient):
+            px, py = a * np.cos(theta), b * np.sin(theta)
+            c, s = np.cos(orient), np.sin(orient)
             return plane.c2p(c * px - s * py, s * px + c * py)
 
-        trace = TracedPath(tip, stroke_color=theme.ACCENT_1,
-                           stroke_opacity=[0, 1], dissipating_time=2.2)
-        vec = always_redraw(lambda: Arrow(plane.c2p(0, 0), tip(), buff=0, color=theme.HIGHLIGHT))
-        self.add(trace, vec)
+        # The bright "current" ellipse (reorients as psi drifts).
+        ell = always_redraw(lambda: ParametricFunction(
+            lambda th: point(th, psi.get_value()),
+            t_range=[0, 2 * np.pi, 0.05], color=theme.HIGHLIGHT, stroke_width=4))
 
-        # --- Phase 1: fully polarized -- the ellipse holds still (P = 1) ------
+        cloud = VGroup()  # accumulated samples of where the field has been
+
+        def ring(orient, opacity):
+            ths = np.linspace(0, 2 * np.pi, 90, endpoint=False)
+            return VGroup(*[Dot(point(t, orient), radius=0.02, color=theme.ACCENT_1,
+                                fill_opacity=opacity) for t in ths])
+
+        self.add(cloud, ell)
+
+        # --- Phase 1: fully polarized -- one stable ellipse (P = 1) ----------
         cap = Tex(r"fully polarized: the ellipse holds still \; ($P=1$)",
-                  color=theme.POSITIVE, font_size=34).to_edge(DOWN, buff=0.6)
+                  color=theme.POSITIVE, font_size=34).to_edge(DOWN, buff=0.55)
         self.play(FadeIn(cap))
-        self.play(phasor.animate.set_value(6 * np.pi), run_time=3,
-                  rate_func=rate_functions.linear)
+        stable = ring(psi.get_value(), 0.5)
+        cloud.add(stable)
+        self.play(FadeIn(stable), run_time=1.5)
+        self.wait(0.4)
 
-        # --- Phase 2: it drifts -- interaction with matter -> depolarization --
+        # --- Phase 2: it drifts -- interaction with matter -> depolarization -
         cap2 = Tex(r"it drifts (scattering, rough surfaces) --- \emph{depolarization}",
-                   color=theme.NEGATIVE, font_size=34).to_edge(DOWN, buff=0.6)
+                   color=theme.NEGATIVE, font_size=34).to_edge(DOWN, buff=0.55)
         self.play(FadeOut(cap), FadeIn(cap2))
+        stable.set_fill(opacity=0.18)  # fade the first ellipse into the crowd
+
         rng = np.random.default_rng(optics.SEED)
+        orient = psi.get_value()
         for _ in range(26):
-            self.play(psi.animate.increment_value(float(rng.normal() * 0.9)),
-                      phasor.animate.increment_value(2 * np.pi),
-                      run_time=0.22, rate_func=rate_functions.linear)
+            orient += float(rng.normal() * 0.9)
+            new = ring(orient, 0.16)
+            cloud.add(new)
+            self.play(psi.animate.set_value(orient), FadeIn(new),
+                      run_time=0.18, rate_func=rate_functions.linear)
 
         # --- The statistical description -------------------------------------
         jtext = MathTex(r"J = \langle \mathbf{E}\,\mathbf{E}^{\dagger}\rangle",
-                        color=theme.FG, font_size=44).to_edge(UP, buff=1.0).shift(UP * 0.0)
-        ptext = Tex(r"averages over the drift; \; $P$ measures it:\; "
-                    r"$1\;(\text{stable}) \to 0\;(\text{random})$",
-                    color=theme.HIGHLIGHT, font_size=30).next_to(jtext, DOWN, buff=0.25)
-        self.play(FadeIn(jtext), FadeIn(ptext))
+                        color=theme.FG, font_size=42).to_edge(UP, buff=0.95)
+        ptext = Tex(r"averages the drift; \; $P$ measures it: "
+                    r"$\;1\,(\text{stable}) \to 0\,(\text{random})$",
+                    color=theme.HIGHLIGHT, font_size=30).next_to(jtext, DOWN, buff=0.2)
+        self.play(FadeOut(ell), FadeIn(jtext), FadeIn(ptext))
         self.wait(1.5)

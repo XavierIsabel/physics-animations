@@ -1,24 +1,21 @@
-"""S4 — Relative phase turns the line into an ellipse/circle.
+"""S? — Relative phase sets the shape (linear -> elliptical -> circular).
 
-Sweep the relative phase delta from 0deg to 180deg while the phasor spins
-fast, so each shape (linear -> elliptical -> circular -> elliptical -> linear)
-is traced several times and clearly distinguishable.
+The shape is drawn as a smooth analytic curve (the exact Lissajous ellipse for
+the current phase delta), so it stays smooth at any frame rate as delta sweeps
+0deg -> 180deg. A phasor dot rides the curve to show the field in motion.
 
-Render with (from the repo root):
-
-    uv run manim render projects/02_polarization/s4_phase.py S4Phase -pql
+Render:  uv run manim render projects/02_polarization/s4_phase.py S4Phase -pql
 """
 
 from __future__ import annotations
 
 import numpy as np
 from manim import (
-    NumberPlane, Create, FadeIn, Text, DOWN, ValueTracker, always_redraw,
-    rate_functions,
+    NumberPlane, Dot, Arrow, ParametricFunction, Text, DOWN, Create, FadeIn,
+    ValueTracker, always_redraw, rate_functions,
 )
 
 from shared.scenes import BaseScene
-from shared.em import TransverseField
 from shared import theme
 
 
@@ -31,37 +28,41 @@ class S4Phase(BaseScene):
         self.play(Create(plane), FadeIn(title))
 
         delta = ValueTracker(0.0)
-        amp = 1.6
+        phasor = ValueTracker(0.0)
+        amp = 1.7
 
-        def jones_fn(t):
-            ex = amp * np.exp(1j * t)
-            ey = amp * np.exp(1j * (t + delta.get_value()))
-            return ex, ey
+        def field_xy(t):
+            return amp * np.cos(t), amp * np.cos(t + delta.get_value())
 
-        field = TransverseField(plane, jones_fn)
-        self.add(field)
+        # Smooth analytic shape for the current delta (redrawn each frame).
+        shape = always_redraw(lambda: ParametricFunction(
+            lambda t: plane.c2p(*field_xy(t)),
+            t_range=[0, 2 * np.pi, 0.01], color=theme.ACCENT_1, stroke_width=4))
+        vec = always_redraw(lambda: Arrow(
+            plane.c2p(0, 0), plane.c2p(*field_xy(phasor.get_value())),
+            buff=0, color=theme.HIGHLIGHT, stroke_width=3))
+        dot = always_redraw(lambda: Dot(
+            plane.c2p(*field_xy(phasor.get_value())), radius=0.08, color=theme.HIGHLIGHT))
 
         def readout_label():
             deg = np.degrees(delta.get_value())
             if deg < 8 or deg > 172:
-                shape = "linear"
+                shape_name = "linear"
             elif abs(deg - 90) < 8:
-                shape = "circular"
+                shape_name = "circular"
             else:
-                shape = "elliptical"
-            return f"δ = {deg:3.0f}°   ({shape})"
+                shape_name = "elliptical"
+            return f"δ = {deg:3.0f}°   ({shape_name})"
 
         readout = always_redraw(lambda: Text(
             readout_label(), font=theme.FONT, font_size=theme.BODY_SIZE,
             color=theme.HIGHLIGHT).to_edge(DOWN))
-        self.add(readout)
+        self.add(shape, vec, dot, readout)
 
-        # Spin the phasor fast to trace the initial (linear) shape a few times...
-        self.play(field.t.animate.set_value(8 * np.pi), run_time=2,
+        # Spin the phasor, then sweep delta 0deg -> 180deg; the smooth curve morphs.
+        self.play(phasor.animate.set_value(4 * np.pi), run_time=2,
                   rate_func=rate_functions.linear)
-        # ...then sweep delta 0deg -> 180deg while the phasor keeps spinning fast
-        # (~30 more rotations over the sweep), so every shape reads clearly.
         self.play(delta.animate.set_value(np.pi),
-                  field.t.animate.set_value(8 * np.pi + 60 * np.pi),
-                  run_time=10, rate_func=rate_functions.linear)
+                  phasor.animate.set_value(4 * np.pi + 16 * np.pi),
+                  run_time=9, rate_func=rate_functions.linear)
         self.wait(0.5)
