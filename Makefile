@@ -8,7 +8,7 @@
 
 Q ?= l
 
-.PHONY: render preview gif sync clean
+.PHONY: render preview gif sync clean test pol-all
 
 sync:
 	uv sync
@@ -24,3 +24,19 @@ gif:
 
 clean:
 	rm -rf media
+
+test:
+	uv run pytest -q
+
+# Render every polarization scene at quality Q (default from top of Makefile).
+pol-all:
+	uv run manim render projects/02_polarization/s1_wave.py S1Wave -q$(Q)
+	uv run manim render projects/02_polarization/s2_transverse.py S2Transverse -q$(Q)
+	uv run manim render projects/02_polarization/s3_coherence.py S3Coherence -q$(Q)
+	uv run manim render projects/02_polarization/s4_phase.py S4Phase -q$(Q)
+	uv run manim render projects/02_polarization/s5_amplitude.py S5Amplitude -q$(Q)
+	uv run manim render projects/02_polarization/s6_depol.py S6Depolarization -q$(Q)
+	uv run manim render projects/02_polarization/s7_poincare.py S7Poincare -q$(Q)
+	uv run manim render projects/02_polarization/s8_faces.py S8Faces -q$(Q)
+	uv run manim render projects/02_polarization/s9_unified.py S9Unified -q$(Q)
+	uv run manim render projects/02_polarization/s10_frontier.py S10Frontier -q$(Q)

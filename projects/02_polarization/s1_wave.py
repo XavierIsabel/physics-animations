@@ -1,0 +1,39 @@
+"""S1 — Light is an EM wave, too fast to watch.
+
+Render with (from the repo root):
+
+    uv run manim render projects/02_polarization/s1_wave.py S1Wave -pql
+"""
+
+from __future__ import annotations
+
+from manim import ThreeDAxes, Create, FadeOut, Text, UP, rate_functions
+
+from shared.scenes import Base3DScene
+from shared.em import EMWave
+from shared import theme
+
+
+class S1Wave(Base3DScene):
+    def construct(self):
+        self.side_view()
+        axes = ThreeDAxes(x_range=[-2, 2], y_range=[-2, 2], z_range=[-4, 4])
+        wave = EMWave(axes, amplitude=1.3, k=2.0)
+        self.play(Create(axes), run_time=1.0)
+        self.play(Create(wave.e_curve), Create(wave.b_curve), run_time=1.5)
+
+        label = Text("light = electromagnetic wave", font=theme.FONT,
+                     font_size=theme.BODY_SIZE, color=theme.FG).to_edge(UP)
+        self.add_fixed_in_frame_mobjects(label)
+        self.play(wave.phase.animate.set_value(6 * 3.14159),
+                  run_time=3, rate_func=rate_functions.linear)
+
+        # "Too fast to measure": ramp frequency up until it blurs.
+        fast = Text("~5×10¹⁴ Hz — too fast to measure E(t)", font=theme.FONT,
+                    font_size=theme.BODY_SIZE, color=theme.HIGHLIGHT).to_edge(UP)
+        self.add_fixed_in_frame_mobjects(fast)
+        self.remove(label)
+        self.play(wave.phase.animate.set_value(120 * 3.14159),
+                  run_time=3, rate_func=rate_functions.ease_in_sine)
+        self.wait(0.5)
+        self.play(FadeOut(wave), FadeOut(axes), FadeOut(fast))
