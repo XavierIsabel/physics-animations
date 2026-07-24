@@ -76,3 +76,11 @@ def test_add_state_unpolarized_at_center():
     J = np.eye(2, dtype=complex) * 0.5
     dot = sph.add_state(J, color=None)
     np.testing.assert_allclose(dot.get_center(), [0, 0, 0], atol=1e-9)
+
+
+def test_add_state_partial_polarization_radius():
+    sph = PoincareSphere(radius=2.0)
+    J = np.diag([0.75, 0.25]).astype(complex)  # P=0.5, S=[1, 0.5, 0, 0]
+    dot = sph.add_state(J, color=None)
+    # P·radius = 0.5·2.0 = 1.0 along the s1 axis
+    np.testing.assert_allclose(dot.get_center(), [1.0, 0, 0], atol=1e-9)

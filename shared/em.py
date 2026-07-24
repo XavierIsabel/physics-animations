@@ -150,9 +150,7 @@ class PoincareSphere(VGroup):
 
     def add_state(self, J, color=None, label=None):
         S = optics.coherence_to_stokes(J)
-        P = optics.degree_of_polarization(J)
-        direction = self.stokes_to_point(S, radius=1.0)  # unit-normalized
-        point = P * self.radius * direction
+        point = self.stokes_to_point(S, self.radius)
         dot = Dot3D(point, radius=0.07, color=color or theme.HIGHLIGHT)
         self.add(dot)
         if label:
