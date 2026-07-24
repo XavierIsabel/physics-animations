@@ -1,0 +1,19 @@
+[project]
+name = "manimations"
+version = "0.1.0"
+description = "A home for many Manim animation projects with shared scenes and mobjects."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "manim>=0.19.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Install only the `shared` package into the venv (editable via `uv sync`),
+# so `from shared import ...` works from any project scene, wherever manim
+# is invoked from.
+[tool.hatch.build.targets.wheel]
+packages = ["shared"]
