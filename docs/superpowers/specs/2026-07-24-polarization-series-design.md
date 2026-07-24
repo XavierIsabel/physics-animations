@@ -11,14 +11,14 @@ polarization from scratch. The spine: *you can't watch the optical field, so you
 characterize it statistically — those statistics have a shape, the shape has
 meaning, and every state maps to one point on a sphere.*
 
-Full statistical optics is covered, but spread across **11 short scenes** (one
+Full statistical optics is covered, but spread across **10 short scenes** (one
 clean idea each) so it never feels dense. The series runs from the single-point
 coherence matrix **J** all the way to the modern **unified theory of coherence
-and polarization** (Wolf, 2003) — via the Fresnel–Arago laws as the bridge, and
-culminating in the key unifying insight: **polarization, temporal coherence, and
-spatial coherence are all the same second-order correlation object**, sliced
-along the component, time, and space axes respectively. Audience:
-physics-literate viewers comfortable with vectors and complex numbers.
+and polarization** (Wolf, 2003), culminating in the key unifying insight:
+**polarization, temporal coherence, and spatial coherence are all the same
+second-order correlation object**, sliced along the component, time, and space
+axes respectively. Audience: physics-literate viewers comfortable with vectors
+and complex numbers.
 
 **Visual polish:** high — gradients/glow, depth cueing, deliberate camera
 choreography, smooth easing.
@@ -118,21 +118,13 @@ or concatenated into the full film. Target ~15–30s each.
   poles, unpolarized at the center (radius = P). Drop in a few labeled example
   states. Payoff: every polarization state is one point on/in this sphere.
 
-### S8 — *Fresnel–Arago laws* (`s8_fresnel_arago.py` → `S8FresnelArago`)
-- Two-beam interference (Young-style) where the relative polarization of the two
-  beams is varied. Walk the four laws:
-  1. Orthogonally polarized beams → **no fringes**.
-  2. Parallel polarized beams → **full fringes** (like ordinary light).
-  3. Orthogonal components of *unpolarized* light, rotated parallel → still **no
-     fringes** (no fixed phase relation).
-  4. Those same orthogonal components taken from a *common linear* source → **do
-     interfere** once realigned.
-- Beat: interference visibility is gated by polarization ⇒ **coherence and
-  polarization are not independent**. This is the bridge to the unified theory.
-
-### S9 — *Three faces of one correlation* (`s9_faces.py` → `S9Faces`)
-- The conceptual crown of the series. Present the master correlation
-  `⟨Ei*(r1,t) Ej(r2,t+τ)⟩` and show that everything is a **slice** of it:
+### S8 — *Three faces of one correlation* (`s8_faces.py` → `S8Faces`)
+- The conceptual crown of the series. **Cold open (Fresnel–Arago hook, laws 1 & 2
+  only, observation not experiment):** two beams — perpendicular polarizations →
+  *no fringes*; parallel → *fringes*. So polarization secretly governs whether
+  light can interfere at all. That's the clue.
+- Then the reveal — present the master correlation `⟨Ei*(r1,t) Ej(r2,t+τ)⟩` and
+  show that everything is a **slice** of it:
   - vary the **component** index (i,j) → **polarization** (the J from S3, recalled).
   - vary the **time** separation τ → **temporal coherence**: correlation decays
     over the coherence time τ_c; wide spectrum ↔ short τ_c (Wiener–Khinchin, named).
@@ -141,17 +133,18 @@ or concatenated into the full film. Target ~15–30s each.
     (van Cittert–Zernike, named).
 - Beat: polarization, temporal coherence, and spatial coherence are the **same
   statistical object** of the field — sliced along component, time, and space.
-  Framing depth only (no interferometer derivations; see Non-goals).
+  The Fresnel–Arago observation was this connection showing through. Framing
+  depth only (no interferometer derivations; see Non-goals).
 
-### S10 — *The unified matrix: J → W* (`s10_unified.py` → `S10Unified`)
-- Formalize S9's insight: the **cross-spectral density matrix**
+### S9 — *The unified matrix: J → W* (`s9_unified.py` → `S9Unified`)
+- Formalize S8's insight: the **cross-spectral density matrix**
   `W(r1, r2, ω) = ⟨E*(r1) Eᵀ(r2)⟩` (Wolf, 2003) holds all the slices at once.
 - Show the reduction `J(r) = W(r, r)` — everything in S1–S7 is the single-point
   special case. Introduce Wolf's **spectral degree of coherence** η, and show the
   degree of polarization P(r) emerging from the single-point block W(r,r).
 - Beat: one 2×2 matrix field unifies interference *and* polarization.
 
-### S11 — *The modern frontier* (`s11_frontier.py` → `S11Frontier`) — conceptual
+### S10 — *The modern frontier* (`s10_frontier.py` → `S10Frontier`) — conceptual
 - Conceptual overview (light on formalism):
   - Two inequivalent "degrees of coherence": Wolf's η vs the electromagnetic
     degree μ (Tervo–Setälä–Friberg) — same field, different questions.
@@ -160,8 +153,6 @@ or concatenated into the full film. Target ~15–30s each.
     classical theory to quantum-information language.
 - Beat: the humble 2×2 correlation matrix we built in S3 is still an active
   research frontier. Series capstone.
-
-*(Scene-number note: S9 `s9_faces.py`, S10 `s10_unified.py`, S11 `s11_frontier.py`.)*
 
 ## Shared components (reused across scenes, live in `shared/`)
 
@@ -179,13 +170,13 @@ reuse them.
   cloud consistent with J (seeded; **no** `Math.random`/`np.random` without a
   fixed seed, so renders are reproducible).
 - `temporal_g1(field_samples, tau) -> complex` — normalized temporal coherence
-  g⁽¹⁾(τ) = ⟨E*(t)E(t+τ)⟩/⟨|E|²⟩, for the S9 temporal slice (framing).
+  g⁽¹⁾(τ) = ⟨E*(t)E(t+τ)⟩/⟨|E|²⟩, for the S8 temporal slice (framing).
 - `spatial_mu(field_r1, field_r2) -> complex` — normalized spatial coherence
-  (complex degree μ), for the S9 spatial slice (framing).
+  (complex degree μ), for the S8 spatial slice (framing).
 - `cross_spectral_density(fields_r1, fields_r2) -> 2x2 complex` — W(r1,r2,ω) from
-  ensembles at two points; `W(r,r)` reduces to J (used S10).
-- `wolf_degree_of_coherence(W12, W11, W22) -> complex` — Wolf's η (S10).
-- `em_degree_of_coherence(W12, W11, W22) -> float` — Tervo–Setälä–Friberg μ (S11).
+  ensembles at two points; `W(r,r)` reduces to J (used S9).
+- `wolf_degree_of_coherence(W12, W11, W22) -> complex` — Wolf's η (S9).
+- `em_degree_of_coherence(W12, W11, W22) -> float` — Tervo–Setälä–Friberg μ (S10).
 
 ### `shared/em.py` — polarization/EM mobjects
 - `EMWave` — 3D travelling-wave group: E-field arrows/curve (blue) + B-field
@@ -197,14 +188,14 @@ reuse them.
   Used S3–S6.
 - `PoincareSphere` — sphere, S1/S2/S3 axes, `add_state(stokes, label)` plotting
   points on/inside by degree of polarization. Used S7.
-- `TwoBeamInterference` — Young-style two-source interference with per-beam
-  polarization (arrow) and a fringe pattern whose visibility tracks the beams'
-  polarization overlap. Used S8.
+- `TwoBeamInterference` — two beams with per-beam polarization (arrow) and a
+  fringe pattern whose visibility tracks the beams' polarization overlap. Used for
+  the S8 Fresnel–Arago cold-open (laws 1 & 2 observation only).
 - `CorrelationSlices` — a diagram of the master correlation with three selectable
   slices (component / time / space) and their small companion plots (covariance
-  ellipse, g⁽¹⁾(τ) decay, μ vs separation). Used S9.
+  ellipse, g⁽¹⁾(τ) decay, μ vs separation). Used S8.
 - `MatrixField` — a lightweight visual of the two-point W(r1,r2) as a 2×2 matrix
-  attached to a pair of points, with the `J = W(r,r)` collapse animation. Used S10.
+  attached to a pair of points, with the `J = W(r,r)` collapse animation. Used S9.
 
 ### `shared/scenes.py` additions
 - `Base3DScene(ThreeDScene)` — applies the shared background and provides camera
@@ -222,10 +213,9 @@ projects/02_polarization/
 ├── s5_amplitude.py    # S5Amplitude
 ├── s6_depol.py        # S6Depolarization
 ├── s7_poincare.py     # S7Poincare
-├── s8_fresnel_arago.py# S8FresnelArago
-├── s9_faces.py        # S9Faces  (three faces of one correlation)
-├── s10_unified.py     # S10Unified  (J → W)
-└── s11_frontier.py    # S11Frontier
+├── s8_faces.py        # S8Faces  (Fresnel–Arago hook + three faces of one correlation)
+├── s9_unified.py      # S9Unified  (J → W)
+└── s10_frontier.py    # S10Frontier
 
 shared/
 ├── optics.py          # NEW — polarization & coherence math (J, Stokes, W, η, μ, g1)
@@ -253,7 +243,7 @@ shared/
   them — check the wave, camera end-on transition, scatter/ellipse, sphere.
 - Final passes at `-qh` (1080p).
 - **Full-series concat:** a `make series` target / small ffmpeg concat step
-  stitches S1…S11 into one `polarization.mp4` (added once individual scenes pass).
+  stitches S1…S10 into one `polarization.mp4` (added once individual scenes pass).
 
 ## Non-goals (this series)
 
@@ -261,12 +251,16 @@ shared/
 - Polarizers & Malus's law (a separate future video; the shared `EMWave` and
   `TransverseField` will be reused there).
 - Real detector physics beyond the "too fast to measure" motivation.
+- **Fresnel–Arago laws 3 & 4.** Only laws 1 & 2 appear (as the S8 cold-open
+  observation). Laws 3 & 4 require narrating beam preparation (the "experiment"
+  we deliberately skip) and their content — interference depends on mutual
+  coherence — is delivered properly by the unified theory in S8–S9.
 - **Full temporal/spatial coherence** (Michelson & Young interferometers,
-  Wiener–Khinchin and van Cittert–Zernike derivations). S9 introduces them only
+  Wiener–Khinchin and van Cittert–Zernike derivations). S8 introduces them only
   as *slices* of the master correlation at framing depth; the full treatment is a
   **future companion series** that will reuse `optics.temporal_g1`,
   `optics.spatial_mu`, and the shared mobjects.
-- Deep frontier formalism in S11 (kept conceptual by choice). Rigorous treatment
+- Deep frontier formalism in S10 (kept conceptual by choice). Rigorous treatment
   of classical entanglement, intrinsic degrees of coherence (Réfrégier–Goudail),
   and the η-vs-μ debate is a **future extension**, noted here so the shared
   `optics.py` primitives (`wolf_degree_of_coherence`, `em_degree_of_coherence`)
@@ -282,7 +276,7 @@ shared/
   fields*, Opt. Express **11**, 1137 (2003).
 - Born & Wolf, *Principles of Optics* — Stokes/coherence-matrix conventions.
 - L. Mandel & E. Wolf, *Optical Coherence and Quantum Optics*, Cambridge (1995)
-  — coherence tensor, Wiener–Khinchin, van Cittert–Zernike (S9 slices).
+  — coherence tensor, Wiener–Khinchin, van Cittert–Zernike (S8 slices).
 - X.-F. Qian & J. Eberly, *Entanglement and classical polarization states*,
   Opt. Lett. **36**, 4110 (2011) — coherence–polarization nonseparability.
 
