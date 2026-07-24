@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Arrow3D, VGroup, ParametricFunction, always_redraw, ValueTracker,
-    Dot, TracedPath, Arrow, Sphere, Dot3D, Line3D, Text,
+    VGroup, ParametricFunction, always_redraw, ValueTracker,
+    Dot, TracedPath, Arrow, Line, Sphere, Dot3D, Line3D, Text,
     Rectangle, MathTex, Matrix, RIGHT, DOWN, UP,
 )
 
@@ -15,13 +15,14 @@ from . import optics
 
 
 class EMWave(VGroup):
-    def __init__(self, axes, k=2.0, amplitude=1.5, n=60,
+    def __init__(self, axes, k=2.0, amplitude=1.5, n=60, arrow_count=16,
                  e_color=theme.ACCENT_1, b_color=theme.ACCENT_3, z_span=(-4, 4), **kw):
         super().__init__(**kw)
         self.axes = axes
         self.k = k
         self.amplitude = amplitude
         self.n = n
+        self.arrow_count = arrow_count
         self.z_span = z_span
         self.e_color = e_color
         self.b_color = b_color
@@ -43,22 +44,24 @@ class EMWave(VGroup):
         color = self.e_color if which == "E" else self.b_color
         return ParametricFunction(
             lambda z: self.field_point(z, ph, which),
-            t_range=[self.z_span[0], self.z_span[1], 0.05],
+            t_range=[self.z_span[0], self.z_span[1], 0.1],
             color=color, stroke_width=4,
         )
 
     def _arrows(self, which):
+        # Lightweight stroke-based field "comb": Line VMobjects project cheaply
+        # in 3D under the Cairo renderer, unlike Arrow3D cone-meshes (which are
+        # ~40x slower when rebuilt every frame via always_redraw).
         ph = self.phase.get_value()
         color = self.e_color if which == "E" else self.b_color
-        zs = np.linspace(self.z_span[0], self.z_span[1], self.n // 4)
+        zs = np.linspace(self.z_span[0], self.z_span[1], self.arrow_count)
         g = VGroup()
         for z in zs:
             base = self.axes.c2p(0, 0, z)
             tip = self.field_point(z, ph, which)
             if np.linalg.norm(tip - base) < 1e-3:
                 continue
-            g.add(Arrow3D(start=base, end=tip, color=color,
-                          thickness=0.01, height=0.12, base_radius=0.03))
+            g.add(Line(base, tip, color=color, stroke_width=3))
         return g
 
 
