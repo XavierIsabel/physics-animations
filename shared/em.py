@@ -232,8 +232,9 @@ class MatrixField(VGroup):
 
     def __init__(self, entries_tex=None, **kw):
         super().__init__(**kw)
-        entries_tex = entries_tex or [[r"\langle E_x^* E_x\rangle", r"\langle E_x^* E_y\rangle"],
-                                      [r"\langle E_y^* E_x\rangle", r"\langle E_y^* E_y\rangle"]]
+        # Convention (single source of truth = optics.py): J[i,j] = <E_i E_j*>.
+        entries_tex = entries_tex or [[r"\langle E_x E_x^*\rangle", r"\langle E_x E_y^*\rangle"],
+                                      [r"\langle E_y E_x^*\rangle", r"\langle E_y E_y^*\rangle"]]
         self.matrix = Matrix(entries_tex, h_buff=2.6)
         self.matrix.set_color(theme.FG)
         self.add(self.matrix)
