@@ -84,3 +84,19 @@ def test_add_state_partial_polarization_radius():
     dot = sph.add_state(J, color=None)
     # P·radius = 0.5·2.0 = 1.0 along the s1 axis
     np.testing.assert_allclose(dot.get_center(), [1.0, 0, 0], atol=1e-9)
+
+
+from shared.em import TwoBeamInterference
+
+
+def test_interference_visibility_parallel_vs_orthogonal():
+    parallel = TwoBeamInterference(angle1=0.0, angle2=0.0)
+    orthogonal = TwoBeamInterference(angle1=0.0, angle2=np.pi / 2)
+    assert parallel.visibility == pytest.approx(1.0)
+    assert orthogonal.visibility == pytest.approx(0.0, abs=1e-9)
+
+
+def test_interference_set_angles_updates_visibility():
+    tbi = TwoBeamInterference(angle1=0.0, angle2=0.0)
+    tbi.set_angles(0.0, np.pi / 3)
+    assert tbi.visibility == pytest.approx(np.cos(np.pi / 3) ** 2)

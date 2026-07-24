@@ -7,6 +7,7 @@ import numpy as np
 from manim import (
     Arrow3D, VGroup, ParametricFunction, always_redraw, ValueTracker,
     Dot, TracedPath, Arrow, Sphere, Dot3D, Line3D, Text,
+    Rectangle, MathTex, Matrix, RIGHT, DOWN, UP,
 )
 
 from . import theme
@@ -158,3 +159,81 @@ class PoincareSphere(VGroup):
             txt.next_to(dot, np.array([1, 1, 0]) * 0.2)
             self.add(txt)
         return dot
+
+
+class TwoBeamInterference(VGroup):
+    """Two polarization arrows plus a fringe pattern whose contrast tracks
+    the overlap visibility = cos(angle1 - angle2)^2 (Malus-law-like)."""
+
+    def __init__(self, angle1=0.0, angle2=0.0, x_range=(-3, 3), n=200, **kw):
+        super().__init__(**kw)
+        self.x_range = x_range
+        self.n = n
+        self.fringes = VGroup()
+        self.arrows = VGroup()
+        self.set_angles(angle1, angle2)
+        self.add(self.fringes, self.arrows)
+
+    def set_angles(self, a1, a2):
+        self.angle1, self.angle2 = a1, a2
+        self.visibility = float(np.cos(a1 - a2) ** 2)
+        self.fringes.become(self._make_fringes())
+        self.arrows.become(self._make_arrows())
+        return self
+
+    def _make_fringes(self):
+        g = VGroup()
+        xs = np.linspace(self.x_range[0], self.x_range[1], self.n)
+        for x in xs:
+            I = 0.5 * (1 + self.visibility * np.cos(6 * x))
+            bar = Rectangle(width=(self.x_range[1] - self.x_range[0]) / self.n,
+                            height=1.2, stroke_width=0,
+                            fill_color=theme.ACCENT_1, fill_opacity=I)
+            bar.move_to(np.array([x, 0, 0]))
+            g.add(bar)
+        return g
+
+    def _make_arrows(self):
+        g = VGroup()
+        for ang, col in [(self.angle1, theme.ACCENT_2), (self.angle2, theme.ACCENT_3)]:
+            d = np.array([np.cos(ang), np.sin(ang), 0]) * 0.5
+            g.add(Arrow(-d, d, buff=0, color=col))
+        g.arrange(RIGHT, buff=1.0).next_to(self.fringes, UP, buff=0.5)
+        return g
+
+
+class CorrelationSlices(VGroup):
+    """Three labeled boxes illustrating which coherence slice is varied:
+    component (i, j), time (τ), or space (r1, r2)."""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.slices = {}
+        specs = [("component", "vary i, j", theme.ACCENT_1),
+                 ("time", "vary τ", theme.ACCENT_2),
+                 ("space", "vary r₁, r₂", theme.ACCENT_3)]
+        row = VGroup()
+        for key, label, col in specs:
+            box = Rectangle(width=2.2, height=1.6, stroke_color=col, stroke_width=2)
+            txt = Text(label, font=theme.FONT, font_size=theme.LABEL_SIZE, color=col)
+            txt.move_to(box.get_center())
+            item = VGroup(box, txt)
+            self.slices[key] = item
+            row.add(item)
+        row.arrange(RIGHT, buff=0.6)
+        self.add(row)
+
+
+class MatrixField(VGroup):
+    """2x2 Matrix display of the coherence-matrix entries."""
+
+    def __init__(self, entries_tex=None, **kw):
+        super().__init__(**kw)
+        entries_tex = entries_tex or [[r"\langle E_x^* E_x\rangle", r"\langle E_x^* E_y\rangle"],
+                                      [r"\langle E_y^* E_x\rangle", r"\langle E_y^* E_y\rangle"]]
+        self.matrix = Matrix(entries_tex, h_buff=2.6)
+        self.matrix.set_color(theme.FG)
+        self.add(self.matrix)
+
+    def collapse_label(self):
+        return MathTex(r"J(\mathbf{r}) = W(\mathbf{r},\mathbf{r},\omega)").set_color(theme.HIGHLIGHT)
