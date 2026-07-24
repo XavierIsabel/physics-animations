@@ -23,14 +23,15 @@ def test_emwave_field_point_shapes_and_transverse():
     p_e = wave.field_point(0.0, 0.0, which="E")
     p_b = wave.field_point(0.0, 0.0, which="B")
     assert p_e.shape == (3,)
-    # At z=0, phase=0: sin(0)=0 -> both fields sit on the axis (origin).
+    # At s=0, phase=0: sin(0)=0 -> both fields sit on the propagation axis.
     np.testing.assert_allclose(p_e, axes.c2p(0, 0, 0), atol=1e-9)
-    # Quarter wavelength along z with k=1 -> E peaks in x, B peaks in y.
-    zq = np.pi / 2
-    p_e = wave.field_point(zq, 0.0, which="E")
-    p_b = wave.field_point(zq, 0.0, which="B")
-    assert abs((p_e - axes.c2p(0, 0, zq))[0]) > 0.5   # E displaced in x
-    assert abs((p_b - axes.c2p(0, 0, zq))[1]) > 0.5   # B displaced in y
+    # Quarter wavelength along the propagation axis x (k=1): E peaks along z
+    # (vertical), B peaks along y (depth); both stay at longitudinal position sq.
+    sq = np.pi / 2
+    p_e = wave.field_point(sq, 0.0, which="E")
+    p_b = wave.field_point(sq, 0.0, which="B")
+    assert abs((p_e - axes.c2p(sq, 0, 0))[2]) > 0.5   # E displaced in z (vertical)
+    assert abs((p_b - axes.c2p(sq, 0, 0))[1]) > 0.5   # B displaced in y (depth)
 
 
 from manim import NumberPlane

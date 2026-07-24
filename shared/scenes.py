@@ -69,8 +69,11 @@ class Base3DScene(ThreeDScene):
         self.camera.background_color = theme.BG
 
     def side_view(self, **kwargs):
-        self.set_camera_orientation(phi=70 * DEGREES, theta=-70 * DEGREES, **kwargs)
+        # Propagation is along +x (horizontal). A 3/4 view: +x reads left->right,
+        # z (E) vertical, y (B) into depth.
+        self.set_camera_orientation(phi=72 * DEGREES, theta=-72 * DEGREES, **kwargs)
 
     def face_beam(self, **kwargs):
-        # Look straight down the +z propagation axis (end-on).
-        self.set_camera_orientation(phi=0 * DEGREES, theta=-90 * DEGREES, **kwargs)
+        # Look straight down the +x propagation axis (end-on): the transverse
+        # (y, z) plane faces the camera.
+        self.set_camera_orientation(phi=90 * DEGREES, theta=0 * DEGREES, **kwargs)

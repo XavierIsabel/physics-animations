@@ -16,13 +16,13 @@ from . import optics
 
 class EMWave(VGroup):
     def __init__(self, axes, k=2.0, amplitude=1.5, arrow_count=16,
-                 e_color=theme.ACCENT_1, b_color=theme.ACCENT_3, z_span=(-4, 4), **kw):
+                 e_color=theme.ACCENT_1, b_color=theme.ACCENT_3, prop_span=(-4, 4), **kw):
         super().__init__(**kw)
         self.axes = axes
         self.k = k
         self.amplitude = amplitude
         self.arrow_count = arrow_count
-        self.z_span = z_span
+        self.prop_span = prop_span
         self.e_color = e_color
         self.b_color = b_color
         self.phase = ValueTracker(0.0)
@@ -32,18 +32,20 @@ class EMWave(VGroup):
         self.e_arrows = always_redraw(lambda: self._arrows("E"))
         self.add(self.e_curve, self.b_curve, self.e_arrows)
 
-    def field_point(self, z, phase, which="E") -> np.ndarray:
-        disp = self.amplitude * np.sin(self.k * z - phase)
+    def field_point(self, s, phase, which="E") -> np.ndarray:
+        # Propagate along world +x (reads left->right on screen); E oscillates
+        # along +z (vertical), B along +y (into depth) — the textbook layout.
+        disp = self.amplitude * np.sin(self.k * s - phase)
         if which == "E":
-            return self.axes.c2p(disp, 0, z)
-        return self.axes.c2p(0, disp, z)
+            return self.axes.c2p(s, 0, disp)
+        return self.axes.c2p(s, disp, 0)
 
     def _curve(self, which):
         ph = self.phase.get_value()
         color = self.e_color if which == "E" else self.b_color
         return ParametricFunction(
-            lambda z: self.field_point(z, ph, which),
-            t_range=[self.z_span[0], self.z_span[1], 0.1],
+            lambda s: self.field_point(s, ph, which),
+            t_range=[self.prop_span[0], self.prop_span[1], 0.1],
             color=color, stroke_width=4,
         )
 
@@ -53,11 +55,11 @@ class EMWave(VGroup):
         # ~40x slower when rebuilt every frame via always_redraw).
         ph = self.phase.get_value()
         color = self.e_color if which == "E" else self.b_color
-        zs = np.linspace(self.z_span[0], self.z_span[1], self.arrow_count)
+        ss = np.linspace(self.prop_span[0], self.prop_span[1], self.arrow_count)
         g = VGroup()
-        for z in zs:
-            base = self.axes.c2p(0, 0, z)
-            tip = self.field_point(z, ph, which)
+        for s in ss:
+            base = self.axes.c2p(s, 0, 0)
+            tip = self.field_point(s, ph, which)
             if np.linalg.norm(tip - base) < 1e-3:
                 continue
             g.add(Line(base, tip, color=color, stroke_width=3))
