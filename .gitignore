@@ -11,3 +11,6 @@ wheels/
 
 # Manim render output
 media/
+
+# Subagent-driven-development scratch
+.superpowers/
