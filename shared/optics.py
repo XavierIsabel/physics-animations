@@ -77,3 +77,43 @@ def sample_transverse_field(J, n, seed=SEED) -> np.ndarray:
     cov = 0.5 * (cov + cov.T)  # symmetrize against fp drift
     rng = np.random.default_rng(seed)
     return rng.multivariate_normal(mean=[0.0, 0.0], cov=cov, size=n)
+
+
+def temporal_g1(field_samples, tau) -> complex:
+    """Normalized temporal first-order coherence <E*(t)E(t+tau)>/<|E|^2>."""
+    E = np.asarray(field_samples, dtype=complex)
+    tau = int(tau)
+    denom = np.mean(np.abs(E) ** 2)
+    if tau == 0:
+        return complex(np.mean(E.conj() * E) / denom)
+    num = np.mean(E[:-tau].conj() * E[tau:])
+    return complex(num / denom)
+
+
+def spatial_mu(field_r1, field_r2) -> complex:
+    """Normalized cross-correlation of two complex 1-D ensembles."""
+    a = np.asarray(field_r1, dtype=complex)
+    b = np.asarray(field_r2, dtype=complex)
+    num = np.mean(a.conj() * b)
+    denom = np.sqrt(np.mean(np.abs(a) ** 2) * np.mean(np.abs(b) ** 2))
+    return complex(num / denom)
+
+
+def cross_spectral_density(fields_r1, fields_r2) -> np.ndarray:
+    """2x2 cross-spectral density W[i,j] = <E_i*(r1) E_j(r2)> from (N,2) ensembles."""
+    A = np.asarray(fields_r1, dtype=complex)
+    B = np.asarray(fields_r2, dtype=complex)
+    return np.einsum("ni,nj->ij", A.conj(), B) / A.shape[0]
+
+
+def wolf_degree_of_coherence(W12, W11, W22) -> complex:
+    """eta = tr W12 / sqrt(tr W11 * tr W22)."""
+    W12, W11, W22 = (np.asarray(x, dtype=complex) for x in (W12, W11, W22))
+    return complex(np.trace(W12) / np.sqrt(np.trace(W11) * np.trace(W22)))
+
+
+def em_degree_of_coherence(W12, W11, W22) -> float:
+    """mu^2 = tr(W12^dagger W12) / (tr W11 * tr W22)."""
+    W12, W11, W22 = (np.asarray(x, dtype=complex) for x in (W12, W11, W22))
+    num = np.trace(W12.conj().T @ W12).real
+    return float(np.sqrt(num / (np.trace(W11).real * np.trace(W22).real)))

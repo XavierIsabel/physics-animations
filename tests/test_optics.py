@@ -75,3 +75,47 @@ def test_sampling_covariance_matches():
     pts = optics.sample_transverse_field(J, 200000)
     cov = np.cov(pts.T)
     np.testing.assert_allclose(cov, 0.5 * J.real, atol=2e-2)
+
+
+def test_g1_zero_lag_is_one():
+    t = np.arange(1000)
+    E = np.exp(1j * 0.3 * t)
+    assert optics.temporal_g1(E, 0) == pytest.approx(1.0)
+
+
+def test_g1_monochromatic_unit_modulus():
+    t = np.arange(2000)
+    E = np.exp(1j * 0.3 * t)
+    assert abs(optics.temporal_g1(E, 17)) == pytest.approx(1.0, abs=1e-9)
+
+
+def test_spatial_mu_identical_fields():
+    rng = np.random.default_rng(0)
+    f = rng.normal(size=1000) + 1j * rng.normal(size=1000)
+    assert abs(optics.spatial_mu(f, f)) == pytest.approx(1.0)
+
+
+def test_csd_reduces_to_coherence():
+    rng = np.random.default_rng(1)
+    E = rng.normal(size=(5000, 2)) + 1j * rng.normal(size=(5000, 2))
+    W = optics.cross_spectral_density(E, E)
+    J = optics.jones_to_coherence(None, ensemble=E)
+    # W[i,j] = <E_i* E_j> = conj(J[i,j]); both Hermitian so W == J.conj()
+    np.testing.assert_allclose(W, J.conj(), atol=1e-9)
+
+
+def test_degrees_of_coherence_fully_coherent():
+    # A rank-1 (fully coherent, fully polarized) W gives eta = mu = 1.
+    v = np.array([0.8, 0.6 + 0.1j], dtype=complex)
+    W = np.outer(v.conj(), v)  # Hermitian, rank 1
+    eta = optics.wolf_degree_of_coherence(W, W, W)
+    mu = optics.em_degree_of_coherence(W, W, W)
+    assert abs(eta) == pytest.approx(1.0, abs=1e-9)
+    assert mu == pytest.approx(1.0, abs=1e-9)
+
+
+def test_em_mu_coincident_relates_to_dop():
+    # At coincident points mu^2 = (1 + P^2)/2 — here unpolarized -> 1/sqrt(2).
+    W = np.eye(2, dtype=complex) * 0.5
+    mu = optics.em_degree_of_coherence(W, W, W)
+    assert mu == pytest.approx(1 / np.sqrt(2), abs=1e-9)
