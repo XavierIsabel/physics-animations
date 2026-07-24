@@ -7,7 +7,7 @@ every project updates.
 
 from __future__ import annotations
 
-from manim import ManimColor
+from manim import ManimColor, VGroup
 
 # --- Palette -----------------------------------------------------------------
 # A calm dark theme. Swap these values to re-skin every animation at once.
@@ -43,3 +43,23 @@ LABEL_SIZE = 24
 
 # --- Layout ------------------------------------------------------------------
 TITLE_TO_EDGE = 0.6           # buffer for titles pinned to the top edge
+
+
+def depth_opacity(z, z_near=-3.0, z_far=3.0, lo=0.25, hi=1.0) -> float:
+    """Linear depth cue: nearer (larger z) -> more opaque. Clamped to [lo, hi]."""
+    t = (z - z_near) / (z_far - z_near)
+    t = max(0.0, min(1.0, t))
+    return lo + (hi - lo) * t
+
+
+def glow(mobject, color=None, layers=4, width=8, base_opacity=0.35):
+    """Wrap `mobject` in faint wider stroke copies behind it for a glow look."""
+    color = color or mobject.get_color()
+    group = VGroup()
+    for i in range(layers, 0, -1):
+        halo = mobject.copy().set_stroke(
+            color=color, width=width * i, opacity=base_opacity / i
+        ).set_fill(opacity=0)
+        group.add(halo)
+    group.add(mobject)
+    return group

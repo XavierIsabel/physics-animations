@@ -7,12 +7,14 @@ and common helpers (titled intros, consistent transitions, etc.).
 from __future__ import annotations
 
 from manim import (
+    DEGREES,
     DOWN,
     UP,
     FadeIn,
     FadeOut,
     Scene,
     Text,
+    ThreeDScene,
     Write,
 )
 
@@ -57,3 +59,18 @@ class BaseScene(Scene):
             font_size=theme.BODY_SIZE,
             color=theme.MUTED,
         ).to_edge(UP, buff=theme.TITLE_TO_EDGE)
+
+
+class Base3DScene(ThreeDScene):
+    """ThreeDScene with the shared background and camera-pose helpers."""
+
+    def setup(self):
+        super().setup()
+        self.camera.background_color = theme.BG
+
+    def side_view(self, **kwargs):
+        self.set_camera_orientation(phi=70 * DEGREES, theta=-70 * DEGREES, **kwargs)
+
+    def face_beam(self, **kwargs):
+        # Look straight down the +z propagation axis (end-on).
+        self.set_camera_orientation(phi=0 * DEGREES, theta=-90 * DEGREES, **kwargs)
