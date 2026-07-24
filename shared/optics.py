@@ -42,3 +42,38 @@ def degree_of_polarization(J) -> float:
         return 0.0
     val = 1.0 - 4.0 * np.linalg.det(J).real / (tr * tr)
     return float(np.sqrt(max(0.0, min(1.0, val))))
+
+
+def polarization_ellipse(J) -> dict:
+    """Ellipse traced by the (polarized part of the) real field.
+
+    Take the dominant eigenvector w (eigenvalue λ) of Hermitian J; the fully
+    polarized Jones vector is v = sqrt(λ)·w. The real field Re(v e^{-iωt})
+    traces θ -> a cos θ + b sin θ with a = Re v, b = Im v.
+    """
+    J = np.asarray(J, dtype=complex)
+    vals, vecs = np.linalg.eigh(J)  # ascending
+    v = np.sqrt(max(vals[-1].real, 0.0)) * vecs[:, -1]
+    a = v.real
+    b = v.imag
+    C = 0.5 * (np.outer(a, a) + np.outer(b, b))
+    evals, evecs = np.linalg.eigh(C)  # ascending, real symmetric
+    semi_minor = float(np.sqrt(2.0 * max(evals[0], 0.0)))
+    semi_major = float(np.sqrt(2.0 * max(evals[1], 0.0)))
+    major_axis = evecs[:, 1]
+    tilt = float(np.arctan2(major_axis[1], major_axis[0]))
+    # Normalize tilt into (-pi/2, pi/2] (axis is a line, not a ray).
+    if tilt > np.pi / 2:
+        tilt -= np.pi
+    elif tilt <= -np.pi / 2:
+        tilt += np.pi
+    return {"a": a, "b": b, "semi_major": semi_major, "semi_minor": semi_minor, "tilt": tilt}
+
+
+def sample_transverse_field(J, n, seed=SEED) -> np.ndarray:
+    """Seeded real (n,2) samples with covariance 0.5*Re(J) (zero mean)."""
+    J = np.asarray(J, dtype=complex)
+    cov = 0.5 * J.real
+    cov = 0.5 * (cov + cov.T)  # symmetrize against fp drift
+    rng = np.random.default_rng(seed)
+    return rng.multivariate_normal(mean=[0.0, 0.0], cov=cov, size=n)

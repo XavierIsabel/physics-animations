@@ -41,3 +41,37 @@ def test_dop_ensemble_partial():
     ens = np.array([[1, 0], [0, 1]], dtype=complex)
     J = optics.jones_to_coherence(None, ensemble=ens)
     assert optics.degree_of_polarization(J) == pytest.approx(0.0, abs=1e-12)
+
+
+def test_ellipse_circular_is_round():
+    v = np.array([1.0, 1.0j], dtype=complex) / np.sqrt(2)
+    e = optics.polarization_ellipse(optics.jones_to_coherence(v))
+    assert e["semi_major"] == pytest.approx(e["semi_minor"], rel=1e-6)
+
+
+def test_ellipse_linear_is_degenerate():
+    e = optics.polarization_ellipse(optics.jones_to_coherence(np.array([1.0, 0.0], dtype=complex)))
+    assert e["semi_minor"] == pytest.approx(0.0, abs=1e-9)
+    assert e["tilt"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_ellipse_45deg_tilt():
+    v = np.array([1.0, 1.0], dtype=complex) / np.sqrt(2)
+    e = optics.polarization_ellipse(optics.jones_to_coherence(v))
+    assert e["tilt"] == pytest.approx(np.pi / 4, abs=1e-6)
+
+
+def test_sampling_reproducible_and_shaped():
+    J = optics.jones_to_coherence(np.array([0.8, 0.6], dtype=complex))
+    a = optics.sample_transverse_field(J, 500)
+    b = optics.sample_transverse_field(J, 500)
+    assert a.shape == (500, 2)
+    np.testing.assert_allclose(a, b)  # same seed -> identical
+
+
+def test_sampling_covariance_matches():
+    v = np.array([0.9, 0.4 + 0.2j], dtype=complex)
+    J = optics.jones_to_coherence(v)
+    pts = optics.sample_transverse_field(J, 200000)
+    cov = np.cov(pts.T)
+    np.testing.assert_allclose(cov, 0.5 * J.real, atol=2e-2)
