@@ -7,7 +7,12 @@ Render with (from the repo root):
 
 from __future__ import annotations
 
-from manim import ThreeDAxes, Create, FadeOut, Text, UP, PI, rate_functions
+import numpy as np
+from manim import (
+    ThreeDAxes, Create, FadeIn, FadeOut, Text, Tex, MathTex, VGroup,
+    Rectangle, Arrow, DecimalNumber,
+    PI, UP, DOWN, LEFT, RIGHT, rate_functions,
+)
 
 from shared.scenes import Base3DScene
 from shared.em import EMWave
@@ -39,3 +44,29 @@ class S1Wave(Base3DScene):
                   run_time=3, rate_func=rate_functions.ease_in_sine)
         self.wait(0.5)
         self.play(FadeOut(wave), FadeOut(axes), FadeOut(fast))
+
+        # --- All a detector ever hands back is one steady number --------------
+        # Screen-space overlay: this is a ThreeDScene, so the panel has to be
+        # pinned to the frame or the camera pose would skew it.
+        box = Rectangle(width=2.6, height=1.9, stroke_color=theme.ACCENT_4,
+                        stroke_width=3, fill_color=theme.ACCENT_4,
+                        fill_opacity=0.12).move_to(RIGHT * 3.1)
+        beam = Arrow(LEFT * 4.6, box.get_left(), buff=0.1,
+                     color=theme.ACCENT_1, stroke_width=5)
+        det_lab = Text("detector", font=theme.FONT, font_size=theme.LABEL_SIZE,
+                       color=theme.MUTED).next_to(box, DOWN, buff=0.25)
+        readout = VGroup(
+            MathTex(r"I =", font_size=52, color=theme.HIGHLIGHT),
+            DecimalNumber(1.00, num_decimal_places=2, font_size=52,
+                          color=theme.HIGHLIGHT),
+        ).arrange(RIGHT, buff=0.2).move_to(box.get_center())
+        panel = VGroup(beam, box, det_lab, readout)
+        caption = Tex(r"all you ever get back is \emph{one steady number}",
+                      font_size=36, color=theme.FG).to_edge(DOWN, buff=0.7)
+
+        self.add_fixed_in_frame_mobjects(panel, caption)
+        self.remove(panel, caption)          # re-added by the FadeIn below
+        self.play(Create(beam), FadeIn(box), FadeIn(det_lab), run_time=1.0)
+        self.play(FadeIn(readout), run_time=0.8)
+        self.play(FadeIn(caption))
+        self.wait(2.5)
