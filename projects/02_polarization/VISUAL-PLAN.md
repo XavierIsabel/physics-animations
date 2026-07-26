@@ -19,7 +19,7 @@ text-lists with real visuals. Status tracked here so the work can resume cleanly
 - **S4 energy** — ✅ DONE. Geometric `(a+b)²` square: a²(blue) · b²(green) · two
   a·b(amber) = the correlation as a measurable area; analyzer rotates → cross-term
   area grows.
-- **S2 why-E** — TODO. **Driven electron:** E shoves a charge back and forth
+- **S2 why-E** — DONE (driven electron; renders, not yet frame-reviewed/paced). **Driven electron:** E shoves a charge back and forth
   (big); magnetic `v×B` force = tiny perpendicular twitch → "matter feels E". Then
   B as E's locked 90° twin ("same info — plane wave"); a quick Faraday-rotation
   vignette (ellipse rotating through a medium) for the μ-tensor caveat. Minimal

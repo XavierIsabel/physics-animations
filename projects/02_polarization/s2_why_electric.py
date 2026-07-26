@@ -1,23 +1,19 @@
-"""S? — Why the electric field (and not the magnetic one)?
+"""S2 — Why the electric field: a charge in matter is driven by E.
 
-The wave carries both E and B. We describe polarization with E because:
-
-  * Matter responds to E. The Lorentz force on a charge is F = q(E + v x B);
-    for bound charges v << c, so the magnetic part is smaller by ~v/c.
-  * B is harder to measure directly.
-
-For a plane wave in vacuum, B = (k_hat x E)/c, so B's polarization is just E's
-rotated 90 deg -- identical information. This is NOT universal: in a medium the
-constitutive relations D = eps E, B = mu H apply, and in magnetic / magneto-optic
-materials mu is a tensor (B and H not parallel). Then E and B decouple, effects
-like Faraday rotation appear, and magnetic polarization becomes its own subject.
+The wave's electric field shoves a charge back and forth (a big oscillation);
+the magnetic force q v x B is a tiny perpendicular twitch, smaller by ~v/c. So
+matter responds to E. For a plane wave B is just E rotated 90 degrees -- the same
+polarization information -- but in a magnetic medium (mu a tensor) E and B
+decouple and effects like Faraday rotation appear.
 """
 
 from __future__ import annotations
 
+import numpy as np
 from manim import (
-    Tex, MathTex, VGroup, Create, FadeIn, FadeOut, Write, Indicate,
-    SurroundingRectangle, UP, DOWN,
+    Dot, Arrow, DoubleArrow, Tex, MathTex, VGroup, Ellipse,
+    Create, FadeIn, FadeOut, always_redraw, ValueTracker, rate_functions,
+    UP, DOWN, LEFT, RIGHT,
 )
 
 from shared.scenes import BaseScene
@@ -29,43 +25,58 @@ class S2WhyElectric(BaseScene):
         title = self.pin_title("why the electric field, not the magnetic one?")
         self.play(FadeIn(title))
 
-        # Matter responds to E: the Lorentz force, magnetic part ~ v/c smaller.
-        lorentz = MathTex(
-            r"\mathbf{F} = q\big(\mathbf{E} + ", r"\mathbf{v}\times\mathbf{B}", r"\big)",
-            font_size=52,
-        ).shift(UP * 1.6)
-        lorentz[0].set_color(theme.FG)
-        lorentz[1].set_color(theme.ACCENT_3)
-        lorentz[2].set_color(theme.FG)
-        self.play(Write(lorentz))
+        # --- A charge driven by E (big) vs the magnetic twitch (tiny) --------
+        base = LEFT * 3.2
+        phase = ValueTracker(0.0)
+        amp = 1.3
 
-        small = MathTex(r"\frac{|\mathbf{v}\times\mathbf{B}|}{|\mathbf{E}|}\sim \frac{v}{c}\ll 1"
-                        r"\quad(\text{bound charges: } v\ll c)",
-                        font_size=38, color=theme.MUTED).next_to(lorentz, DOWN, buff=0.5)
-        self.play(Indicate(lorentz[1], color=theme.ACCENT_3), FadeIn(small))
-        resp = Tex(r"matter responds to $\mathbf{E}$ --- and $\mathbf{B}$ is harder to measure",
-                   font_size=36, color=theme.FG).next_to(small, DOWN, buff=0.55)
-        self.play(FadeIn(resp))
-        self.wait(0.8)
-        self.play(FadeOut(VGroup(lorentz, small, resp)))
+        def y():
+            return amp * np.sin(phase.get_value())
 
-        # Plane wave: B is a rotated copy of E -> same polarization info.
-        plane = MathTex(r"\text{plane wave:}\quad \mathbf{B} = \tfrac{1}{c}\,\hat{\mathbf{k}}\times\mathbf{E}",
-                        font_size=46, color=theme.FG).shift(UP * 1.4)
-        same = Tex(r"$\Rightarrow$ B's polarization is E's, rotated $90^\circ$ --- \emph{identical information}",
-                   font_size=34, color=theme.ACCENT_2).next_to(plane, DOWN, buff=0.5)
-        box = SurroundingRectangle(VGroup(plane, same), color=theme.ACCENT_2, buff=0.3, corner_radius=0.1)
-        self.play(Write(plane), FadeIn(same), Create(box))
+        axis = DoubleArrow(base + DOWN * 1.7, base + UP * 1.7, buff=0,
+                           color=theme.ACCENT_1, stroke_width=3)
+        efield = MathTex(r"\mathbf{E}", color=theme.ACCENT_1, font_size=40).next_to(axis, UP, buff=0.15)
+        electron = always_redraw(lambda: Dot(base + UP * y(), radius=0.18, color=theme.NEGATIVE))
+        sign = always_redraw(lambda: MathTex("-", color=theme.BG, font_size=30).move_to(base + UP * y()))
+        eforce = always_redraw(lambda: Arrow(
+            base + UP * y(), base + UP * y() + UP * (0.9 * np.cos(phase.get_value())),
+            buff=0, color=theme.ACCENT_1, stroke_width=6))
+        bforce = always_redraw(lambda: Arrow(
+            base + UP * y(), base + UP * y() + RIGHT * (0.18 * np.cos(phase.get_value())),
+            buff=0, color=theme.HIGHLIGHT, stroke_width=3))
+
+        self.play(Create(axis), FadeIn(efield))
+        self.add(electron, sign, eforce, bforce)
+        blab = MathTex(r"q\,\mathbf{v}\times\mathbf{B}\sim \tfrac{v}{c}\;(\text{tiny})",
+                       color=theme.HIGHLIGHT, font_size=28).next_to(base, DOWN, buff=2.0)
+        self.play(FadeIn(blab))
+        self.play(phase.animate.set_value(6 * np.pi), run_time=4, rate_func=rate_functions.linear)
+        drive = Tex(r"matter is driven by $\mathbf{E}$", color=theme.FG, font_size=34).to_edge(DOWN, buff=0.4)
+        self.play(FadeIn(drive))
+        self.wait(0.6)
+        self.play(FadeOut(VGroup(axis, efield, blab, drive)),
+                  FadeOut(electron), FadeOut(sign), FadeOut(eforce), FadeOut(bforce))
+
+        # --- Plane wave: B is E's 90-degree twin (same info) ------------------
+        c = LEFT * 1.5 + UP * 0.2
+        earrow = Arrow(c, c + UP * 1.3, buff=0, color=theme.ACCENT_1)
+        barrow = Arrow(c, c + RIGHT * 1.3, buff=0, color=theme.ACCENT_3)
+        el = MathTex(r"\mathbf{E}", color=theme.ACCENT_1).next_to(earrow, UP, buff=0.1)
+        bl = MathTex(r"\mathbf{B}", color=theme.ACCENT_3).next_to(barrow, RIGHT, buff=0.1)
+        twin = Tex(r"plane wave: $\mathbf{B}=\tfrac1c\,\hat{\mathbf{k}}\times\mathbf{E}$ --- same information",
+                   color=theme.ACCENT_2, font_size=32).next_to(c, DOWN, buff=1.8)
+        self.play(Create(earrow), Create(barrow), FadeIn(el), FadeIn(bl))
+        self.play(FadeIn(twin))
         self.wait(0.6)
 
-        # ...but not in a medium: magneto-optics, Faraday rotation.
-        caveat = Tex(
-            r"in a medium ($\mathbf{D}=\varepsilon\mathbf{E}$, $\mathbf{B}=\mu\mathbf{H}$, "
-            r"$\mu$ a tensor):",
-            font_size=34, color=theme.FG).next_to(box, DOWN, buff=0.7)
-        caveat2 = Tex(r"E and B decouple --- Faraday rotation, magneto-optics --- "
-                      r"magnetic polarization is its own subject",
-                      font_size=30, color=theme.HIGHLIGHT).next_to(caveat, DOWN, buff=0.25)
-        self.play(FadeIn(caveat))
-        self.play(FadeIn(caveat2))
-        self.wait(1.5)
+        # --- Caveat: in a magnetic medium they decouple (Faraday rotation) ----
+        caveat = Tex(r"but in a magnetic medium ($\mu$ a tensor): "
+                     r"$\mathbf{E}$, $\mathbf{B}$ decouple --- Faraday rotation",
+                     color=theme.HIGHLIGHT, font_size=30).to_edge(DOWN, buff=0.4)
+        rot = ValueTracker(0.0)
+        far = always_redraw(lambda: Ellipse(width=1.4, height=0.6, color=theme.HIGHLIGHT,
+                                             stroke_width=3).move_to(RIGHT * 4.0 + UP * 0.3)
+                            .rotate(rot.get_value()))
+        self.play(FadeIn(caveat), FadeIn(far))
+        self.play(rot.animate.set_value(np.pi), run_time=2.5, rate_func=rate_functions.linear)
+        self.wait(1.0)
