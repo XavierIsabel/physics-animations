@@ -18,7 +18,7 @@ from manim import (
     Text, Tex, MathTex, VGroup, Circle, Ellipse, Rectangle, Line, Arrow, Dot,
     ParametricFunction, FadeIn, FadeOut, Write, Create,
     always_redraw, ValueTracker, rate_functions,
-    DEGREES, DOWN, ORIGIN,
+    DEGREES, DOWN, RIGHT, UP, ORIGIN,
 )
 
 from shared.scenes import BaseScene
@@ -61,30 +61,25 @@ def icon_phasor(c):
     return VGroup(ring, vec), [(ang, 4 * np.pi, rate_functions.smooth)]
 
 
-def icon_square(c):
-    """S4: the (a+b)^2 square, its cross-term area breathing."""
-    t = ValueTracker(18 * DEGREES)
-    A = 0.95
+def icon_analyzer(c):
+    """S4: mixing the components with a rotating analyzer direction u_theta.
 
-    def build():
-        a, b = A * np.cos(t.get_value()), A * np.sin(t.get_value())
-        # The square tiles up-and-right from its corner, so re-centre it on the
-        # cell every frame -- its total side (a + b) changes as t sweeps.
-        corner = c - np.array([(a + b) / 2, (a + b) / 2, 0])
-
-        def tile(w, h, cx, cy, color, op):
-            return Rectangle(width=max(w, 1e-3), height=max(h, 1e-3),
-                             stroke_color=theme.BG, stroke_width=0.6,
-                             fill_color=color, fill_opacity=op).move_to(
-                corner + np.array([cx, cy, 0]))
-
-        return VGroup(
-            tile(a, a, a / 2, a / 2, theme.ACCENT_1, 0.6),
-            tile(b, a, a + b / 2, a / 2, theme.HIGHLIGHT, 0.55),
-            tile(a, b, a / 2, a + b / 2, theme.HIGHLIGHT, 0.55),
-            tile(b, b, a + b / 2, a + b / 2, theme.ACCENT_2, 0.6))
-
-    return VGroup(always_redraw(build)), [(t, 45 * DEGREES, rate_functions.smooth)]
+    Replaces an earlier (a+b)^2 square icon: S4 no longer uses that square,
+    and a montage that replays a beat the viewer never saw is worse than no
+    montage. The x/y components stay put while u_theta sweeps across them --
+    the projection that makes the cross term appear.
+    """
+    t = ValueTracker(12 * DEGREES)
+    L = 0.62
+    o = c - np.array([L / 2, L / 2, 0])       # centre the icon on its cell
+    ax = Line(o, o + RIGHT * L, color=theme.ACCENT_1, stroke_width=4)
+    ay = Line(o, o + UP * L, color=theme.ACCENT_2, stroke_width=4)
+    u = always_redraw(lambda: Arrow(
+        o, o + (L + 0.13) * np.array([np.cos(t.get_value()),
+                                      np.sin(t.get_value()), 0]),
+        buff=0, color=theme.ACCENT_5, stroke_width=5,
+        max_tip_length_to_length_ratio=0.28))
+    return VGroup(ax, ay, u), [(t, 78 * DEGREES, rate_functions.smooth)]
 
 
 def icon_cloud(c):
@@ -150,7 +145,7 @@ def icon_slices(c):
 ICONS = [
     (icon_wave,    "too fast to watch"),
     (icon_phasor,  "two phasors"),
-    (icon_square,  "read out by energy"),
+    (icon_analyzer, "mix them → read energy"),
     (icon_cloud,   "drift → statistical"),
     (icon_ellipse, "phase → shape"),
     (icon_line,    "amplitude → angle"),

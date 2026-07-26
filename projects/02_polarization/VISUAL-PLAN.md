@@ -45,6 +45,44 @@ text-lists with real visuals. Status tracked here so the work can resume cleanly
 The correlation ⟨Eᵢ*Eⱼ⟩ recurs as ONE object: an *area* (S4), a *cloud* (S5), a
 *link* (S10) — paid off by the S11 montage.
 
+## Physics audit (pass 2) — what was actually wrong
+- **S4 `|E|²` had a cross term that does not exist.** For *orthogonal*
+  components `⟨|E|²⟩ = Iₓ + I_y`, full stop. This inverted the lesson: the
+  reason you need an analyzer is that the cross term is *absent* until you
+  rotate the basis. S4 now derives it via the projection `û_θ`. **Fixed.**
+- **`TwoBeamInterference` used visibility = cos²Δ.** The interference term
+  carries the vector overlap `e₁·e₂ = cosΔ`, so visibility is `|cosΔ|`; cos² is
+  Malus' law for analyzer transmission, a different quantity. They agree at
+  0° and 90° — the only two angles S9 draws — which is exactly why it survived.
+  **Fixed + regression-tested.**
+- **S10 showed `J_ij = W_ij(r,r)`.** Off by a transpose under our own
+  conventions (`J` conjugates its second index, `W` its first), so the true
+  relation is `J_ij = W_ji(r,r)`. **Fixed + pinned by a test.**
+- **`optics.py` cited Born & Wolf for the S3 sign.** Not a bug — the sign is
+  correct for this project's `e^{+iωt}` convention — but B&W use `e^{-iωt}` and
+  write the opposite sign, so the citation was misleading. The time convention
+  is now stated, with a warning that the pair must be quoted together.
+  **Documented.**
+- **S10's η is asserted, not computed** — the Gaussian Schell-model form
+  evaluated directly, unlike S5's P which is measured off the ensemble. Now
+  said plainly in the source. **Documented.**
+
+## Legibility fixes (same pass)
+- **S8 Poincaré labels overlapped.** Root cause: H and +45 sit *exactly* on the
+  positive S1/S2 axis ends, where the axis labels were — they collide at any
+  camera angle. S1/S2 labels moved to the negative ends (S3 keeps the positive
+  end, since the circular state plotted sits at −S3), and every state label now
+  carries an explicit 3D offset instead of `add_state`'s one-size nudge.
+- **S11 still replayed the `(a+b)²` square** after S4 stopped using it — a
+  montage beat the viewer never saw. Now a `û_θ` analyzer icon matching S4.
+- **S1's frequency caption was struck through by the z-axis.** Fixed with
+  explicit `z_length`; note that shrinking `z_range` alone does *not* work,
+  since manim maps any range onto the same screen length.
+- **S7 was blank on a large fraction of frames.** Its vector passes through
+  zero twice a cycle and the traced path dissipates, so there was often no line
+  on screen while the readout still quoted an angle. Now draws the locus
+  persistently (the trick S6 already used).
+
 ## Is depolarization continuous? (S5)
 Both, at different levels — and the scene shows the split. The **ensemble
 average** `P(z)` is smooth: propagation obeys a linear transfer equation, so

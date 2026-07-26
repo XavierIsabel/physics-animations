@@ -1,9 +1,20 @@
 """Statistical-optics math for the polarization series.
 
 Single source of truth for polarization/coherence quantities. Pure numpy —
-no manim imports — so it is fully unit-testable. Conventions: J[i,j] = <E_i E_j*>,
-Stokes S0..S3 per Born & Wolf, P = sqrt(1 - 4 det J / (tr J)^2). See the design
-spec for the full convention list.
+no manim imports — so it is fully unit-testable.
+
+Conventions
+-----------
+* J[i,j] = <E_i E_j*>  (conjugate on the SECOND index).
+* Time convention: **e^{+i omega t}**, i.e. the real field is Re[v e^{+i w t}].
+  The scenes use this too (see s7_amplitude.py). This matters: S3's sign is
+  fixed by it, and it is why S3 = -1 for v = (1, i)/sqrt(2) here. Born & Wolf
+  use e^{-i omega t} and therefore write S3 = i(J_xy - J_yx), the opposite
+  sign of the formula below. Neither is "wrong" -- but the pair (time
+  convention, S3 sign) has to be quoted together, so do not cite B&W for the
+  sign alone. Flipping one without the other silently swaps the handedness of
+  the Poincare poles.
+* P = sqrt(1 - 4 det J / (tr J)^2).
 """
 
 from __future__ import annotations

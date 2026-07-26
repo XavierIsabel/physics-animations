@@ -100,7 +100,25 @@ def test_interference_visibility_parallel_vs_orthogonal():
 def test_interference_set_angles_updates_visibility():
     tbi = TwoBeamInterference(angle1=0.0, angle2=0.0)
     tbi.set_angles(0.0, np.pi / 3)
-    assert tbi.visibility == pytest.approx(np.cos(np.pi / 3) ** 2)
+    assert tbi.visibility == pytest.approx(np.cos(np.pi / 3))
+
+
+def test_interference_visibility_is_cos_not_cos_squared():
+    # The interference term carries the vector overlap e1.e2 = cos(D), so the
+    # fringe visibility is |cos(D)|. cos^2(D) is Malus' law for analyzer
+    # transmission -- a different quantity that happens to agree at D = 0 and
+    # D = 90 deg, which is why a cos^2 bug survived here: the only two angles
+    # ever drawn on screen are exactly those two.
+    for d in (np.pi / 6, np.pi / 4, np.pi / 3):
+        tbi = TwoBeamInterference(angle1=0.0, angle2=d)
+        assert abs(tbi.visibility) == pytest.approx(abs(np.cos(d)))
+        assert abs(tbi.visibility) != pytest.approx(np.cos(d) ** 2)
+
+
+def test_interference_fringes_invert_past_ninety_degrees():
+    # Beyond 90 deg the overlap goes negative: fringes invert, not just fade.
+    tbi = TwoBeamInterference(angle1=0.0, angle2=2 * np.pi / 3)
+    assert tbi.visibility < 0
 
 
 from shared.em import MatrixField

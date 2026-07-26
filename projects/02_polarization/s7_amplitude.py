@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    NumberPlane, Create, FadeIn, Text, DOWN, DEGREES, ValueTracker,
+    NumberPlane, Line, Create, FadeIn, Text, DOWN, DEGREES, ValueTracker,
     always_redraw, rate_functions,
 )
 
@@ -40,6 +40,20 @@ class S7Amplitude(BaseScene):
             ax = amp * np.cos(theta.get_value())
             ay = amp * np.sin(theta.get_value())
             return ax * np.exp(1j * t), ay * np.exp(1j * t)
+
+        # The locus the field sweeps, drawn persistently. The oscillating
+        # vector passes through zero twice per cycle and the traced path
+        # dissipates, so on a large fraction of frames there was nothing on
+        # screen to read an angle off -- while the readout below still quoted
+        # one. This is the same trick S6 uses: draw the analytic shape, and let
+        # the moving vector ride it.
+        locus = always_redraw(lambda: Line(
+            plane.c2p(-amp * np.cos(theta.get_value()),
+                      -amp * np.sin(theta.get_value())),
+            plane.c2p(amp * np.cos(theta.get_value()),
+                      amp * np.sin(theta.get_value())),
+            color=theme.ACCENT_1, stroke_width=3, stroke_opacity=0.5))
+        self.add(locus)
 
         field = TransverseField(plane, jones_fn)
         self.add(field)

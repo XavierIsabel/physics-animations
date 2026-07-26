@@ -167,8 +167,23 @@ class PoincareSphere(VGroup):
 
 
 class TwoBeamInterference(VGroup):
-    """Two polarization arrows plus a fringe pattern whose contrast tracks
-    the overlap visibility = cos(angle1 - angle2)^2 (Malus-law-like)."""
+    """Two polarization arrows plus a fringe pattern modulated by their overlap.
+
+    For two equal-intensity beams whose linear polarizations differ by an angle
+    D, the interference term carries the vector overlap e1.e2 = cos(D), so
+
+        I(phi) = I1 + I2 + 2 sqrt(I1 I2) cos(D) cos(phi)
+
+    and the fringe visibility is |cos(D)| -- NOT cos^2(D). (cos^2 is Malus' law
+    for the intensity transmitted by an analyzer, which is a different
+    quantity; an earlier version used it here. The two agree only at D = 0 and
+    D = 90 degrees, so the Fresnel-Arago endpoints looked right while every
+    angle between them was wrong: at 30 degrees the true visibility is 0.866,
+    not 0.75.)
+
+    `visibility` keeps the sign of cos(D): past 90 degrees the fringes invert
+    rather than merely fading, which is real and worth drawing.
+    """
 
     def __init__(self, angle1=0.0, angle2=0.0, x_range=(-3, 3), n=200, **kw):
         super().__init__(**kw)
@@ -181,7 +196,7 @@ class TwoBeamInterference(VGroup):
 
     def set_angles(self, a1, a2):
         self.angle1, self.angle2 = a1, a2
-        self.visibility = float(np.cos(a1 - a2) ** 2)
+        self.visibility = float(np.cos(a1 - a2))
         self.fringes.become(self._make_fringes())
         self.arrows.become(self._make_arrows())
         return self

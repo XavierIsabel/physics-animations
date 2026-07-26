@@ -21,7 +21,13 @@ class S1Wave(Base3DScene):
         self.side_view()
         # x is the propagation axis (long, horizontal); y (depth) and z (vertical)
         # carry the B and E amplitudes.
-        axes = ThreeDAxes(x_range=[-4, 4], y_range=[-2, 2], z_range=[-2, 2])
+        # Set the axis *lengths*, not just the ranges. At the default z_length
+        # the vertical axis projects up into the pinned top caption and strikes
+        # through the text -- and shrinking z_range alone does not help, since
+        # manim maps whatever range it is given onto the same screen length
+        # (which only scales the wave up to compensate).
+        axes = ThreeDAxes(x_range=[-4, 4], y_range=[-2, 2], z_range=[-2, 2],
+                          x_length=9.0, y_length=4.0, z_length=4.0)
         wave = EMWave(axes, amplitude=1.3, k=2.0)
         self.play(Create(axes), run_time=1.0)
         self.play(Create(wave.e_curve), Create(wave.b_curve), run_time=1.5)

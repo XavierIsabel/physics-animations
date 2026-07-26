@@ -26,8 +26,12 @@ from shared.scenes import BaseScene
 from shared import theme
 
 
-# Gaussian Schell-model-like falloff: two points march together less and less
-# as they separate. Monotonic, so eta reads cleanly as a "how aligned" dial.
+# eta is NOT computed from a simulated field here -- it is the Gaussian
+# Schell-model form |mu(r1,r2)| = exp(-(r1-r2)^2 / delta^2) evaluated directly.
+# That is the right functional form for a GSM beam and is monotonic, so it
+# reads cleanly as a "how aligned are these two points" dial, but unlike S5's
+# P (which is measured off the simulated ensemble) this number is asserted,
+# not derived. Said plainly so nobody mistakes it for a computation.
 COH_LENGTH = 4.5
 
 X1 = -3.4          # r1 sits still
@@ -135,8 +139,15 @@ class S10Unified(BaseScene):
                   run_time=0.8)
         Jmat = Matrix([[r"J_{xx}", r"J_{xy}"], [r"J_{yx}", r"J_{yy}"]], h_buff=1.6)
         Jmat.set_color(theme.HIGHLIGHT).scale(0.8).move_to(Wmat.get_center())
-        jdefn = MathTex(r"J_{ij}(\mathbf{r})=W_{ij}(\mathbf{r},\mathbf{r},\omega)"
-                        r"=\langle E_i^{*}\,E_j\rangle",
+        # Indices swap on W, and that is not a typo. This project defines
+        # J_ij = <E_i E_j*> (conjugate on the second index) but W_ij =
+        # <E_i*(r1) E_j(r2)> (conjugate on the first), which are the two
+        # standard orderings. So at coincident points W_ji(r,r) = <E_j* E_i>
+        # = <E_i E_j*> = J_ij exactly, whereas W_ij(r,r) would be its
+        # conjugate. Writing "J_ij = W_ij(r,r)" -- as an earlier cut did --
+        # is off by a transpose under our own conventions.
+        jdefn = MathTex(r"J_{ij}(\mathbf{r})=W_{ji}(\mathbf{r},\mathbf{r},\omega)"
+                        r"=\langle E_i\,E_j^{*}\rangle",
                         font_size=34, color=theme.HIGHLIGHT).move_to(defn.get_center())
         self.play(Transform(Wmat, Jmat), Transform(defn, jdefn), run_time=1.5)
         self.wait(1.5)

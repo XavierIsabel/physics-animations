@@ -72,28 +72,40 @@ is a twitch by ~v/c.
 ---
 
 ## S4 — We read it out with energy  ·  ~55 s
-**Visual:** a **math scene**. Left: the transverse plane recalling S3's Eₓ (blue),
-E_y (green) and resultant (amber). Right: the derivation, one line at a time —
-`I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` → `E = Eₓx̂ + E_yŷ` → `|E|² = |Eₓ|²+|E_y|²+2Re(EₓE_y*)`
-→ `I = Iₓ + I_y + 2Re⟨EₓE_y*⟩`, with the cross term boxed as *the residual*, then
-`2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)`.
+**Visual:** a **math scene** in three beats. Left: the transverse plane recalling
+S3's Eₓ (blue), E_y (green), resultant (amber), later joined by the analyzer
+direction `û_θ` (purple). Right, beat 1: `I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` →
+`E = Eₓx̂ + E_yŷ` → **`⟨|E|²⟩ = Iₓ + I_y`** (no cross term). Beat 2: project onto
+`û_θ = cosθ x̂ + sinθ ŷ` → `I(θ) = Iₓcos²θ + I_ysin²θ + 2cosθsinθ Re⟨EₓE_y*⟩`,
+cross term boxed. Beat 3: `2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)`.
 
 > If we can't measure the field, how do we ever pin down that relationship? With
-> energy. A detector cannot follow E of t — so it integrates. It averages the
-> square of the field over a time enormously long compared with one optical cycle.
-> Now write E as its two components, and square. The square of a sum is not simply
-> the sum of the squares: there is a third piece left over — a cross term, twice
-> the real part of Eₓ times E-y-star. That residual *is* the correlation between
-> the components. And it is measurable: send the same light through an analyzer at
-> forty-five degrees and the cross term becomes a difference of intensities you
-> can actually read off. A handful of readings — through horizontal, diagonal and
-> circular filters — hands us the entire polarization state. This is how the
-> invisible field becomes measurable.
+> energy. A detector cannot follow E of t — so it integrates: it averages the
+> square of the field over a time enormously long compared with one optical
+> cycle. So write E as its two components and square it. And here is the
+> problem — because x and y are perpendicular, everything cancels but the two
+> intensities. Iₓ plus I_y. The total energy is *blind* to the relationship
+> between the components; it is the same whatever their phase. To see the
+> correlation we have to *mix* them: project the field onto a direction that is
+> neither x nor y. Do that, and a cross term appears — twice cosine theta sine
+> theta times the real part of Eₓ times E-y-star. There it is. Set theta to
+> forty-five degrees and rearrange: the correlation is a *difference of measured
+> intensities*. A handful of readings — through horizontal, diagonal and circular
+> filters — hands us the entire polarization state.
 
-> **Script note:** an earlier cut staged this as a rotating analyzer feeding a
-> detector next to a geometric `(a+b)²` square. The square is a lovely picture of
-> the identity, but on screen it was never clear which tile answered to which
-> term, and the props competed with the algebra rather than carrying it.
+> **Script note — a real error that was fixed here.** An earlier cut wrote
+> `|E|² = |Eₓ|² + |E_y|² + 2Re(EₓE_y*)`. That is simply false: for *orthogonal*
+> components the cross term is identically zero, and `⟨|E|²⟩ = Iₓ + I_y` exactly.
+> Worse, it inverted the lesson — the entire reason an analyzer is needed is
+> that the cross term is *absent* until you rotate the basis. (A cross term does
+> appear when two beams of the *same* polarization interfere; that is a
+> different setup and belongs to S9.)
+>
+> A still earlier cut staged this as a rotating analyzer feeding a detector next
+> to a geometric `(a+b)²` square. The square is a lovely picture of the identity,
+> but on screen it was never clear which tile answered to which term. Note the
+> analyzer survives — as the projection `û_θ`, which is doing real work rather
+> than acting as a prop.
 
 ---
 

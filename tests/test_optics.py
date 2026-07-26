@@ -121,6 +121,10 @@ def test_csd_reduces_to_coherence():
     J = optics.jones_to_coherence(None, ensemble=E)
     # W[i,j] = <E_i* E_j> = conj(J[i,j]); both Hermitian so W == J.conj()
     np.testing.assert_allclose(W, J.conj(), atol=1e-9)
+    # Index-level form, which is what S10 puts on screen: the collapse to a
+    # single point is J_ij = W_ji(r,r), NOT J_ij = W_ij(r,r). The two differ
+    # by a transpose because J conjugates its second index and W its first.
+    np.testing.assert_allclose(W.T, J, atol=1e-9)
 
 
 def test_degrees_of_coherence_fully_coherent():

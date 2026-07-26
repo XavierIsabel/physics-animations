@@ -30,46 +30,59 @@ class S8Poincare(Base3DScene):
         sphere = PoincareSphere(radius=2.0)
         self.play(Create(sphere.sphere), Create(sphere.axes), run_time=2)
 
-        # Small axis-end labels: shared.em.PoincareSphere draws the S1/S2/S3
-        # axes as bare colored lines with no text (kept as-is; not editing
-        # shared/). Add labels here in the scene for readability.
+        # Axis-end labels. shared.em.PoincareSphere draws the S1/S2/S3 axes as
+        # bare colored lines with no text (kept as-is; not editing shared/), so
+        # label them here.
+        #
+        # They go on the NEGATIVE ends of S1 and S2 on purpose: the plotted
+        # states H and +45 sit exactly on the positive ends of those two axes,
+        # and an axis label there lands on the state's own label whatever the
+        # camera does. S3 keeps its positive end, because the circular state
+        # plotted below sits at -S3.
         axis_labels = [
-            ((1, 0, 0), "S1", theme.ACCENT_1),
-            ((0, 1, 0), "S2", theme.ACCENT_2),
+            ((-1, 0, 0), "S1", theme.ACCENT_1),
+            ((0, -1, 0), "S2", theme.ACCENT_2),
             ((0, 0, 1), "S3", theme.ACCENT_3),
         ]
         labels = []
         for direction, name, col in axis_labels:
-            pos = np.array(direction) * sphere.radius * 1.3
+            pos = np.array(direction) * sphere.radius * 1.36
             lbl = Text(name, font=theme.FONT, font_size=theme.LABEL_SIZE, color=col)
             lbl.move_to(pos)
             self.add_fixed_orientation_mobjects(lbl)
             labels.append(lbl)
         self.play(*[FadeIn(l) for l in labels], run_time=0.6)
 
+        # Each state carries an explicit 3D label offset. add_state()'s default
+        # nudges every label the same way, which stacks them where states sit
+        # close together and pushes them onto the axes.
         states = [
-            (np.array([1, 0], dtype=complex), theme.ACCENT_1, "H"),                    # S1+
-            (np.array([1, 1], dtype=complex) / np.sqrt(2), theme.ACCENT_2, "+45"),      # S2+
-            (np.array([1, 1j], dtype=complex) / np.sqrt(2), theme.ACCENT_3, "circ"),    # S3
+            (np.array([1, 0], dtype=complex), theme.ACCENT_1, "H",
+             np.array([0.30, 0, -0.52])),                                      # S1+
+            (np.array([1, 1], dtype=complex) / np.sqrt(2), theme.ACCENT_2, "+45",
+             np.array([0, 0.30, 0.52])),                                       # S2+
+            (np.array([1, 1j], dtype=complex) / np.sqrt(2), theme.ACCENT_3, "circ",
+             np.array([0.62, 0, -0.30])),                                      # -S3
         ]
-        # add_state() adds both the Dot3D and its Text label as children of the
-        # `sphere` VGroup (not of the scene). Since only sphere.sphere and
-        # sphere.axes were explicitly added to the scene above, we must
-        # explicitly FadeIn every new child add_state() creates (dot + label)
-        # or the labels silently never appear on screen.
-        for v, col, name in states:
+        for v, col, name, off in states:
             J = optics.jones_to_coherence(v)
-            before = len(sphere.submobjects)
-            sphere.add_state(J, color=col, label=name)
-            new_mobs = sphere.submobjects[before:]
-            self.play(*[FadeIn(m) for m in new_mobs], run_time=0.4)
+            point = PoincareSphere.stokes_to_point(
+                optics.coherence_to_stokes(J), sphere.radius)
+            dot = sphere.add_state(J, color=col)          # dot only, no label
+            lbl = Text(name, font=theme.FONT, font_size=theme.LABEL_SIZE,
+                       color=col).move_to(point + off)
+            self.add_fixed_orientation_mobjects(lbl)
+            self.play(FadeIn(dot), FadeIn(lbl), run_time=0.4)
 
-        # Unpolarized state sits at the center of the sphere (P = 0).
+        # Unpolarized state sits at the center of the sphere (P = 0). Its label
+        # goes out along a diagonal: all three axes cross the centre, so any
+        # on-axis offset would sit on a line.
         J_unpol = np.eye(2, dtype=complex) * 0.5
-        before = len(sphere.submobjects)
-        sphere.add_state(J_unpol, color=theme.MUTED, label="unpol")
-        new_mobs = sphere.submobjects[before:]
-        self.play(*[FadeIn(m) for m in new_mobs], run_time=0.4)
+        dot_u = sphere.add_state(J_unpol, color=theme.MUTED)
+        lbl_u = Text("unpol", font=theme.FONT, font_size=theme.LABEL_SIZE,
+                     color=theme.MUTED).move_to(np.array([0.52, 0.52, -0.34]))
+        self.add_fixed_orientation_mobjects(lbl_u)
+        self.play(FadeIn(dot_u), FadeIn(lbl_u), run_time=0.4)
 
         # --- One moving point ties S6, S7 and S5 back to the sphere -----------
         # The state is the Jones vector (cos a, sin a * e^{i d}) -- `a` is the
