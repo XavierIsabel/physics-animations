@@ -19,7 +19,7 @@ from shared.scenes import BaseScene
 from shared import theme
 
 
-class S4Phase(BaseScene):
+class S6Phase(BaseScene):
     def construct(self):
         title = self.pin_title("relative phase δ sets the shape")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],

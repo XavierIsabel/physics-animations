@@ -13,7 +13,7 @@ from shared.scenes import BaseScene
 from shared import theme
 
 
-class S9Unified(BaseScene):
+class S10Unified(BaseScene):
     def construct(self):
         title = self.pin_title("let each entry connect two points: J → W")
         r1 = Dot(LEFT * 3, color=theme.ACCENT_1)

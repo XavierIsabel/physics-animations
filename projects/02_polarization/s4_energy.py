@@ -23,7 +23,7 @@ from shared.scenes import BaseScene
 from shared import theme
 
 
-class S3Energy(BaseScene):
+class S4Energy(BaseScene):
     def construct(self):
         title = self.pin_title("we read it out with energy")
         self.play(FadeIn(title))

@@ -22,7 +22,7 @@ from shared.scenes import BaseScene
 from shared import theme, optics
 
 
-class Drift(BaseScene):
+class S5Drift(BaseScene):
     def construct(self):
         title = self.pin_title("polarization is statistical only when the state drifts")
         plane = NumberPlane(

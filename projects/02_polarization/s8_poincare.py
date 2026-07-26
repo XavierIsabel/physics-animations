@@ -15,7 +15,7 @@ from shared.em import PoincareSphere
 from shared import optics, theme
 
 
-class S7Poincare(Base3DScene):
+class S8Poincare(Base3DScene):
     def construct(self):
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)
 

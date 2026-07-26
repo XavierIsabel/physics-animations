@@ -133,15 +133,15 @@ degree readout.
 **Visual:** Fresnel–Arago cold open (parallel → fringes, perpendicular → none);
 then the master correlation and its three slices (component / time / space).
 
-> Here is a clue that the story runs deeper. Take two beams and interfere them. If
-> their polarizations are parallel, you get bright and dark fringes. Rotate one to
-> be perpendicular, and the fringes vanish — no interference at all. Polarization
-> secretly controls coherence. Why? Because both are the *same* underlying object —
-> a correlation of the field with itself: E-star at one place and time, times E at
-> another. Vary which *component* you correlate, and you get polarization. Vary the
-> *time* separation, and you get temporal coherence — how long the wave stays in
-> step with itself. Vary the *position*, and you get spatial coherence. Three
-> phenomena, three slices of one correlation.
+> We've now mapped polarization completely. But look at what every step had in
+> common: a *correlation* — how the two components, Eₓ and E_y, relate. That idea
+> is bigger than polarization. Here's the clue: interfere two beams — parallel
+> polarizations give fringes, perpendicular give none. Polarization is secretly
+> controlling *interference*. Why? Because interference is a correlation too. Take
+> the field's correlation with itself — E here, E there. Correlate the two
+> *components*, and you get polarization. Correlate across *time*, and you get
+> temporal coherence — how long the wave stays in step with itself. Correlate
+> across *space*, and you get spatial coherence. Three phenomena — one correlation.
 
 ---
 
@@ -149,26 +149,30 @@ then the master correlation and its three slices (component / time / space).
 **Visual:** two points r₁, r₂; cross-spectral density `W_ij(r₁,r₂,ω)`; Wolf's η;
 then r₂ slides onto r₁ giving `J(r) = W(r,r)`.
 
-> Let each entry of our little matrix connect not one point, but two. That is the
-> cross-spectral density matrix, W — the heart of the modern, unified theory of
-> coherence and polarization. From it, a single degree of coherence, eta, measures
-> how well the field at two points marches together. And when the two points
-> collapse onto one, W becomes exactly the coherence matrix J we started with.
-> Polarization is simply coherence, looked at in one place.
+> To carry all three at once, we let each entry of our matrix connect not one
+> point, but two. That is the cross-spectral density matrix, W — the heart of the
+> modern, unified theory of coherence and polarization. Its single degree of
+> coherence, eta, measures how well the field at two points marches together. And
+> when the two points merge into one, W collapses back to the coherence matrix J we
+> started with. Polarization is simply coherence, at a single point — two faces of
+> one object.
 
 ---
 
-## S11 — The modern frontier  ·  ~40 s
-**Visual:** two cards — Wolf η vs Tervo–Setälä–Friberg μ; coherence–polarization
-nonseparability; closing line.
+## S11 — What we learned (conclusion)  ·  ~50 s
+**Visual:** a clean recap — key phrases/icons from earlier scenes assemble in
+sequence (two phasors → energy readout → drift/DOP → sphere → the three slices),
+landing on the correlation `⟨Eᵢ*Eⱼ⟩`.
 
-> And this humble two-by-two matrix is still a live research frontier. There are
-> competing definitions of the degree of coherence — Wolf's, and the electromagnetic
-> version of Tervo, Setälä, and Friberg — each answering a slightly different
-> question. And there is a striking discovery: the coherence–polarization matrix can
-> be *non-separable*, factoring like an entangled state — bringing the language of
-> quantum information to a beam of perfectly classical light. From two phasors to
-> the edge of research — that is polarization.
+> Let's retrace the path. We began with a field too fast to ever watch. So we made
+> a choice — a basis, Eₓ and E_y — and asked not what the field *is* at an instant,
+> but how its parts *correlate*. Energy detection made those correlations
+> measurable. A definite correlation is a real, sharp polarization; and when it
+> drifts — when light scatters through matter — polarization becomes statistical,
+> and the degree of polarization measures that drift. Phase set the shape, amplitude
+> set the angle, and every state became a single point on a sphere. And in the end,
+> polarization was never alone — it is one face of the coherence of light, sliced
+> across component, time, and space. From two phasors, a whole picture of light.
 
 ---
 
@@ -186,5 +190,5 @@ nonseparability; closing line.
 | S8 | Poincaré sphere | 40 s |
 | S9 | three faces of one correlation | 60 s |
 | S10 | the unified matrix | 45 s |
-| S11 | the modern frontier | 40 s |
-| **Total** | | **≈ 8 min 45 s** |
+| S11 | what we learned (conclusion) | 50 s |
+| **Total** | | **≈ 8 min 55 s** |

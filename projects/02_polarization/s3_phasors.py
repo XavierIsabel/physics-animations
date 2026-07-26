@@ -22,7 +22,7 @@ from shared.scenes import BaseScene
 from shared import theme
 
 
-class S2Phasors(BaseScene):
+class S3Phasors(BaseScene):
     def construct(self):
         title = self.pin_title("the field is two phasors — our choice of basis")
         self.play(FadeIn(title))

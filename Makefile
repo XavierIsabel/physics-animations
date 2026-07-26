@@ -39,16 +39,17 @@ test:
 # Render every polarization scene at quality Q (default from top of Makefile).
 pol-all:
 	uv run manim render projects/02_polarization/s1_wave.py S1Wave -q$(Q)
-	uv run manim render projects/02_polarization/s2_transverse.py S2Transverse -q$(Q)
-	uv run manim render projects/02_polarization/s3_coherence.py S3Coherence -q$(Q)
-	uv run manim render projects/02_polarization/s4_phase.py S4Phase -q$(Q)
-	uv run manim render projects/02_polarization/s5_amplitude.py S5Amplitude -q$(Q)
-	uv run manim render projects/02_polarization/s6_depol.py S6Depolarization -q$(Q)
-	uv run manim render projects/02_polarization/s7_poincare.py S7Poincare -q$(Q)
-	uv run manim render projects/02_polarization/s8_faces.py S8Faces -q$(Q)
-	uv run manim render projects/02_polarization/s9_unified.py S9Unified -q$(Q)
-	uv run manim render projects/02_polarization/s10_frontier.py S10Frontier -q$(Q)
+	uv run manim render projects/02_polarization/s2_why_electric.py S2WhyElectric -q$(Q)
+	uv run manim render projects/02_polarization/s3_phasors.py S3Phasors -q$(Q)
+	uv run manim render projects/02_polarization/s4_energy.py S4Energy -q$(Q)
+	uv run manim render projects/02_polarization/s5_drift.py S5Drift -q$(Q)
+	uv run manim render projects/02_polarization/s6_phase.py S6Phase -q$(Q)
+	uv run manim render projects/02_polarization/s7_amplitude.py S7Amplitude -q$(Q)
+	uv run manim render projects/02_polarization/s8_poincare.py S8Poincare -q$(Q)
+	uv run manim render projects/02_polarization/s9_faces.py S9Faces -q$(Q)
+	uv run manim render projects/02_polarization/s10_unified.py S10Unified -q$(Q)
+	uv run manim render projects/02_polarization/s11_conclusion.py S11Conclusion -q$(Q)
 
-# Render all 10 scenes at quality Q and stitch them into media/polarization.mp4.
+# Render all 11 scenes at quality Q and stitch them into media/polarization.mp4.
 series: pol-all
 	scripts/build_series.sh $(QDIR_$(Q))

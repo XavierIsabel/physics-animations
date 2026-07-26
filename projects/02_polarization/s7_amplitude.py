@@ -23,7 +23,7 @@ from shared.em import TransverseField
 from shared import theme
 
 
-class S5Amplitude(BaseScene):
+class S7Amplitude(BaseScene):
     def construct(self):
         title = self.pin_title("amplitude ratio sets the angle (linear light)")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],

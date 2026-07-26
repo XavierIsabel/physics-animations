@@ -15,7 +15,7 @@ from shared.em import TwoBeamInterference, CorrelationSlices
 from shared import theme
 
 
-class S8Faces(BaseScene):
+class S9Faces(BaseScene):
     def construct(self):
         # --- Fresnel-Arago cold open: laws 1 & 2 (observation only) ---
         title = self.pin_title("a clue: polarization controls interference")

@@ -24,7 +24,7 @@ from shared.scenes import BaseScene
 from shared import theme
 
 
-class WhyElectric(BaseScene):
+class S2WhyElectric(BaseScene):
     def construct(self):
         title = self.pin_title("why the electric field, not the magnetic one?")
         self.play(FadeIn(title))
