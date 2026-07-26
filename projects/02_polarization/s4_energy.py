@@ -1,22 +1,19 @@
-"""S3 — We read the state out with energy.
+"""S4 — We read it out with energy: (a+b)^2 as an area.
 
-We cannot follow E(t), but detectors are square-law: they measure energy
-I = <|E|^2>. Energy is a square, so projecting the two components onto a
-common axis and detecting produces a cross term,
-
-    |a + b|^2 = |a|^2 + |b|^2 + 2 Re(a b*),
-
-and that cross term IS the correlation between Ex and Ey. A 45-degree polarizer
-gives  I(45) = 1/2 (Ix + Iy) + Re<Ex Ey*>, so the correlation is just a
-difference of measured intensities (this is Stokes polarimetry). It works even
-for a perfectly definite state -- it is how we read the state out.
+A square-law detector measures energy -- the *square* of the field. And a square
+of a sum decomposes geometrically: a square of side (a+b) tiles into a^2, b^2,
+and two a*b rectangles. Those cross-term rectangles ARE the correlation between
+the two components. Rotate the analyzer and the amber cross-term area grows and
+shrinks -- the correlation, read out as measurable energy.
 """
 
 from __future__ import annotations
 
+import numpy as np
 from manim import (
-    Tex, MathTex, VGroup, Line, Rectangle, Arrow, Create, FadeIn, FadeOut,
-    Write, Indicate, RIGHT, DOWN, UP, LEFT, DEGREES,
+    Rectangle, Line, Arrow, Tex, VGroup,
+    Create, FadeIn, always_redraw, ValueTracker, rate_functions,
+    DEGREES, RIGHT, DOWN, LEFT,
 )
 
 from shared.scenes import BaseScene
@@ -26,47 +23,64 @@ from shared import theme
 class S4Energy(BaseScene):
     def construct(self):
         title = self.pin_title("we read it out with energy")
-        self.play(FadeIn(title))
+        law = Tex(r"a detector measures \emph{energy} --- the square of the field",
+                  font_size=34, color=theme.FG).next_to(title, DOWN, buff=0.15)
+        self.play(FadeIn(title), FadeIn(law))
 
-        # Square-law detector: measures energy, not the field.
-        law = MathTex(r"\text{detector: } \; I = \langle |E|^2\rangle",
-                      font_size=44, color=theme.FG).to_edge(UP, buff=1.2)
-        self.play(Write(law))
+        A = 2.4
+        t = ValueTracker(10 * DEGREES)          # analyzer angle: mixes the two components
+        C = np.array([-5.0, -2.4, 0])           # bottom-left corner of the square
 
-        # Schematic: beam -> 45-degree polarizer -> detector.
-        beam = Arrow(LEFT * 5.2, LEFT * 2.6, buff=0, color=theme.ACCENT_1)
-        pol = Line(DOWN * 0.7, UP * 0.7, color=theme.FG, stroke_width=6).rotate(45 * DEGREES)
-        pol.move_to(LEFT * 2.2)
-        pol_lab = Tex(r"$45^\circ$ polarizer", font_size=28, color=theme.MUTED).next_to(pol, DOWN, buff=0.3)
-        det = Rectangle(width=0.7, height=1.0, color=theme.ACCENT_4,
-                        fill_color=theme.ACCENT_4, fill_opacity=0.3).move_to(LEFT * 0.2)
-        det_lab = Tex(r"detector", font_size=28, color=theme.MUTED).next_to(det, DOWN, buff=0.3)
-        beam2 = Arrow(LEFT * 1.9, det.get_left(), buff=0, color=theme.HIGHLIGHT)
-        schematic = VGroup(beam, pol, pol_lab, det, beam2, det_lab).shift(UP * 0.2)
-        self.play(Create(beam), Create(pol), FadeIn(pol_lab))
-        self.play(Create(beam2), FadeIn(det), FadeIn(det_lab))
-        self.wait(0.3)
+        def ab():
+            return A * np.cos(t.get_value()), A * np.sin(t.get_value())
 
-        # The projection and its cross term.
-        proj = MathTex(r"E_{45} = \tfrac{1}{\sqrt2}(E_x + E_y)", font_size=38)
-        proj.set_color(theme.FG).next_to(schematic, DOWN, buff=0.6).shift(RIGHT * 2.5)
-        self.play(Write(proj))
+        def rect(w, h, cx, cy, color, op):
+            return Rectangle(width=max(w, 1e-3), height=max(h, 1e-3),
+                             stroke_color=theme.BG, stroke_width=1,
+                             fill_color=color, fill_opacity=op).move_to(C + np.array([cx, cy, 0]))
 
-        expand = MathTex(
-            r"I_{45} = \tfrac12(I_x + I_y) + ", r"\mathrm{Re}\langle E_x E_y^{*}\rangle",
-            font_size=40,
-        ).next_to(proj, DOWN, buff=0.5).align_to(proj, LEFT)
-        expand[0].set_color(theme.FG)
-        expand[1].set_color(theme.HIGHLIGHT)
-        self.play(Write(expand))
-        self.play(Indicate(expand[1], color=theme.HIGHLIGHT, scale_factor=1.15))
+        def square():
+            a, b = ab()
+            asq = rect(a, a, a / 2, a / 2, theme.ACCENT_1, 0.6)          # a^2
+            bsq = rect(b, b, a + b / 2, a + b / 2, theme.ACCENT_2, 0.6)  # b^2
+            ab1 = rect(b, a, a + b / 2, a / 2, theme.HIGHLIGHT, 0.55)    # a*b
+            ab2 = rect(a, b, a / 2, a + b / 2, theme.HIGHLIGHT, 0.55)    # a*b
+            return VGroup(asq, ab1, ab2, bsq)
 
-        result = MathTex(
-            r"\mathrm{Re}\langle E_x E_y^{*}\rangle = I_{45} - \tfrac12(I_x+I_y)",
-            font_size=40, color=theme.HIGHLIGHT,
-        ).next_to(expand, DOWN, buff=0.5).align_to(expand, LEFT)
-        note = Tex(r"the correlation is a \emph{difference of intensities}",
-                   font_size=30, color=theme.MUTED).next_to(result, DOWN, buff=0.35).align_to(result, LEFT)
-        self.play(Write(result))
-        self.play(FadeIn(note))
+        sq = always_redraw(square)
+        self.play(Create(sq), run_time=1.2)
+
+        # A rotating analyzer that sets how the two components combine.
+        pol_c = np.array([3.2, 0.6, 0])
+        beam = Arrow(pol_c + LEFT * 2.4, pol_c + LEFT * 0.6, buff=0, color=theme.ACCENT_1)
+        analyzer = always_redraw(lambda: Line(
+            pol_c + 0.7 * np.array([np.cos(t.get_value() + np.pi / 2),
+                                    np.sin(t.get_value() + np.pi / 2), 0]),
+            pol_c - 0.7 * np.array([np.cos(t.get_value() + np.pi / 2),
+                                    np.sin(t.get_value() + np.pi / 2), 0]),
+            color=theme.FG, stroke_width=6))
+        det = Rectangle(width=0.6, height=0.9, color=theme.ACCENT_4,
+                        fill_color=theme.ACCENT_4, fill_opacity=0.3).move_to(pol_c + RIGHT * 1.8)
+        beam2 = Arrow(pol_c + RIGHT * 0.6, det.get_left(), buff=0, color=theme.HIGHLIGHT)
+        self.play(Create(beam), Create(analyzer), Create(beam2), FadeIn(det))
+
+        # Legend tying colors to intensities / correlation.
+        leg = VGroup(
+            self._legend_row(theme.ACCENT_1, r"$a^2 = I_x$"),
+            self._legend_row(theme.ACCENT_2, r"$b^2 = I_y$"),
+            self._legend_row(theme.HIGHLIGHT, r"$2ab = 2\,\mathrm{Re}\langle E_x E_y^{*}\rangle$"),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(det, DOWN, buff=0.9).shift(LEFT * 0.6)
+        self.play(FadeIn(leg))
+
+        # Rotate the analyzer: the amber cross-term area grows toward 45 deg.
+        self.play(t.animate.set_value(45 * DEGREES), run_time=3, rate_func=rate_functions.smooth)
+        punch = Tex(r"the cross term is the \emph{correlation} --- an area you can measure",
+                    font_size=32, color=theme.HIGHLIGHT).to_edge(DOWN, buff=0.35)
+        self.play(FadeIn(punch))
         self.wait(1.5)
+
+    def _legend_row(self, color, label):
+        swatch = Rectangle(width=0.36, height=0.36, stroke_width=0,
+                           fill_color=color, fill_opacity=0.7)
+        txt = Tex(label, font_size=30, color=theme.FG).next_to(swatch, RIGHT, buff=0.2)
+        return VGroup(swatch, txt)
