@@ -8,7 +8,10 @@ Render with (from the repo root):
 from __future__ import annotations
 
 import numpy as np
-from manim import Create, FadeIn, Text, DEGREES, UP
+from manim import (
+    Create, FadeIn, FadeOut, Text, Dot3D, TracedPath, ValueTracker,
+    DEGREES, UP, DOWN,
+)
 
 from shared.scenes import Base3DScene
 from shared.em import PoincareSphere
@@ -68,6 +71,51 @@ class S8Poincare(Base3DScene):
         new_mobs = sphere.submobjects[before:]
         self.play(*[FadeIn(m) for m in new_mobs], run_time=0.4)
 
+        # --- One moving point ties S6, S7 and S5 back to the sphere -----------
+        # The state is the Jones vector (cos a, sin a * e^{i d}) -- `a` is the
+        # amplitude knob from S7, `d` the phase knob from S6 -- scaled down to
+        # radius P by the drift of S5.
+        alpha = ValueTracker(np.pi / 4)     # equal amplitudes -> +45 linear
+        delta = ValueTracker(0.0)           # in phase
+        pol = ValueTracker(1.0)             # degree of polarization
+
+        def state_point():
+            a, d = alpha.get_value(), delta.get_value()
+            v = np.array([np.cos(a), np.sin(a) * np.exp(1j * d)], dtype=complex)
+            S = optics.coherence_to_stokes(optics.jones_to_coherence(v))
+            return PoincareSphere.stokes_to_point(S, sphere.radius) * pol.get_value()
+
+        mover = Dot3D(state_point(), radius=0.1, color=theme.HIGHLIGHT)
+        mover.add_updater(lambda m: m.move_to(state_point()))
+        trail = TracedPath(state_point, stroke_color=theme.HIGHLIGHT,
+                           stroke_width=3, dissipating_time=2.0)
+        self.add(mover, trail)
+        self.play(FadeIn(mover), run_time=0.6)
+
+        def beat(text, color, *anims, run_time=2.6):
+            cap = Text(text, font=theme.FONT, font_size=theme.LABEL_SIZE,
+                       color=color).to_edge(DOWN, buff=0.6)
+            self.add_fixed_in_frame_mobjects(cap)
+            self.play(FadeIn(cap), run_time=0.5)
+            self.play(*anims, run_time=run_time)
+            self.wait(0.8)
+            self.play(FadeOut(cap), run_time=0.4)
+
+        # Phase opens the ellipse: equator -> pole (S6).
+        beat("phase turns the shape: equator → pole", theme.ACCENT_2,
+             delta.animate.set_value(np.pi / 2))
+        # Unwind the phase first, uncaptioned -- this is the same knob running
+        # backwards, so labelling it "amplitude" would point at the wrong one.
+        self.play(delta.animate.set_value(0.0), run_time=1.8)
+        # Amplitude swings the angle along the equator (S7).
+        beat("amplitude turns the angle: around the equator", theme.ACCENT_4,
+             alpha.animate.set_value(0.12))
+        # Drift pulls the state inward, toward unpolarized (S5).
+        beat("drift pulls the state inward — toward P = 0", theme.NEGATIVE,
+             pol.animate.set_value(0.05), run_time=3.0)
+
+        mover.clear_updaters()
+        self.remove(trail)
         self.begin_ambient_camera_rotation(rate=0.2)
         self.wait(5)
         self.stop_ambient_camera_rotation()
