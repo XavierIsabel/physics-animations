@@ -15,7 +15,9 @@ hold per line minimum, on top of the spoken line). Total ≈ **9 minutes**.
 
 ## S1 — Light you can't watch  ·  ~35 s
 **Visual:** 3D E (blue) & B (pink) wave propagating left→right; then the wave
-speeds up until it blurs; frequency label.
+speeds up until it blurs; frequency label; lands on "we can never watch E(t)
+directly". (A detector panel was tried at the end and cut — it added a prop
+without adding an idea; the blur already carries the point.)
 
 > Light is an electromagnetic wave — an electric field and a magnetic field,
 > marching together through space. But it oscillates fantastically fast: around
@@ -27,19 +29,29 @@ speeds up until it blurs; frequency label.
 ---
 
 ## S2 — Why the electric field?  ·  ~50 s
-**Visual:** Lorentz force `F = q(E + v×B)`, magnetic term flagged ~v/c; then the
-plane-wave identity `B = k̂×E/c` in a box; then the media/μ-tensor caveat.
+**Visual:** isometric view: E (blue, vertical) and B (pink, into the page) drawn
+perpendicular on the propagation axis with faint axis guides, both labelled;
+then a molecule (nucleus + electron cloud) dropped into the beam. The cloud is
+driven hard along E by `qE`; the `q v×B` force points along k̂, runs at 2ω, and
+is a twitch by ~v/c.
 
-> The wave has two fields — so which one carries "polarization"? We follow the
-> electric field, for two reasons. First, matter responds to it: the force on a
-> charge is q times E plus q times v-cross-B, and because charges in matter move
-> far slower than light, that magnetic term is smaller by a factor v-over-c. Matter
-> essentially feels the electric field. Second, the magnetic field is simply harder
-> to measure. And for a plane wave in vacuum, we lose nothing: B is just E rotated
-> ninety degrees — it carries identical polarization information. That tidiness is
-> not universal, though. Inside a medium, with D equals epsilon E and B equals mu H,
-> a magnetic material makes mu a tensor; E and B decouple, effects like Faraday
-> rotation appear, and magnetic polarization becomes a subject of its own.
+> The wave carries two fields — and each of them has a polarization of its own.
+> So which one do we follow? Put a molecule in the beam and watch what happens.
+> The electric field grabs the electron cloud and drives it hard, back and forth
+> along E. The magnetic field pushes too — but that force points along the
+> direction of travel, and for charges bound in matter, creeping along far slower
+> than light, it is smaller by a factor v-over-c. Next to the electric push, it is
+> a twitch. Matter responds to the electric field — and the electric field is what
+> our instruments get at. So that is the one we follow.
+
+> **Script note, deliberately not on screen:** the honest reason is *measurement
+> access*, not that B is uninformative. The magnetic polarization carries real
+> physics and is genuinely valuable to measure in some settings —
+> magneto-optics, Faraday rotation, magnetometry — it is simply much harder to
+> get at optical frequencies. Earlier cuts argued instead that `B = k̂×E/c` makes
+> B redundant ("same information"); that argument is weak — it holds only for a
+> plane wave in vacuum — and it was dropped, along with the μ-tensor / Faraday
+> caveat, which was a distraction this early in the story.
 
 ---
 
@@ -60,20 +72,28 @@ plane-wave identity `B = k̂×E/c` in a box; then the media/μ-tensor caveat.
 ---
 
 ## S4 — We read it out with energy  ·  ~55 s
-**Visual:** square-law detector `I=<|E|²>`; beam → 45° polarizer → detector;
-`(a+b)²` cross term; `Re<EₓE_y*> = I₄₅ − ½(Iₓ+I_y)`.
+**Visual:** a **math scene**. Left: the transverse plane recalling S3's Eₓ (blue),
+E_y (green) and resultant (amber). Right: the derivation, one line at a time —
+`I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` → `E = Eₓx̂ + E_yŷ` → `|E|² = |Eₓ|²+|E_y|²+2Re(EₓE_y*)`
+→ `I = Iₓ + I_y + 2Re⟨EₓE_y*⟩`, with the cross term boxed as *the residual*, then
+`2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)`.
 
 > If we can't measure the field, how do we ever pin down that relationship? With
-> energy. A detector is square-law: it measures the *intensity*, the time-averaged
-> square of the field. And a square has a beautiful property — the square of a sum
-> is the sum of the squares plus a cross term: two-Re-a-b-star. That cross term is a
-> *correlation*. So we combine the two components — send the light through a
-> polarizer at forty-five degrees — and measure the energy. Out comes the intensity
-> at forty-five degrees: one-half the sum of the two intensities, plus the real part
-> of Eₓ times E-y-star. Rearrange, and the correlation between the components is just
-> a *difference of measured intensities*. A handful of intensity readings — through
-> horizontal, diagonal, and circular filters — hands us the entire polarization
-> state. This is how the invisible field becomes measurable.
+> energy. A detector cannot follow E of t — so it integrates. It averages the
+> square of the field over a time enormously long compared with one optical cycle.
+> Now write E as its two components, and square. The square of a sum is not simply
+> the sum of the squares: there is a third piece left over — a cross term, twice
+> the real part of Eₓ times E-y-star. That residual *is* the correlation between
+> the components. And it is measurable: send the same light through an analyzer at
+> forty-five degrees and the cross term becomes a difference of intensities you
+> can actually read off. A handful of readings — through horizontal, diagonal and
+> circular filters — hands us the entire polarization state. This is how the
+> invisible field becomes measurable.
+
+> **Script note:** an earlier cut staged this as a rotating analyzer feeding a
+> detector next to a geometric `(a+b)²` square. The square is a lovely picture of
+> the identity, but on screen it was never clear which tile answered to which
+> term, and the props competed with the algebra rather than carrying it.
 
 ---
 
