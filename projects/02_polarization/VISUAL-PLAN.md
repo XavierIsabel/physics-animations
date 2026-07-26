@@ -4,16 +4,18 @@ The storyline (SCRIPT.md) is locked. This plan replaces equation-dumps and
 text-lists with real visuals. Status tracked here so the work can resume cleanly.
 
 ## Keep (already visual) — small enhancements only
-- **S1 wave** ✅ — 3D wave blurring. *Enhance:* end on a detector showing one
-  steady intensity number ("all you get is this"). — TODO
-- **S3 phasors** ✅ — definite circle is great. *Enhance:* add two rotating
-  phasor dials (Eₓ, E_y) driving the point; drop the `E=Eₓx̂+E_yŷ` equation. — TODO
-- **S5 drift** ✅ — accumulating cloud. *Enhance:* live P number 1.00→0.00; show a
-  rough surface / scatter as the visible cause. — TODO
+- **S1 wave** ✅ — 3D wave blurring. *Enhanced:* ends on a detector panel reading
+  a single steady `I = 1.00`.
+- **S3 phasors** ✅ — *Enhanced:* two rotating phasor dials (Eₓ, E_y) drive the
+  field vector; each drops a line onto the real axis so the projection *is* the
+  component. `E=Eₓx̂+E_yŷ` dropped.
+- **S5 drift** ✅ — *Enhanced:* live P falls 1.00→0.04 (green→red), rough-surface
+  vignette as the visible cause. The drift now walks the **Stokes direction**,
+  not just the ellipse's orientation angle — see the physics note below.
 - **S6 phase** ✅ — smooth morphing ellipse. keep.
 - **S7 amplitude** ✅ — rotating line. keep.
-- **S8 Poincaré** ✅ — *Enhance:* move a point on the sphere as phase/amplitude
-  change (tie to S6/S7); drift pulls it inward (tie to S5). — TODO
+- **S8 Poincaré** ✅ — *Enhanced:* one live point driven by (phase, amplitude, P):
+  equator→pole (S6), around the equator (S7), then pulled inward (S5).
 
 ## Reworks (fall flat → real visuals)
 - **S4 energy** — ✅ DONE. Geometric `(a+b)²` square: a²(blue) · b²(green) · two
@@ -24,22 +26,45 @@ text-lists with real visuals. Status tracked here so the work can resume cleanly
   B as E's locked 90° twin ("same info — plane wave"); a quick Faraday-rotation
   vignette (ellipse rotating through a medium) for the μ-tensor caveat. Minimal
   equations.
-- **S9 three faces** — TODO. Keep the Fresnel–Arago fringe hook, then **three
-  mini-animations** driven by one master correlation ⟨E*(r₁,t)E(r₂,t+τ)⟩ with three
-  knobs: component→ellipse; τ→two wavetrains sliding past each other, fringes
-  fading as delay grows (temporal coherence); space→two slits, fringe visibility
-  dropping with separation (spatial coherence). No text-box "slices".
-- **S10 unified-W** — TODO. **Two-point collapse:** two points on the beam with a
-  correlation link (2×2 W riding the pair); slide r₂→r₁ and W morphs into J.
-  Equations reduced to labels on the animation.
-- **S11 conclusion** — TODO. **Visual montage:** rapid-replay one iconic beat from
-  each scene (wave · phasor dials · (a+b)² square · drift cloud · morphing ellipse
-  · rotating line · sphere · three slices) converging into the central ⟨Eᵢ*Eⱼ⟩.
+- **S9 three faces** — ✅ DONE. Fresnel–Arago hook kept; the text-box slices are
+  replaced by three live panels driven by the master correlation's own knobs
+  (each lights up in the equation as its panel plays): component→morphing
+  ellipse; τ→two wavetrains sliding apart, fringes washing out; r₁,r₂→two slits
+  separating, visibility falling off (van Cittert–Zernike).
+- **S10 unified-W** — ✅ DONE. Two points ride the beam joined by a correlation
+  link whose brightness tracks η (live, 0.10→1.00); the 2×2 W rides above the
+  pair; sliding r₂→r₁ folds the link to a point and W becomes J.
+- **S11 conclusion** — ✅ DONE. Eight thumbnails replay one beat each, then
+  collapse inward as ⟨Eᵢ*Eⱼ⟩ writes in. Laid out 4×2, not on a ring: on a ring
+  the diagonal cells sit close enough that each caption lands on its
+  neighbour's icon.
 
 ## As a whole
 The correlation ⟨Eᵢ*Eⱼ⟩ recurs as ONE object: an *area* (S4), a *cloud* (S5), a
 *link* (S10) — paid off by the S11 montage.
 
-## After visuals
-Pace every scene to its SCRIPT.md target duration (hold each beat long enough to
-read + voice over), then `make series` to rebuild `media/polarization.mp4`.
+## Physics note (S5) — why the drift had to change
+Drifting only the ellipse's *orientation* can never depolarize: rotating an
+ellipse never changes its handedness, so the orientation-averaged J keeps its
+circular component and P is pinned at 2ab/(a²+b²) — 0.72 for the axes used —
+no matter how long it runs. Real depolarization scrambles shape and handedness
+too, so the drift walks the state's **Stokes direction** over the Poincaré
+sphere. P is computed from the accumulated J, so the readout is the honest
+number rather than a scripted countdown.
+
+## Remaining: pacing (visuals are all done)
+All 11 scenes render and stitch (`make series` → `media/polarization.mp4`), but
+every scene runs short of its SCRIPT.md target — total **3 m 49 s vs ≈ 8 m 55 s**.
+Each beat needs holding long enough to read *and* voice over. Measured at `-ql`:
+
+| Scene | Actual | Target | | Scene | Actual | Target |
+|------:|-------:|-------:|-|------:|-------:|-------:|
+| S1 | 15.3 s | 35 s | | S7 | 8.1 s | 35 s |
+| S2 | 16.7 s | 50 s | | S8 | 25.8 s | 40 s |
+| S3 | 20.4 s | 50 s | | S9 | 39.2 s | 60 s |
+| S4 | 9.7 s | 55 s | | S10 | 28.7 s | 45 s |
+| S5 | 18.9 s | 55 s | | S11 | 33.5 s | 50 s |
+| S6 | 12.5 s | 40 s | | | | |
+
+Worst offenders (S4, S7, S6, S2) are the ones still closest to a single held
+beat — they need extra intermediate beats, not just longer `wait()`s.
