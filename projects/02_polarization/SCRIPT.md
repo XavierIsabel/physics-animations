@@ -98,19 +98,43 @@ E_y (green) and resultant (amber). Right: the derivation, one line at a time —
 ---
 
 ## S5 — Statistics come from drift  ·  ~55 s
-**Visual:** a definite ellipse holds still (P=1); then it drifts through many
-orientations, a dense cloud accumulating (depolarization); `J = <EE†>`, P measures it.
+**Visual:** one beam followed into a tissue slab, everything hung off **depth**.
+A marker walks through the scatterers; the polarization ellipse rides above it,
+deforming *continuously* and dropping a faded ghost behind it at intervals (the
+trail spreads in shape and tilt with depth); `P(z)` is plotted live underneath,
+falling smoothly 1 → 0.06.
 
-> So far, nothing has been statistical — a definite state is definite. Polarization
-> becomes a *statistical* object only when that ellipse drifts, unpredictably, over
-> time. And that is precisely what happens when light interacts with matter:
-> scattering, rough surfaces, tiny birefringent grains each nudge the relationship
-> between Eₓ and E_y. The ellipse wanders. Now no single ellipse describes the light;
-> we must average. The coherence matrix — E times E-dagger, averaged — captures what
-> survives the drift. And the *degree of polarization* measures the drift itself:
-> a state that never wanders is fully polarized, P equals one; a state that tumbles
-> completely at random averages away, P equals zero — unpolarized. Everything in
-> between is partial polarization.
+> So far, nothing has been statistical — a definite state is definite.
+> Polarization becomes a *statistical* object only when that state drifts. So
+> let's follow one beam into a piece of tissue. It goes in fully polarized: one
+> sharp ellipse, P equals one. Then it starts scattering. Every grain it meets
+> nudges the relationship between Eₓ and E_y a little, and the ellipse wanders —
+> tilting, opening, closing. Look at the trail it leaves behind: the deeper it
+> goes, the more the states spread. No single ellipse describes the light any
+> more, so we must average. The coherence matrix — E times E-dagger, averaged —
+> captures what survives. And the degree of polarization measures that spread:
+> it falls smoothly from one toward zero with depth. Fully polarized at the
+> surface; unpolarized in the depths.
+
+> **Script note — the model, and what's honest about it.** At a given depth the
+> light is a mixture over many photon paths, so the scene simulates an
+> *ensemble*: 1600 realizations launched in the same pure state, each
+> random-walking its Stokes direction. Because J is linear in the Stokes vector,
+> the DOP of the average is just the length of the mean Stokes direction,
+> `P(z) = |⟨n⟩|` — so P starts at exactly 1 and decays as the directions spread.
+> The drawn ellipse is one representative realization.
+>
+> On continuity: the ensemble-averaged `P(z)` is **smooth** — propagation obeys a
+> linear transfer equation, so nothing about it can make P jump. A *single*
+> realization is not: microscopically each scattering event kicks the state
+> discontinuously. Genuine discontinuities in P come from interfaces and optical
+> elements (a polarizer snaps P to 1), not from propagation. P is also not
+> always monotonic — Mie scattering's "polarization memory" lets circular
+> outlive linear, and some media repolarize light.
+>
+> Drifting only the ellipse's *orientation* cannot depolarize at all: rotating an
+> ellipse never changes its handedness, so that average is pinned at
+> `P = 2ab/(a²+b²)`. An earlier cut did exactly that and could not get below 0.72.
 
 ---
 

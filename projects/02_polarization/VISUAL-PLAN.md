@@ -9,9 +9,11 @@ text-lists with real visuals. Status tracked here so the work can resume cleanly
 - **S3 phasors** ✅ — *Enhanced:* two rotating phasor dials (Eₓ, E_y) drive the
   field vector; each drops a line onto the real axis so the projection *is* the
   component. `E=Eₓx̂+E_yŷ` dropped.
-- **S5 drift** ✅ — *Enhanced:* live P falls 1.00→0.04 (green→red), rough-surface
-  vignette as the visible cause. The drift now walks the **Stokes direction**,
-  not just the ellipse's orientation angle — see the physics note below.
+- **S5 drift** ✅ — **recut as a journey through tissue.** Everything hangs off one
+  depth axis: marker walks the slab, the ellipse rides above it deforming
+  *continuously* (no flashing) and leaving faded ghosts, `P(z)` plotted live
+  below. Fixes "what is linked to what" — cause, effect and measure now share
+  an axis. Drift walks the **Stokes direction**; see the physics note below.
 - **S6 phase** ✅ — smooth morphing ellipse. keep.
 - **S7 amplitude** ✅ — rotating line. keep.
 - **S8 Poincaré** ✅ — *Enhanced:* one live point driven by (phase, amplitude, P):
@@ -42,6 +44,16 @@ text-lists with real visuals. Status tracked here so the work can resume cleanly
 ## As a whole
 The correlation ⟨Eᵢ*Eⱼ⟩ recurs as ONE object: an *area* (S4), a *cloud* (S5), a
 *link* (S10) — paid off by the S11 montage.
+
+## Is depolarization continuous? (S5)
+Both, at different levels — and the scene shows the split. The **ensemble
+average** `P(z)` is smooth: propagation obeys a linear transfer equation, so
+nothing about it can make P jump. A **single realization** is not: each
+scattering event kicks the state discontinuously. Genuine discontinuities in P
+come from interfaces and optical elements — a Fresnel boundary, a waveplate, a
+polarizer (which snaps P to 1) — i.e. from *space*, not from propagation. And
+P need not be monotonic: Mie scattering's "polarization memory" lets circular
+outlive linear, and some media repolarize light.
 
 ## Physics note (S5) — why the drift had to change
 Drifting only the ellipse's *orientation* can never depolarize: rotating an
