@@ -55,7 +55,7 @@ class S4Energy(BaseScene):
             x_range=[-2.0, 2.0], y_range=[-2.0, 2.0],
             background_line_style={"stroke_color": theme.MUTED,
                                    "stroke_opacity": 0.18},
-        ).scale(0.62).shift(LEFT * 4.95 + DOWN * 0.35)
+        ).scale(0.62).shift(LEFT * 4.45)
         ex = Arrow(plane.c2p(0, 0), plane.c2p(1.5, 0), buff=0,
                    color=theme.ACCENT_1, stroke_width=5,
                    max_tip_length_to_length_ratio=0.25)
@@ -85,12 +85,18 @@ class S4Energy(BaseScene):
                      font_size=theme.MATH_SIZE, color=theme.FG)
 
         block = VGroup(l1, l2, l3).arrange(
-            DOWN, buff=0.6, aligned_edge=LEFT).set_y(0.75)
+            DOWN, buff=0.6, aligned_edge=LEFT).set_x(1.7).set_y(0.35)
         # Anchored to the whole block, whose centre is the screen centre, so
         # the caption is genuinely centred rather than centred on whichever
         # equation happens to be the widest.
-        cap1 = self.caption("A detector integrates the energy over time",
-                            above=block, buff=0.3)
+        # Three bands: title + caption across the top, plane and maths side by
+        # side through the middle, takeaway across the bottom. The captions are
+        # subtitles spanning the frame, so they stay screen-centred even though
+        # the maths sits right of centre to balance the plane on the left.
+        # Before this the content all crowded the top half and the lower third
+        # of the frame was dead.
+        cap1 = self.caption("A detector integrates the energy over time"
+                            ).next_to(title, DOWN, buff=0.32)
 
         self.play(FadeIn(cap1), Write(l1), run_time=1.89)
         self.wait(4.22)
@@ -100,9 +106,9 @@ class S4Energy(BaseScene):
         # x and y are orthogonal, so the cross term is simply not there.
         # Centred on the free right-hand column rather than left-aligned to the
         # block: left-aligned, this line runs off the frame.
-        blind = self.caption(
+        blind = self.conclusion(
             "No cross term: the total energy\nis blind to the correlation",
-            color=theme.NEGATIVE, below=block, buff=0.7)
+            color=theme.NEGATIVE)
         self.play(FadeIn(blind))
         self.wait(9.15)
 
@@ -117,8 +123,9 @@ class S4Energy(BaseScene):
         ul = MathTex(r"\hat{u}_\theta", color=theme.ACCENT_5,
                      font_size=theme.MATH_LABEL_SIZE).next_to(u.get_end(), UP, buff=0.1)
         pol_lab = self.annotation("A polarizer's axis", color=theme.ACCENT_5,
-                                  column=(0, 4)).set_y(plane.get_bottom()[1] - 0.72)
-        self.play(FadeIn(u), FadeIn(ul), FadeIn(pol_lab), run_time=0.94)
+                                  column=(0, 4)).move_to(recall)
+        self.play(FadeIn(u), FadeIn(ul), FadeOut(recall), FadeIn(pol_lab),
+                  run_time=0.94)
 
         m1 = MathTex(r"\hat{u}_\theta \;=\; \cos\theta\,\hat{x} + \sin\theta\,\hat{y}",
                      font_size=theme.MATH_SIZE, color=theme.ACCENT_5)
@@ -134,12 +141,10 @@ class S4Energy(BaseScene):
                      r"\mathrm{Re}\big\langle E_x E_y^{*}\big\rangle",
                      font_size=theme.MATH_SIZE, color=theme.FG)
         mblock = VGroup(m1, m2, m3, m4).arrange(
-            # Lower than beat 1's block: this one carries a two-line caption
-            # above it, which ran into the title at the old height.
-            DOWN, buff=0.5, aligned_edge=LEFT).set_y(0.2)
+            DOWN, buff=0.5, aligned_edge=LEFT).set_x(1.7).set_y(0.1)
         cap2 = self.caption(
-            "Project onto û,\nwhich is exactly what a polarizer does",
-            above=mblock, buff=0.3)
+            "Project onto û, which is exactly what a polarizer does"
+            ).next_to(title, DOWN, buff=0.32)
 
         self.play(FadeIn(cap2), FadeIn(m1), run_time=1.22)
         self.wait(3.17)

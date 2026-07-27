@@ -107,6 +107,26 @@ keeps size, face and colour identical from scene to scene.
   Silent clipping at the frame edge is invisible until someone watches that
   exact second, which is why this is enforced in code rather than by eye.
 
+## Scene composition: the three-band layout
+A scene should use the whole frame, in three bands:
+
+- **top** — title, plus the beat's caption as a subtitle. Full width, centred.
+- **middle** — the content. Where a scene has a supporting visual *and* a
+  block of maths, these are two columns: visual left, maths right of centre,
+  so the content spans the frame instead of clustering.
+- **bottom** — the takeaway. Full width, centred.
+
+S4 was reworked into this after the content all crowded the top half, the
+lower third sat empty, and the plane floated at its own vertical centre
+disconnected from the maths it was recalling. Note the deliberate asymmetry:
+the top and bottom bands are screen-centred because they span the frame, while
+the maths sits right of centre to balance the plane on the left. A caption that
+labels a *column* must sit on that column; a caption that is a *subtitle* stays
+screen-centred.
+
+Check the middle band actually fills the width: content clustered in the left
+two thirds with an empty right third is the failure mode to look for.
+
 ## Legibility fixes (same pass)
 - **S8 Poincaré labels overlapped.** Root cause: H and +45 sit *exactly* on the
   positive S1/S2 axis ends, where the axis labels were — they collide at any

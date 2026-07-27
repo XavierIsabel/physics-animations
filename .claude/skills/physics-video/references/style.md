@@ -51,6 +51,28 @@ Polarization", "What Happens to Polarization With Matter?".
 
 ## Layout
 
+### The three-band layout
+
+A scene uses the whole frame in three bands:
+
+- **top** - title, plus the beat's caption as a subtitle. Full width, centred.
+- **middle** - the content. When a scene has a supporting visual *and* a block
+  of maths, make these two columns: visual left, maths right of centre, so the
+  content spans the frame instead of clustering in one half.
+- **bottom** - the takeaway. Full width, centred.
+
+The failure mode to look for is content crowding the top half with a dead
+lower third, or filling the left two thirds with an empty right third. S4 had
+both, plus a supporting plane floating at its own vertical centre, unrelated to
+the maths it was recalling.
+
+Note the deliberate asymmetry: top and bottom bands are screen-centred because
+they span the frame; the maths sits right of centre to balance the visual on
+the left. **A caption that labels a column sits on that column; a caption that
+is a subtitle stays screen-centred.** Both are correct, and confusing the two
+is what makes a layout look accidental.
+
+
 **Centre things properly.** `caption()` takes `below=`/`above=` for vertical
 placement - use those instead of calling `.next_to()` on the result, because
 `next_to` sets *both* coordinates and silently undoes any column placement.
