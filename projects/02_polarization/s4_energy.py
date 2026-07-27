@@ -55,7 +55,7 @@ class S4Energy(BaseScene):
             x_range=[-2.0, 2.0], y_range=[-2.0, 2.0],
             background_line_style={"stroke_color": theme.MUTED,
                                    "stroke_opacity": 0.18},
-        ).scale(0.62).shift(LEFT * 4.6 + DOWN * 0.35)
+        ).scale(0.62).shift(LEFT * 4.95 + DOWN * 0.35)
         ex = Arrow(plane.c2p(0, 0), plane.c2p(1.5, 0), buff=0,
                    color=theme.ACCENT_1, stroke_width=5,
                    max_tip_length_to_length_ratio=0.25)
@@ -70,7 +70,7 @@ class S4Energy(BaseScene):
         eyl = MathTex("E_y", color=theme.ACCENT_2, font_size=theme.MATH_LABEL_SIZE).next_to(
             ey, LEFT, buff=0.12)
         recall = self.annotation("The same Ex and Ey",
-                                 column=(0, 4)).next_to(plane, DOWN, buff=0.3)
+                                 column=(0, 4)).set_y(plane.get_bottom()[1] - 0.3)
         self.play(Create(plane), run_time=0.94)
         self.play(Create(ex), Create(ey), FadeIn(exl), FadeIn(eyl), run_time=1.08)
         self.play(Create(res), FadeIn(recall), run_time=0.81)
@@ -85,9 +85,12 @@ class S4Energy(BaseScene):
                      font_size=theme.MATH_SIZE, color=theme.FG)
 
         block = VGroup(l1, l2, l3).arrange(
-            DOWN, buff=0.6, aligned_edge=LEFT).move_to(RIGHT * 2.3 + UP * 0.75)
+            DOWN, buff=0.6, aligned_edge=LEFT).set_y(0.75)
+        # Anchored to the whole block, whose centre is the screen centre, so
+        # the caption is genuinely centred rather than centred on whichever
+        # equation happens to be the widest.
         cap1 = self.caption("A detector integrates the energy over time",
-                            column=(1, 4, 3)).next_to(l1, UP, buff=0.28)
+                            above=block, buff=0.3)
 
         self.play(FadeIn(cap1), Write(l1), run_time=1.89)
         self.wait(4.22)
@@ -98,8 +101,8 @@ class S4Energy(BaseScene):
         # Centred on the free right-hand column rather than left-aligned to the
         # block: left-aligned, this line runs off the frame.
         blind = self.caption(
-            "No cross term: the total energy is blind to the correlation",
-            color=theme.NEGATIVE, column=(1, 4, 3)).next_to(block, DOWN, buff=0.7)
+            "No cross term: the total energy\nis blind to the correlation",
+            color=theme.NEGATIVE, below=block, buff=0.7)
         self.play(FadeIn(blind))
         self.wait(9.15)
 
@@ -114,7 +117,7 @@ class S4Energy(BaseScene):
         ul = MathTex(r"\hat{u}_\theta", color=theme.ACCENT_5,
                      font_size=theme.MATH_LABEL_SIZE).next_to(u.get_end(), UP, buff=0.1)
         pol_lab = self.annotation("A polarizer's axis", color=theme.ACCENT_5,
-                                  column=(0, 4)).next_to(plane, DOWN, buff=0.72)
+                                  column=(0, 4)).set_y(plane.get_bottom()[1] - 0.72)
         self.play(FadeIn(u), FadeIn(ul), FadeIn(pol_lab), run_time=0.94)
 
         m1 = MathTex(r"\hat{u}_\theta \;=\; \cos\theta\,\hat{x} + \sin\theta\,\hat{y}",
@@ -122,27 +125,35 @@ class S4Energy(BaseScene):
         m2 = MathTex(r"E_\theta \;=\; \mathbf{E}\cdot\hat{u}_\theta"
                      r"\;=\; E_x\cos\theta + E_y\sin\theta",
                      font_size=theme.MATH_SIZE, color=theme.FG)
-        m3 = MathTex(r"I(\theta) \;=\; I_x\cos^2\theta + I_y\sin^2\theta \;+\;",
-                     r"2\cos\theta\sin\theta\,\mathrm{Re}\big\langle E_x E_y^{*}\big\rangle",
-                     font_size=32, color=theme.FG)
-        mblock = VGroup(m1, m2, m3).arrange(
-            DOWN, buff=0.55, aligned_edge=LEFT).move_to(RIGHT * 2.1 + UP * 0.9)
+        # Split across two lines rather than one long one: as a single line it
+        # reached far enough left to sit on top of the transverse plane, and
+        # splitting also lets the cross term arrive as its own beat.
+        m3 = MathTex(r"I(\theta) \;=\; I_x\cos^2\theta + I_y\sin^2\theta",
+                     font_size=theme.MATH_SIZE, color=theme.FG)
+        m4 = MathTex(r"+\;2\cos\theta\sin\theta\,"
+                     r"\mathrm{Re}\big\langle E_x E_y^{*}\big\rangle",
+                     font_size=theme.MATH_SIZE, color=theme.FG)
+        mblock = VGroup(m1, m2, m3, m4).arrange(
+            # Lower than beat 1's block: this one carries a two-line caption
+            # above it, which ran into the title at the old height.
+            DOWN, buff=0.5, aligned_edge=LEFT).set_y(0.2)
         cap2 = self.caption(
-            "Project onto û, which is exactly what a polarizer does",
-            column=(1, 4, 3)).next_to(m1, UP, buff=0.28)
+            "Project onto û,\nwhich is exactly what a polarizer does",
+            above=mblock, buff=0.3)
 
         self.play(FadeIn(cap2), FadeIn(m1), run_time=1.22)
         self.wait(3.17)
         self.play(FadeIn(m2), run_time=1.22)
         self.wait(3.17)
         self.play(Write(m3), run_time=1.89)
-        self.wait(2.82)
+        self.wait(2.4)
 
-        m3[1].set_color(theme.HIGHLIGHT)
-        box = SurroundingRectangle(m3[1], color=theme.HIGHLIGHT,
+        m4.set_color(theme.HIGHLIGHT)
+        box = SurroundingRectangle(m4, color=theme.HIGHLIGHT,
                                    buff=0.13, corner_radius=0.08)
-        self.play(Indicate(m3[1], color=theme.HIGHLIGHT), Create(box))
-        self.wait(7.04)
+        self.play(Write(m4), run_time=1.5)
+        self.play(Indicate(m4, color=theme.HIGHLIGHT), Create(box))
+        self.wait(6.0)
 
         punch = self.conclusion("The invisible field becomes measurable numbers")
         self.play(FadeIn(punch))

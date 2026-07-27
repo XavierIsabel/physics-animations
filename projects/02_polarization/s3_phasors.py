@@ -58,8 +58,12 @@ class S3Phasors(BaseScene):
         ).scale(0.78).shift(LEFT * 3.5 + DOWN * 0.25)
         xlab = MathTex("x", color=theme.FG, font_size=theme.MATH_LABEL_SIZE).next_to(plane.c2p(2.1, 0), RIGHT, buff=0.08)
         ylab = MathTex("y", color=theme.FG, font_size=theme.MATH_LABEL_SIZE).next_to(plane.c2p(0, 2.1), UP, buff=0.08)
-        setup = self.caption("E is transverse, so we choose x and y",
-                             column=(0, 2)).next_to(plane, DOWN, buff=0.3)
+        # Both captions are built up front and fitted with ONE shared factor,
+        # so they end at the same size. Line breaks keep each inside its column
+        # at full size; fitted independently, the longer one shrank and the two
+        # no longer matched.
+        setup = self.caption("E is transverse,\nso we choose x and y",
+                             column=(0, 2), below=plane, buff=0.3)
         self.play(Create(plane), FadeIn(xlab), FadeIn(ylab))
         self.play(FadeIn(setup))
 
@@ -100,8 +104,9 @@ class S3Phasors(BaseScene):
         dial_x = dial(np.array([3.4, 1.55, 0]), theta_x, theme.ACCENT_1, "E_x")
         dial_y = dial(np.array([3.4, -1.35, 0]), theta_y, theme.ACCENT_2, "E_y")
         dial_cap = self.caption(
-            "Each component is a phasor: an amplitude and a phase",
+            "Each component is a phasor:\nan amplitude and a phase",
             column=(1, 2)).set_y(-2.75)
+        self.fit_columns([setup, dial_cap], [(0, 2), (1, 2)])
         self.play(FadeIn(dial_x), FadeIn(dial_y), run_time=2.03)
         self.play(FadeIn(dial_cap))
         self.wait(5.5)

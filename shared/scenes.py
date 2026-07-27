@@ -66,6 +66,21 @@ class Typography:
             mob.scale(cls.SAFE_WIDTH / mob.width)
         return mob
 
+    def _text_block(self, text, size, color, line_buff=0.2):
+        """Build one or more lines, centred on each other.
+
+        A single multi-line Text is left-aligned inside its own block, which
+        looks like a centring bug when the lines differ in length. Splitting
+        into one Text per line and arranging them lets `arrange` centre them.
+        """
+        lines = str(text).split("\n")
+        if len(lines) == 1:
+            return Text(lines[0], font=theme.FONT, font_size=size, color=color)
+        return VGroup(*[
+            Text(line, font=theme.FONT, font_size=size, color=color)
+            for line in lines
+        ]).arrange(DOWN, buff=line_buff)
+
     def pin_title(self, title: str):
         """Title Case, pinned top. The scene's heading for its whole duration."""
         return self._fit(Text(
@@ -77,27 +92,30 @@ class Typography:
 
     def conclusion(self, text: str, color=None):
         """Sentence case, pinned bottom. The line the scene lands on."""
-        return self._fit(Text(
-            text,
-            font=theme.FONT,
-            font_size=theme.CONCLUSION_SIZE,
-            color=color or theme.HIGHLIGHT,
+        return self._fit(self._text_block(
+            text, theme.CONCLUSION_SIZE, color or theme.HIGHLIGHT,
         )).to_edge(DOWN, buff=theme.CONCLUSION_TO_EDGE)
 
-    def caption(self, text: str, color=None, size=None, column=None):
+    def caption(self, text: str, color=None, size=None, column=None,
+                below=None, above=None, buff=0.3):
         """Sentence case supporting text.
 
         `column=(i, n)` or `(i, n, span)` centres the line on column i of an
         n-column grid and shrinks it to fit that column, so captions serving
-        different panels can never run into one another. Without it the caller
-        positions the line and it is only guarded against the frame edge.
+        different panels can never run into one another.
+
+        Use `below=`/`above=` for vertical placement rather than calling
+        `.next_to()` on the result: next_to sets BOTH coordinates, so it
+        silently undoes the column's x and the caption drifts back over its
+        neighbour (and, in one case here, straight off the frame edge). Doing
+        it inside means the column is always applied last and always wins.
         """
-        mob = Text(
-            text,
-            font=theme.FONT,
-            font_size=size or theme.BODY_SIZE,
-            color=color or theme.MUTED,
-        )
+        mob = self._text_block(text, size or theme.BODY_SIZE,
+                               color or theme.MUTED)
+        if below is not None:
+            mob.next_to(below, DOWN, buff=buff)
+        if above is not None:
+            mob.next_to(above, UP, buff=buff)
         return self._in_column(mob, column) if column else self._fit(mob)
 
     def definition(self, term: str, body, term_color=None):
@@ -133,12 +151,7 @@ class Typography:
 
     def annotation(self, text: str, color=None, column=None):
         """Small sentence case label sitting on a drawing."""
-        mob = Text(
-            text,
-            font=theme.FONT,
-            font_size=theme.LABEL_SIZE,
-            color=color or theme.MUTED,
-        )
+        mob = self._text_block(text, theme.LABEL_SIZE, color or theme.MUTED)
         return self._in_column(mob, column) if column else mob
 
     @classmethod
