@@ -26,7 +26,8 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     Dot, Circle, Line, Arrow, DashedLine, Tex, MathTex, VGroup,
-    Create, FadeIn, FadeOut, always_redraw, ValueTracker, rate_functions,
+    Create, FadeIn, FadeOut, Indicate, always_redraw, ValueTracker,
+    rate_functions,
     UP, DOWN, LEFT, RIGHT,
 )
 
@@ -63,6 +64,17 @@ class S2WhyElectric(BaseScene):
         self.play(FadeIn(title))
 
         ph = ValueTracker(0.0)
+
+        # One rate for every oscillation in this scene, with the phase target
+        # DERIVED from the run time so the two can never drift apart. They did:
+        # a pacing pass stretched the run times to fill the scene and left the
+        # targets alone, which quietly halved the wave's speed and made it look
+        # sluggish. Passing seconds once fixes that by construction.
+        OMEGA = 2.6                       # radians per second on screen
+
+        def oscillate(seconds, *extra, rate=rate_functions.linear):
+            self.play(ph.animate.set_value(ph.get_value() + OMEGA * seconds),
+                      *extra, run_time=seconds, rate_func=rate)
 
         def e_val():
             return np.sin(ph.get_value())
@@ -108,8 +120,7 @@ class S2WhyElectric(BaseScene):
         self.add(e_arrow, b_arrow)
         self.play(FadeIn(e_arrow), FadeIn(b_arrow),
                   FadeIn(e_lab), FadeIn(b_lab), run_time=2.32)
-        self.play(ph.animate.set_value(2 * np.pi), run_time=6.16,
-                  rate_func=rate_functions.smooth)
+        oscillate(6.16, rate=rate_functions.smooth)
         self.wait(3.3)
 
         # --- Drop a molecule into the beam ------------------------------------
@@ -168,8 +179,13 @@ class S2WhyElectric(BaseScene):
         self.add(fe, fb)
         self.play(FadeIn(fe), FadeIn(fe_lab), run_time=1.79)
         self.play(FadeIn(fb), FadeIn(fb_lab), run_time=1.79)
-        self.play(ph.animate.set_value(6 * np.pi), run_time=12.82,
-                  rate_func=rate_functions.linear)
+        # Broken into beats rather than one unbroken stretch of oscillation:
+        # each force gets a moment where its label is picked out while the wave
+        # keeps running underneath.
+        oscillate(5.0)
+        oscillate(1.6, Indicate(fe_lab, color=theme.ACCENT_1))
+        oscillate(4.0)
+        oscillate(1.6, Indicate(fb_lab, color=theme.ACCENT_3))
 
         # --- The conclusion ----------------------------------------------------
         # The measurement-access argument is deliberately NOT on screen -- it
@@ -177,6 +193,5 @@ class S2WhyElectric(BaseScene):
         # honestly, i.e. that B is valuable but harder to get at.
         punch = self.conclusion("Matter is driven more strongly by E")
         self.play(FadeIn(punch))
-        self.play(ph.animate.set_value(10 * np.pi), run_time=10.26,
-                  rate_func=rate_functions.linear)
-        self.wait(7.7)
+        oscillate(13.5)
+        self.wait(5.3)
