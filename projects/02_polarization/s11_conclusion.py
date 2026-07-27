@@ -161,7 +161,7 @@ ICONS = [
 
 class S11Conclusion(BaseScene):
     def construct(self):
-        title = self.pin_title("What We Learned")
+        title = self.pin_title("What Did We Learn?")
         self.play(FadeIn(title))
 
         # Build every caption first so they can be fitted to their columns at

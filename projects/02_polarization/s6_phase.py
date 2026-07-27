@@ -21,7 +21,7 @@ from shared import theme
 
 class S6Phase(BaseScene):
     def construct(self):
-        title = self.pin_title("Relative Phase Sets the Shape")
+        title = self.pin_title("What Does the Phase Control?")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],
                             background_line_style={"stroke_color": theme.MUTED,
                                                    "stroke_opacity": 0.25})

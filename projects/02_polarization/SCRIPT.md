@@ -29,7 +29,7 @@ idea; the blur already carries the point.)
 
 ---
 
-## S1b — This Is Why We Measure Polarization  ·  ~20 s
+## S1b — Why Do We Measure Polarization?  ·  ~20 s
 **Visual:** a centred dictionary-style card. **Polarization** *def.* "the shape
 the electric field traces in the plane across the beam", then the motivation
 line. Nothing else on screen.

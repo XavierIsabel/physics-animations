@@ -49,7 +49,7 @@ def dashed(start, end, color, opacity=0.5):
 
 class S3Phasors(BaseScene):
     def construct(self):
-        title = self.pin_title("How to Model Polarization")
+        title = self.pin_title("How Do We Model Polarization?")
         self.play(FadeIn(title))
 
         plane = NumberPlane(

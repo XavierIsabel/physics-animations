@@ -27,7 +27,7 @@ from shared import theme
 
 class S1bDefinition(BaseScene):
     def construct(self):
-        title = self.pin_title("This Is Why We Measure Polarization")
+        title = self.pin_title("Why Do We Measure Polarization?")
         self.play(FadeIn(title))
 
         card = self.definition(

@@ -25,7 +25,7 @@ from shared import theme
 
 class S7Amplitude(BaseScene):
     def construct(self):
-        title = self.pin_title("Amplitude Ratio Sets the Angle")
+        title = self.pin_title("What Does the Amplitude Control?")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],
                             background_line_style={"stroke_color": theme.MUTED,
                                                    "stroke_opacity": 0.25})

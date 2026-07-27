@@ -47,7 +47,7 @@ from shared import theme
 
 class S4Energy(BaseScene):
     def construct(self):
-        title = self.pin_title("How to Measure Polarization")
+        title = self.pin_title("How Do We Measure Polarization?")
         self.play(FadeIn(title))
 
         # --- Left: recall the (x, y) decomposition, in S3's colours ----------

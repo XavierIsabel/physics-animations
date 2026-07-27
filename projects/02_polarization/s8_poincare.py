@@ -22,7 +22,7 @@ class S8Poincare(Base3DScene):
     def construct(self):
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)
 
-        title = self.pin_title("The Poincaré Sphere")
+        title = self.pin_title("What Is the Poincaré Sphere?")
         self.add_fixed_in_frame_mobjects(title)
         self.play(FadeIn(title), run_time=0.8)
 
@@ -115,12 +115,17 @@ class S8Poincare(Base3DScene):
         # Unwind the phase first, uncaptioned -- this is the same knob running
         # backwards, so labelling it "amplitude" would point at the wrong one.
         self.play(delta.animate.set_value(0.0), run_time=1.8)
-        # Amplitude swings the angle along the equator (S7).
+        # Amplitude swings the angle along the equator (S7). alpha lands on
+        # exactly 0, not near it: that is the Jones vector (1, 0), which is the
+        # H state already plotted, so the moving dot finishes precisely on it.
         beat("Amplitude turns the angle: around the equator", theme.ACCENT_4,
-             alpha.animate.set_value(0.12))
+             alpha.animate.set_value(0.0))
         # Drift pulls the state inward, toward unpolarized (S5).
+        # Likewise P lands on exactly 0, which puts the dot on the origin --
+        # where the unpolarized state sits. Stopping at 0.05 left it visibly
+        # short of the centre.
         beat("Depolarization means moving inward, toward P = 0", theme.NEGATIVE,
-             pol.animate.set_value(0.05), run_time=3.0)
+             pol.animate.set_value(0.0), run_time=3.0)
 
         mover.clear_updaters()
         self.remove(trail)

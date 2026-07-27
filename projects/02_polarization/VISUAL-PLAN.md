@@ -92,6 +92,11 @@ keeps size, face and colour identical from scene to scene.
   mathematics (`MathTex`) so equations read as a different kind of object.
   Prefer Unicode (δ, η, °, →) over dropping into LaTeX mid-sentence.
 - **Case.** Titles are Title Case; everything else is sentence case.
+- **Titles are questions**, each scene answering the one it opens with, so the
+  series reads as a spine rather than a list. Half questions and half
+  statements looked accidental. The one exception is deliberate: S9 swaps to a
+  statement mid-scene (*Interference Is a Correlation Too*) because that title
+  change *is* the answer landing.
 - **No dashes** anywhere in on-screen text: use a colon, a comma, or two
   sentences. Next to equations a dash reads as a minus sign.
 - **Scale.** `TITLE_SIZE` 36 · `CONCLUSION_SIZE` 32 · `BODY_SIZE` 28 ·
