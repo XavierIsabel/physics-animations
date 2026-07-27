@@ -7,7 +7,9 @@ this is the point of the scene -- NOTHING survives but the two intensities:
     <|E|^2> = Ix + Iy          (x and y are orthogonal: no cross term)
 
 The total energy is blind to the correlation. To see it you must *mix* the two
-components, i.e. project onto a direction that is not one of the basis vectors:
+components, i.e. project onto a direction that is not one of the basis vectors
+-- which is precisely what a polarizer does: u_t is its transmission axis, and
+I(t) is what the detector behind it reads.
 
     u_t = cos(t) x + sin(t) y
     I(t) = Ix cos^2(t) + Iy sin^2(t) + 2 cos(t) sin(t) Re<Ex Ey*>
@@ -112,7 +114,9 @@ class S4Energy(BaseScene):
                   max_tip_length_to_length_ratio=0.25)
         ul = MathTex(r"\hat{u}_\theta", color=theme.ACCENT_5,
                      font_size=30).next_to(u.get_end(), UP, buff=0.1)
-        self.play(FadeIn(u), FadeIn(ul), run_time=0.7)
+        pol_lab = Tex(r"a polarizer's axis", font_size=24,
+                      color=theme.ACCENT_5).next_to(plane, DOWN, buff=0.72)
+        self.play(FadeIn(u), FadeIn(ul), FadeIn(pol_lab), run_time=0.7)
 
         m1 = MathTex(r"\hat{u}_\theta \;=\; \cos\theta\,\hat{x} + \sin\theta\,\hat{y}",
                      font_size=34, color=theme.ACCENT_5)
@@ -124,7 +128,8 @@ class S4Energy(BaseScene):
                      font_size=32, color=theme.FG)
         mblock = VGroup(m1, m2, m3).arrange(
             DOWN, buff=0.55, aligned_edge=LEFT).move_to(RIGHT * 2.1 + UP * 0.9)
-        cap2 = Tex(r"so \emph{mix} the components: project onto $\hat{u}_\theta$",
+        cap2 = Tex(r"so \emph{mix} them: project onto $\hat{u}_\theta$ ---\\"
+                   r"which is exactly what a \emph{polarizer} does",
                    font_size=28, color=theme.MUTED).next_to(m1, UP, buff=0.28)
 
         self.play(FadeIn(cap2), FadeIn(m1), run_time=0.9)

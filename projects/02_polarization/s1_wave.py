@@ -32,6 +32,23 @@ class S1Wave(Base3DScene):
         self.play(Create(axes), run_time=1.0)
         self.play(Create(wave.e_curve), Create(wave.b_curve), run_time=1.5)
 
+        # Name the two curves, colour-matched to them (blue E / pink B is the
+        # code used across the whole series, so colour carries the association)
+        # and parked in empty screen space above and below the wave.
+        #
+        # Offsetting B along +y -- into its own oscillation plane, which would
+        # have been the tidy choice -- does not work: at this 3/4 camera the
+        # depth axis projects almost along the screen horizontal, so the label
+        # slides sideways into the curves instead of away from them. Only z
+        # buys real clearance, and both labels sit beyond the 1.3 amplitude so
+        # the waves never sweep through them.
+        e_lab = Text("E", font=theme.FONT, font_size=theme.BODY_SIZE,
+                     color=wave.e_color).move_to(axes.c2p(-3.1, 0, 1.9))
+        b_lab = Text("B", font=theme.FONT, font_size=theme.BODY_SIZE,
+                     color=wave.b_color).move_to(axes.c2p(-3.2, 0.6, -2.15))
+        self.add_fixed_orientation_mobjects(e_lab, b_lab)
+        self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.6)
+
         label = Text("light = electromagnetic wave", font=theme.FONT,
                      font_size=theme.BODY_SIZE, color=theme.FG).to_edge(UP)
         self.add_fixed_in_frame_mobjects(label)

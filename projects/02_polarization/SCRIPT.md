@@ -14,10 +14,11 @@ hold per line minimum, on top of the spoken line). Total ≈ **9 minutes**.
 ---
 
 ## S1 — Light you can't watch  ·  ~35 s
-**Visual:** 3D E (blue) & B (pink) wave propagating left→right; then the wave
-speeds up until it blurs; frequency label; lands on "we can never watch E(t)
-directly". (A detector panel was tried at the end and cut — it added a prop
-without adding an idea; the blur already carries the point.)
+**Visual:** 3D E (blue) & B (pink) wave propagating left→right, each curve
+labelled **E** / **B** in its own colour; then the wave speeds up until it
+blurs; frequency label; lands on "we can never watch E(t) directly". (A
+detector panel was tried at the end and cut — it added a prop without adding an
+idea; the blur already carries the point.)
 
 > Light is an electromagnetic wave — an electric field and a magnetic field,
 > marching together through space. But it oscillates fantastically fast: around
@@ -73,8 +74,10 @@ is a twitch by ~v/c.
 
 ## S4 — We read it out with energy  ·  ~55 s
 **Visual:** a **math scene** in three beats. Left: the transverse plane recalling
-S3's Eₓ (blue), E_y (green), resultant (amber), later joined by the analyzer
-direction `û_θ` (purple). Right, beat 1: `I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` →
+S3's Eₓ (blue), E_y (green), resultant (amber), later joined by `û_θ` (purple),
+labelled *a polarizer's axis* — the projection is named as the instrument, so
+the algebra stays tied to something physical without the prop coming back.
+Right, beat 1: `I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` →
 `E = Eₓx̂ + E_yŷ` → **`⟨|E|²⟩ = Iₓ + I_y`** (no cross term). Beat 2: project onto
 `û_θ = cosθ x̂ + sinθ ŷ` → `I(θ) = Iₓcos²θ + I_ysin²θ + 2cosθsinθ Re⟨EₓE_y*⟩`,
 cross term boxed. Beat 3: `2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)`.
@@ -87,7 +90,9 @@ cross term boxed. Beat 3: `2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)`.
 > intensities. Iₓ plus I_y. The total energy is *blind* to the relationship
 > between the components; it is the same whatever their phase. To see the
 > correlation we have to *mix* them: project the field onto a direction that is
-> neither x nor y. Do that, and a cross term appears — twice cosine theta sine
+> neither x nor y — and that projection is exactly what a **polarizer** does.
+> Its transmission axis is that direction; the detector behind it reads the
+> projected energy. Do that, and a cross term appears — twice cosine theta sine
 > theta times the real part of Eₓ times E-y-star. There it is. Set theta to
 > forty-five degrees and rearrange: the correlation is a *difference of measured
 > intensities*. A handful of readings — through horizontal, diagonal and circular
