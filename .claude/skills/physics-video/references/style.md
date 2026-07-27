@@ -62,7 +62,9 @@ A scene uses the whole frame in three bands:
 - **bottom** - the takeaway. Full width, centred.
 
 The failure mode to look for is content crowding the top half with a dead
-lower third, or filling the left two thirds with an empty right third. S4 had
+lower third, or filling the left two thirds with an empty right third. Watch
+the *whole* scene for this: a band can be full early and empty later, as S3's
+bottom was once its captions faded. If a caption is still true, keep it up. S4 had
 both, plus a supporting plane floating at its own vertical centre, unrelated to
 the maths it was recalling.
 
@@ -87,6 +89,12 @@ self.caption("A detector integrates...", column=(1, 4, 3))  # cols 1-3 of 4
 Two captions each sized to their own text and parked near their own drawings
 will reach into each other. A column shrinks the line to fit and centres it, so
 they cannot collide however the wording changes later.
+
+**Repeated peers go side by side, not stacked.** Two objects of the same kind
+(the Eₓ and E_y phasor dials in S3) read as a list when stacked and as peers
+when placed side by side, and a horizontal pair balances a square panel
+opposite it. Side by side also puts their readouts at the same height, which
+matters when the point is to compare them.
 
 **A row of captions gets one shared size.** `fit_columns(mobs, columns)` scales
 the whole set by the single worst-case factor. Fitting each to its own column

@@ -73,10 +73,11 @@ more strongly by E".
 
 ## S3 — How Do We Model Polarization?  ·  ~45 s
 **On screen:** transverse plane on the left, two rotating phasor dials (Eₓ blue,
-E_y green) on the right. Each dial drops a line onto its real axis, and those
-feet drive the field vector; the vector traces a circle. **Captions:** "E is
-transverse, so we choose x and y", then "Each component is a phasor: an
-amplitude and a phase". Both clear before the circle completes.
+E_y green) **side by side** on the right, sharing the plane's vertical centre.
+Each dial drops a line onto its real axis, and those feet drive the field
+vector; the vector traces a circle. **Captions:** "E is transverse, so we
+choose x and y" and "Each component is a phasor: an amplitude and a phase",
+on one row and held for the whole scene.
 
 > What do we actually know? Only that the field is transverse, perpendicular to
 > the direction of travel. So it lives in a plane. From there we make a choice:

@@ -30,7 +30,7 @@ from shared import theme
 
 
 A = 1.55           # component amplitude, in plane units
-DIAL_R = 0.78      # phasor dial radius
+DIAL_R = 0.85      # phasor dial radius
 
 
 def dashed(start, end, color, opacity=0.5):
@@ -101,11 +101,17 @@ class S3Phasors(BaseScene):
                 ring, UP, buff=0.15)
             return VGroup(ring, axis, arm, drop, foot, lbl)
 
-        dial_x = dial(np.array([3.4, 1.55, 0]), theta_x, theme.ACCENT_1, "E_x")
-        dial_y = dial(np.array([3.4, -1.35, 0]), theta_y, theme.ACCENT_2, "E_y")
+        # Side by side, not stacked. Ex and Ey are peers, and this puts their
+        # two projection feet at the same height so they can be compared at a
+        # glance -- which is the point, since together they drive the vector.
+        # It also turns the right half into a horizontal band that balances
+        # the square plane on the left, instead of a tall narrow stack.
+        dial_x = dial(np.array([2.1, -0.25, 0]), theta_x, theme.ACCENT_1, "E_x")
+        dial_y = dial(np.array([4.5, -0.25, 0]), theta_y, theme.ACCENT_2, "E_y")
+        # Both captions share one row, so they read as a deliberate pair.
         dial_cap = self.caption(
             "Each component is a phasor:\nan amplitude and a phase",
-            column=(1, 2)).set_y(-2.75)
+            column=(1, 2)).set_y(setup.get_y())
         self.fit_columns([setup, dial_cap], [(0, 2), (1, 2)])
         self.play(FadeIn(dial_x), FadeIn(dial_y), run_time=2.03)
         self.play(FadeIn(dial_cap))
@@ -140,7 +146,6 @@ class S3Phasors(BaseScene):
         r = float(np.linalg.norm(plane.c2p(A, 0) - plane.c2p(0, 0)))
         circle = Circle(radius=r, color=theme.ACCENT_3,
                         stroke_width=3).move_to(plane.c2p(0, 0))
-        self.play(FadeOut(setup), FadeOut(dial_cap))
         self.play(Create(circle))
 
         self.play(wt.animate.set_value(4 * np.pi), run_time=12.15,
