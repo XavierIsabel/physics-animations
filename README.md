@@ -21,6 +21,24 @@ manimations/
 └── pyproject.toml           # deps + makes `shared` importable
 ```
 
+## Making a physics explainer video
+
+Conventions, workflow and traps live in the `physics-video` skill at
+`.claude/skills/physics-video/`. Start with `SKILL.md`, then:
+
+- `references/verify.md` - the verification gate (composition checklist +
+  the automated auditor). A scene is not done when it renders.
+- `references/style.md` - typography, layout and text budget
+- `references/gotchas.md` - Manim traps, each of which cost a debugging cycle
+- `references/physics.md` - rigor checklist and errors already found
+- `references/process.md` - pacing, docs and commit conventions
+
+Composition audit for any 2-D scene (zero output means it passes):
+
+```bash
+MANIM_AUDIT=1 uv run manim render projects/<proj>/<file>.py <Class> -ql 2>&1 | grep '\[audit\]'
+```
+
 ## Setup
 
 ```bash

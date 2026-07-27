@@ -154,9 +154,9 @@ ICONS = [
     (icon_analyzer, "Project and read"),
     (icon_cloud,    "Depolarization"),
     (icon_ellipse,  "Phase sets shape"),
-    (icon_line,     "Amplitude sets angle"),
-    (icon_sphere,   "One point, one state"),
-    (icon_slices,   "Component, time, space"),
+    (icon_line,     "Amplitude sets\nangle"),
+    (icon_sphere,   "One point,\none state"),
+    (icon_slices,   "Component, time,\nspace"),
 ]
 
 

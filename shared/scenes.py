@@ -22,6 +22,7 @@ from manim import (
 )
 
 from . import theme
+from .compose import Compose
 
 
 class Typography:
@@ -63,7 +64,9 @@ class Typography:
         watches that exact second of the render.
         """
         if mob.width > cls.SAFE_WIDTH:
-            mob.scale(cls.SAFE_WIDTH / mob.width)
+            f = cls.SAFE_WIDTH / mob.width
+            mob.scale(f)
+            mob._typography_shrink = f
         return mob
 
     def _text_block(self, text, size, color, line_buff=0.2):
@@ -158,7 +161,9 @@ class Typography:
     def _in_column(cls, mob, column):
         x, width = cls.column(*column)
         if mob.width > width:
-            mob.scale(width / mob.width)
+            f = width / mob.width
+            mob.scale(f)
+            mob._typography_shrink = f
         return mob.set_x(x)
 
     @classmethod
@@ -175,10 +180,11 @@ class Typography:
                      for m, c in zip(mobs, columns) if m.width > 0])
         for mob, col in zip(mobs, columns):
             mob.scale(factor).set_x(cls.column(*col)[0])
+            mob._typography_shrink = factor
         return mobs
 
 
-class BaseScene(Scene, Typography):
+class BaseScene(Compose, Scene, Typography):
     """Scene with the shared background applied automatically."""
 
     def setup(self):
