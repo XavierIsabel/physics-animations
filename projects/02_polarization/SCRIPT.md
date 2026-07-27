@@ -29,6 +29,19 @@ idea; the blur already carries the point.)
 
 ---
 
+## S1b — This Is Why We Measure Polarization  ·  ~20 s
+**Visual:** a centred dictionary-style card. **Polarization** *def.* "the shape
+the electric field traces in the plane across the beam", then the motivation
+line. Nothing else on screen.
+
+> So before we go further: what *is* polarization? Light's electric field
+> points somewhere, and as the wave goes by, that direction traces out a shape
+> in the plane across the beam. That shape is the polarization. It is worth
+> measuring because it remembers: it records how the light was made, and
+> everything it met on the way.
+
+---
+
 ## S2 — Why the electric field?  ·  ~50 s
 **Visual:** isometric view: E (blue, vertical) and B (pink, into the page) drawn
 perpendicular on the propagation axis with faint axis guides, both labelled;

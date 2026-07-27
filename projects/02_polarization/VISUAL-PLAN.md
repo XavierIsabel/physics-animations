@@ -68,6 +68,18 @@ The correlation ⟨Eᵢ*Eⱼ⟩ recurs as ONE object: an *area* (S4), a *cloud* 
   said plainly in the source. **Documented.**
 
 ## House style (typography)
+**Definitions** use `definition(term, lines)`: the term in bold, an italic
+`def.` beside it, body centred underneath. One format for every term the
+series defines.
+
+**Off-centre captions belong to a column**, not to a hand-picked x. Pass
+`column=(i, n)` (or `(i, n, span)`) and the line is centred on that column and
+shrunk to fit it, so captions serving different panels can never reach into
+each other however the wording changes later. For a *row* of captions use
+`fit_columns`, which scales the whole set by one shared factor: fitting each to
+its own column independently keeps them apart but leaves them visibly different
+sizes, which reads as sloppy rather than deliberate.
+
 One system, defined in `shared/theme.py` and reached through the `Typography`
 helpers on `BaseScene` / `Base3DScene`. Do not hand-roll `Text()` in a scene:
 go through `pin_title` / `conclusion` / `caption` / `annotation`, which is what

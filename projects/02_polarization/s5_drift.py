@@ -91,7 +91,7 @@ def simulate():
 
 class S5Drift(BaseScene):
     def construct(self):
-        title = self.pin_title("Follow One Beam Into Tissue: The State Drifts")
+        title = self.pin_title("What Happens to Polarization With Matter?")
         self.play(FadeIn(title))
 
         path, pol = simulate()
@@ -189,15 +189,13 @@ class S5Drift(BaseScene):
         p_num.add_updater(lambda m: m.set_value(float(sample(pol)))
                           .next_to(p_live_lab, RIGHT, buff=0.18))
 
-        enter = self.conclusion("Fully polarized light enters, with P = 1",
-                                color=theme.POSITIVE)
+
         self.play(FadeIn(marker), FadeIn(stem), FadeIn(live_ell),
-                  FadeIn(p_live_lab), FadeIn(p_num), FadeIn(enter), run_time=1.0)
+                  FadeIn(p_live_lab), FadeIn(p_num), run_time=1.0)
         self.add(curve)
         self.wait(1.4)
 
         # --- Walk it through, leaving faded snapshots behind --------------------
-        self.play(FadeOut(enter), run_time=0.4)
         drifting = self.conclusion("Each scattering event nudges the state",
                                    color=theme.NEGATIVE)
         self.play(FadeIn(drifting), run_time=0.5)
@@ -214,13 +212,4 @@ class S5Drift(BaseScene):
 
         self.wait(1.0)
 
-        # --- What survives -------------------------------------------------------
-        self.play(FadeOut(drifting), run_time=0.4)
-        # Same free band as the readout -- the trail now spans the full width
-        # at the ellipse row, so there is no room left beside it.
-        jtext = MathTex(r"J = \langle \mathbf{E}\,\mathbf{E}^{\dagger}\rangle",
-                        font_size=theme.MATH_SIZE, color=theme.FG).move_to(
-            np.array([-4.3, 2.78, 0]))
-        ptext = self.conclusion("J averages the drift, P measures it")
-        self.play(FadeIn(jtext), FadeIn(ptext))
         self.wait(3.0)

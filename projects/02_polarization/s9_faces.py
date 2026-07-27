@@ -58,7 +58,7 @@ def wave_packet(center, shift, color, half=1.9, env=0.5, amp=0.34, kk=11.0):
 class S9Faces(BaseScene):
     def construct(self):
         # --- Fresnel-Arago cold open: polarization controls interference ------
-        title = self.pin_title("A Clue: Polarization Controls Interference")
+        title = self.pin_title("What Happens to Interference With Polarization?")
         tbi = TwoBeamInterference(angle1=0.0, angle2=0.0)
         self.play(FadeIn(title), FadeIn(tbi))
         obs = self.conclusion("Parallel polarizations give fringes",
@@ -116,8 +116,8 @@ class S9Faces(BaseScene):
             lambda th: p1 + np.array([1.02 * np.cos(th),
                                       1.02 * np.cos(th - delta.get_value()), 0]),
             t_range=[0, 2 * np.pi, 0.03], color=theme.ACCENT_1, stroke_width=4))
-        lab1 = self.caption("Polarization", color=theme.ACCENT_1).move_to(
-            p1 + DOWN * 1.85)
+        lab1 = self.caption("Polarization", color=theme.ACCENT_1,
+                            column=(0, 3)).set_y(py - 1.85)
 
         self.play(Create(frame1), run_time=0.5)
         self.add(ellipse)
@@ -141,8 +141,8 @@ class S9Faces(BaseScene):
         # Two finite wavetrains overlap less and less as the delay grows.
         strip2 = always_redraw(lambda: fringe_strip(
             p2 + DOWN * 0.75, np.exp(-(tau.get_value() / 0.75) ** 2), theme.ACCENT_2))
-        lab2 = self.caption("Temporal coherence", color=theme.ACCENT_2).move_to(
-            p2 + DOWN * 1.85)
+        lab2 = self.caption("Temporal coherence", color=theme.ACCENT_2,
+                            column=(1, 3)).set_y(py - 1.85)
 
         self.play(Create(train_a), run_time=0.5)
         self.add(train_b, strip2)
@@ -170,8 +170,8 @@ class S9Faces(BaseScene):
         # Van Cittert-Zernike: visibility falls off as the two points separate.
         strip3 = always_redraw(lambda: fringe_strip(
             p3 + DOWN * 0.75, abs(np.sinc(2.0 * sep.get_value())), theme.ACCENT_3))
-        lab3 = self.caption("Spatial coherence", color=theme.ACCENT_3).move_to(
-            p3 + DOWN * 1.85)
+        lab3 = self.caption("Spatial coherence", color=theme.ACCENT_3,
+                            column=(2, 3)).set_y(py - 1.85)
 
         self.play(Create(screen), run_time=0.4)
         self.add(slits, gap, strip3)

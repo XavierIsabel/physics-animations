@@ -9,12 +9,15 @@ from __future__ import annotations
 from manim import (
     DEGREES,
     DOWN,
+    ITALIC,
+    RIGHT,
     UP,
     FadeIn,
     FadeOut,
     Scene,
     Text,
     ThreeDScene,
+    VGroup,
     Write,
 )
 
@@ -32,6 +35,23 @@ class Typography:
 
     #: Widest a line may be before it risks running off a 14.22-unit frame.
     SAFE_WIDTH = 12.8
+    #: Usable width for the column grid, and the space kept between columns.
+    CONTENT_WIDTH = 13.2
+    COLUMN_GUTTER = 0.55
+
+    @classmethod
+    def column(cls, i, n, span=1):
+        """Centre x and usable width of column `i` of `n` (0-based).
+
+        Off-centre captions belong to a column, not to a hand-picked x. Two
+        captions sized to their own text and parked near their own drawings
+        will happily reach into each other; giving each one a column and
+        shrinking it to fit means neighbouring text can never collide, however
+        the wording changes later.
+        """
+        w = cls.CONTENT_WIDTH / n
+        x = -cls.CONTENT_WIDTH / 2 + w * i + w * span / 2
+        return x, w * span - cls.COLUMN_GUTTER
 
     @classmethod
     def _fit(cls, mob):
@@ -64,23 +84,85 @@ class Typography:
             color=color or theme.HIGHLIGHT,
         )).to_edge(DOWN, buff=theme.CONCLUSION_TO_EDGE)
 
-    def caption(self, text: str, color=None, size=None):
-        """Sentence case supporting text, positioned by the caller."""
-        return self._fit(Text(
+    def caption(self, text: str, color=None, size=None, column=None):
+        """Sentence case supporting text.
+
+        `column=(i, n)` or `(i, n, span)` centres the line on column i of an
+        n-column grid and shrinks it to fit that column, so captions serving
+        different panels can never run into one another. Without it the caller
+        positions the line and it is only guarded against the frame edge.
+        """
+        mob = Text(
             text,
             font=theme.FONT,
             font_size=size or theme.BODY_SIZE,
             color=color or theme.MUTED,
-        ))
+        )
+        return self._in_column(mob, column) if column else self._fit(mob)
 
-    def annotation(self, text: str, color=None):
+    def definition(self, term: str, body, term_color=None):
+        """A centred, dictionary-style definition card.
+
+            Polarization  def.
+            the shape the electric field traces
+            in the plane across the beam
+
+        The house format for defining a term: the word in bold, an italic
+        "def." beside it, and the body centred underneath. Every line is a
+        separate Text so `arrange` can centre them on each other; a single
+        multi-line Text is left-aligned inside its own block.
+
+        `body` is a list of lines, or one string split on newlines.
+        """
+        head = Text(term, font=theme.FONT, font_size=theme.TITLE_SIZE,
+                    weight="BOLD", color=term_color or theme.FG)
+        marker = Text("def.", font=theme.FONT, font_size=theme.BODY_SIZE,
+                      slant=ITALIC, color=theme.MUTED)
+        marker.next_to(head, RIGHT, buff=0.32, aligned_edge=DOWN)
+        header = VGroup(head, marker)
+
+        if isinstance(body, str):
+            body = body.split("\n")
+        lines = VGroup(*[
+            Text(line, font=theme.FONT, font_size=theme.CONCLUSION_SIZE,
+                 color=theme.FG)
+            for line in body
+        ]).arrange(DOWN, buff=0.3)
+
+        return VGroup(header, lines).arrange(DOWN, buff=0.6)
+
+    def annotation(self, text: str, color=None, column=None):
         """Small sentence case label sitting on a drawing."""
-        return Text(
+        mob = Text(
             text,
             font=theme.FONT,
             font_size=theme.LABEL_SIZE,
             color=color or theme.MUTED,
         )
+        return self._in_column(mob, column) if column else mob
+
+    @classmethod
+    def _in_column(cls, mob, column):
+        x, width = cls.column(*column)
+        if mob.width > width:
+            mob.scale(width / mob.width)
+        return mob.set_x(x)
+
+    @classmethod
+    def fit_columns(cls, mobs, columns):
+        """Place a row of captions in their columns at ONE shared size.
+
+        Fitting each caption to its own column independently keeps them apart
+        but leaves them visibly different sizes, which reads as sloppy rather
+        than deliberate. Scale the whole set by the single worst-case factor
+        instead, so they stay in step with each other.
+        """
+        factor = min(
+            [1.0] + [cls.column(*c)[1] / m.width
+                     for m, c in zip(mobs, columns) if m.width > 0])
+        for mob, col in zip(mobs, columns):
+            mob.scale(factor).set_x(cls.column(*col)[0])
+        return mobs
 
 
 class BaseScene(Scene, Typography):

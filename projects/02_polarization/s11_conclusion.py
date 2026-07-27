@@ -28,13 +28,18 @@ from shared import theme, optics
 # A 4x2 grid, read left-to-right and top-to-bottom in scene order. A ring
 # reads prettier but crowds: the diagonal cells sit close enough that each
 # caption lands on top of its neighbour's icon.
-COL_X = [-5.1, -1.7, 1.7, 5.1]
+#
+# Columns come from the shared grid so the captions, which are fitted to the
+# same columns, line up with the icons they belong to.
+N_COLS = 4
 ROW_Y = [1.55, -1.35]
 ICON_R = 0.62             # nominal icon half-size
 
 
 def grid_pos(i):
-    return np.array([COL_X[i % 4], ROW_Y[i // 4], 0])
+    from shared.scenes import Typography
+    x, _ = Typography.column(i % N_COLS, N_COLS)
+    return np.array([x, ROW_Y[i // N_COLS], 0])
 
 
 # --- The eight thumbnails. Each returns (group, beat) where `beat` is a list
@@ -145,10 +150,10 @@ def icon_slices(c):
 ICONS = [
     (icon_wave,     "Too fast to watch"),
     (icon_phasor,   "Two phasors"),
-    (icon_analyzer, "Mix them, read energy"),
-    (icon_cloud,    "Drift makes it statistical"),
-    (icon_ellipse,  "Phase sets the shape"),
-    (icon_line,     "Amplitude sets the angle"),
+    (icon_analyzer, "Project and read"),
+    (icon_cloud,    "Depolarization"),
+    (icon_ellipse,  "Phase sets shape"),
+    (icon_line,     "Amplitude sets angle"),
     (icon_sphere,   "One point, one state"),
     (icon_slices,   "Component, time, space"),
 ]
@@ -159,11 +164,18 @@ class S11Conclusion(BaseScene):
         title = self.pin_title("What We Learned")
         self.play(FadeIn(title))
 
+        # Build every caption first so they can be fitted to their columns at
+        # one shared size, then revealed with their icons.
+        labels = [self.caption(cap, size=theme.LABEL_SIZE) for _, cap in ICONS]
+        self.fit_columns(labels, [(i % N_COLS, N_COLS) for i in range(len(ICONS))])
+        for i, lab in enumerate(labels):
+            lab.set_y(grid_pos(i)[1] - 0.95)
+
         built = []
         for i, (builder, caption) in enumerate(ICONS):
             c = grid_pos(i)
             group, beats = builder(c)
-            lab = self.caption(caption, size=18).move_to(c + DOWN * 0.95)
+            lab = labels[i]
             self.play(FadeIn(group), FadeIn(lab), run_time=0.5)
             if beats:
                 self.play(*[tr.animate(rate_func=rf).set_value(target)

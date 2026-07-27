@@ -134,11 +134,21 @@ class S2WhyElectric(BaseScene):
             radius=0.7, stroke_color=theme.ACCENT_1, stroke_width=2.5,
             fill_color=theme.ACCENT_1, fill_opacity=0.18).move_to(
             MOL_AT + cloud_offset()))
-        mol_lab = self.caption("A molecule: nucleus and electron cloud").move_to(
-            MOL_AT + DOWN * 2.35)
+        # Sign the cloud the same way as the nucleus -- a filled disc carrying
+        # the sign -- so it reads as a charge. A bare minus glyph on the cloud
+        # just looks like a stray line. Offset left so it never sits on the
+        # nucleus's "+": the cloud slides vertically, the nucleus does not.
+        def e_badge():
+            return MOL_AT + cloud_offset() + LEFT * 0.42
 
-        self.play(Create(track), FadeIn(electron), FadeIn(nucleus),
-                  FadeIn(nuc_lab), FadeIn(mol_lab), run_time=1.0)
+        e_dot = always_redraw(lambda: Dot(e_badge(), radius=0.15,
+                                          color=theme.ACCENT_1))
+        e_sign = always_redraw(lambda: MathTex(
+            "-", font_size=theme.MATH_SIZE, color=theme.BG).move_to(e_badge()))
+        mol_lab = self.caption("Molecule").move_to(MOL_AT + DOWN * 2.35)
+
+        self.play(Create(track), FadeIn(electron), FadeIn(e_dot), FadeIn(e_sign),
+                  FadeIn(nucleus), FadeIn(nuc_lab), FadeIn(mol_lab), run_time=1.0)
 
         # --- The two forces on that cloud --------------------------------------
         fe = always_redraw(lambda: arrow(
@@ -165,7 +175,7 @@ class S2WhyElectric(BaseScene):
         # The measurement-access argument is deliberately NOT on screen -- it
         # belongs in the narration (see SCRIPT.md), where it can be stated
         # honestly, i.e. that B is valuable but harder to get at.
-        punch = self.conclusion("Matter is driven by E")
+        punch = self.conclusion("Matter is driven more strongly by E")
         self.play(FadeIn(punch))
         self.play(ph.animate.set_value(10 * np.pi), run_time=4.0,
                   rate_func=rate_functions.linear)

@@ -40,7 +40,7 @@ BEAM_Y = 0.15
 
 class S10Unified(BaseScene):
     def construct(self):
-        title = self.pin_title("Let Each Entry Connect Two Points: J Becomes W")
+        title = self.pin_title("What Connects Polarization and Coherence?")
         defn = MathTex(r"W_{ij}(\mathbf{r}_1,\mathbf{r}_2,\omega)"
                        r"=\langle E_i^{*}(\mathbf{r}_1)\,E_j(\mathbf{r}_2)\rangle",
                        font_size=theme.MATH_LABEL_SIZE, color=theme.MUTED).next_to(title, DOWN, buff=0.25)
@@ -115,7 +115,7 @@ class S10Unified(BaseScene):
         self.play(FadeIn(eta_lab), FadeIn(eta_num), run_time=0.8)
 
         cap = self.conclusion(
-            "η measures how well the two points march together",
+            "η measures how coherent the two points are spatially",
             color=theme.MUTED)
         self.play(FadeIn(cap))
         self.wait(2.2)

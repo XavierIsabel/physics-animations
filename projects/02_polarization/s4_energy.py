@@ -47,7 +47,7 @@ from shared import theme
 
 class S4Energy(BaseScene):
     def construct(self):
-        title = self.pin_title("We Read It Out With Energy")
+        title = self.pin_title("How to Measure Polarization")
         self.play(FadeIn(title))
 
         # --- Left: recall the (x, y) decomposition, in S3's colours ----------
@@ -69,8 +69,8 @@ class S4Energy(BaseScene):
             ex, DOWN, buff=0.12)
         eyl = MathTex("E_y", color=theme.ACCENT_2, font_size=theme.MATH_LABEL_SIZE).next_to(
             ey, LEFT, buff=0.12)
-        recall = self.annotation("The same Ex and Ey").next_to(
-            plane, DOWN, buff=0.3)
+        recall = self.annotation("The same Ex and Ey",
+                                 column=(0, 4)).next_to(plane, DOWN, buff=0.3)
         self.play(Create(plane), run_time=0.7)
         self.play(Create(ex), Create(ey), FadeIn(exl), FadeIn(eyl), run_time=0.8)
         self.play(Create(res), FadeIn(recall), run_time=0.6)
@@ -86,8 +86,8 @@ class S4Energy(BaseScene):
 
         block = VGroup(l1, l2, l3).arrange(
             DOWN, buff=0.6, aligned_edge=LEFT).move_to(RIGHT * 2.3 + UP * 0.75)
-        cap1 = self.caption("A detector integrates the energy over time").next_to(
-            l1, UP, buff=0.28)
+        cap1 = self.caption("A detector integrates the energy over time",
+                            column=(1, 4, 3)).next_to(l1, UP, buff=0.28)
 
         self.play(FadeIn(cap1), Write(l1), run_time=1.4)
         self.wait(1.2)
@@ -98,9 +98,8 @@ class S4Energy(BaseScene):
         # Centred on the free right-hand column rather than left-aligned to the
         # block: left-aligned, this line runs off the frame.
         blind = self.caption(
-            "No cross term: x and y are perpendicular.\n"
-            "The total energy is blind to the correlation.",
-            color=theme.NEGATIVE).next_to(block, DOWN, buff=0.7).set_x(2.0)
+            "No cross term: the total energy is blind to the correlation",
+            color=theme.NEGATIVE, column=(1, 4, 3)).next_to(block, DOWN, buff=0.7)
         self.play(FadeIn(blind))
         self.wait(2.6)
 
@@ -114,9 +113,8 @@ class S4Energy(BaseScene):
                   max_tip_length_to_length_ratio=0.25)
         ul = MathTex(r"\hat{u}_\theta", color=theme.ACCENT_5,
                      font_size=theme.MATH_LABEL_SIZE).next_to(u.get_end(), UP, buff=0.1)
-        pol_lab = self.annotation("A polarizer's axis",
-                                  color=theme.ACCENT_5).next_to(
-            plane, DOWN, buff=0.72)
+        pol_lab = self.annotation("A polarizer's axis", color=theme.ACCENT_5,
+                                  column=(0, 4)).next_to(plane, DOWN, buff=0.72)
         self.play(FadeIn(u), FadeIn(ul), FadeIn(pol_lab), run_time=0.7)
 
         m1 = MathTex(r"\hat{u}_\theta \;=\; \cos\theta\,\hat{x} + \sin\theta\,\hat{y}",
@@ -130,8 +128,8 @@ class S4Energy(BaseScene):
         mblock = VGroup(m1, m2, m3).arrange(
             DOWN, buff=0.55, aligned_edge=LEFT).move_to(RIGHT * 2.1 + UP * 0.9)
         cap2 = self.caption(
-            "So mix them: project onto û,\n"
-            "which is exactly what a polarizer does").next_to(m1, UP, buff=0.28)
+            "Project onto û, which is exactly what a polarizer does",
+            column=(1, 4, 3)).next_to(m1, UP, buff=0.28)
 
         self.play(FadeIn(cap2), FadeIn(m1), run_time=0.9)
         self.wait(0.9)
@@ -143,21 +141,9 @@ class S4Energy(BaseScene):
         m3[1].set_color(theme.HIGHLIGHT)
         box = SurroundingRectangle(m3[1], color=theme.HIGHLIGHT,
                                    buff=0.13, corner_radius=0.08)
-        resid = self.caption("There it is: the correlation we were after",
-                             color=theme.HIGHLIGHT).next_to(
-            mblock, DOWN, buff=0.6).align_to(mblock, LEFT)
         self.play(Indicate(m3[1], color=theme.HIGHLIGHT), Create(box))
-        self.play(FadeIn(resid))
-        self.wait(1.8)
+        self.wait(2.0)
 
-        # --- Beat 3: at 45 degrees it is a difference of measured intensities --
-        meas = MathTex(r"\theta = 45^\circ:\quad"
-                       r"2\,\mathrm{Re}\big\langle E_x E_y^{*}\big\rangle"
-                       r"\;=\; 2 I_{45^\circ} - \big(I_x + I_y\big)",
-                       font_size=theme.MATH_SIZE, color=theme.ACCENT_2).next_to(
-            resid, DOWN, buff=0.5).align_to(mblock, LEFT)
-        self.play(FadeIn(meas))
-        self.wait(1.6)
         punch = self.conclusion("The invisible field becomes measurable numbers")
         self.play(FadeIn(punch))
         self.wait(2.5)

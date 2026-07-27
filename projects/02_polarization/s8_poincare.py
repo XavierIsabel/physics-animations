@@ -119,7 +119,7 @@ class S8Poincare(Base3DScene):
         beat("Amplitude turns the angle: around the equator", theme.ACCENT_4,
              alpha.animate.set_value(0.12))
         # Drift pulls the state inward, toward unpolarized (S5).
-        beat("Drift pulls the state inward, toward P = 0", theme.NEGATIVE,
+        beat("Depolarization means moving inward, toward P = 0", theme.NEGATIVE,
              pol.animate.set_value(0.05), run_time=3.0)
 
         mover.clear_updaters()

@@ -49,30 +49,17 @@ class S1Wave(Base3DScene):
         self.add_fixed_orientation_mobjects(e_lab, b_lab)
         self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.6)
 
-        # Title stays put; the line underneath it does the moving.
-        title = self.pin_title("Light You Cannot Watch")
-        first = self.conclusion("Light is an electromagnetic wave",
-                                color=theme.FG)
-        self.add_fixed_in_frame_mobjects(title, first)
-        self.remove(title, first)
-        self.play(FadeIn(title), FadeIn(first))
+        title = self.pin_title("What Is Light?")
+        bottom = self.conclusion("It is way too fast to measure directly")
+        self.add_fixed_in_frame_mobjects(title, bottom)
+        self.remove(title, bottom)
+        self.play(FadeIn(title))
         self.play(wave.phase.animate.set_value(6 * PI),
                   run_time=3, rate_func=rate_functions.linear)
 
-        # "Too fast to measure": ramp frequency up until it blurs.
-        fast = self.conclusion("About 5×10¹⁴ times a second: too fast to measure E(t)")
-        self.add_fixed_in_frame_mobjects(fast)
-        self.remove(fast)
-        self.play(FadeOut(first), FadeIn(fast))
+        # Ramp the frequency up until the wave blurs; the single line lands
+        # with it. (Two earlier lines were cut: the blur makes the point.)
+        self.play(FadeIn(bottom))
         self.play(wave.phase.animate.set_value(120 * PI),
                   run_time=3, rate_func=rate_functions.ease_in_sine)
-        self.wait(1.5)
-
-        # Land the point on the blurred wave itself: we can never watch E(t).
-        # (A detector panel was tried here and cut -- it added a prop without
-        # adding an idea, and the blur already carries the whole point.)
-        never = self.conclusion("We can never watch E(t) directly")
-        self.add_fixed_in_frame_mobjects(never)
-        self.remove(never)
-        self.play(FadeOut(fast), FadeIn(never))
         self.wait(2.5)

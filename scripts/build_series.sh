@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stitch the 10 polarization scenes (in order) into one media/polarization.mp4.
+# Stitch the polarization scenes (in order) into one media/polarization.mp4.
 # Assumes the scenes have already been rendered at quality $Q (see `make pol-all`).
 # Usage: scripts/build_series.sh [quality-subdir]   (default 480p15)
 set -euo pipefail
@@ -11,6 +11,7 @@ QDIR="${1:-480p15}"
 # scene dir : Scene class, in play order
 SCENES=(
   "s1_wave:S1Wave"
+  "s1b_definition:S1bDefinition"
   "s2_why_electric:S2WhyElectric"
   "s3_phasors:S3Phasors"
   "s4_energy:S4Energy"

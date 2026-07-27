@@ -39,6 +39,7 @@ test:
 # Render every polarization scene at quality Q (default from top of Makefile).
 pol-all:
 	uv run manim render projects/02_polarization/s1_wave.py S1Wave -q$(Q)
+	uv run manim render projects/02_polarization/s1b_definition.py S1bDefinition -q$(Q)
 	uv run manim render projects/02_polarization/s2_why_electric.py S2WhyElectric -q$(Q)
 	uv run manim render projects/02_polarization/s3_phasors.py S3Phasors -q$(Q)
 	uv run manim render projects/02_polarization/s4_energy.py S4Energy -q$(Q)
@@ -50,6 +51,6 @@ pol-all:
 	uv run manim render projects/02_polarization/s10_unified.py S10Unified -q$(Q)
 	uv run manim render projects/02_polarization/s11_conclusion.py S11Conclusion -q$(Q)
 
-# Render all 11 scenes at quality Q and stitch them into media/polarization.mp4.
+# Render every scene at quality Q and stitch them into media/polarization.mp4.
 series: pol-all
 	scripts/build_series.sh $(QDIR_$(Q))
