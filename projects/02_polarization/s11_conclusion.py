@@ -143,28 +143,27 @@ def icon_slices(c):
 
 
 ICONS = [
-    (icon_wave,    "too fast to watch"),
-    (icon_phasor,  "two phasors"),
-    (icon_analyzer, "mix them → read energy"),
-    (icon_cloud,   "drift → statistical"),
-    (icon_ellipse, "phase → shape"),
-    (icon_line,    "amplitude → angle"),
-    (icon_sphere,  "one point, one state"),
-    (icon_slices,  "component · time · space"),
+    (icon_wave,     "Too fast to watch"),
+    (icon_phasor,   "Two phasors"),
+    (icon_analyzer, "Mix them, read energy"),
+    (icon_cloud,    "Drift makes it statistical"),
+    (icon_ellipse,  "Phase sets the shape"),
+    (icon_line,     "Amplitude sets the angle"),
+    (icon_sphere,   "One point, one state"),
+    (icon_slices,   "Component, time, space"),
 ]
 
 
 class S11Conclusion(BaseScene):
     def construct(self):
-        title = self.pin_title("what we learned")
+        title = self.pin_title("What We Learned")
         self.play(FadeIn(title))
 
         built = []
         for i, (builder, caption) in enumerate(ICONS):
             c = grid_pos(i)
             group, beats = builder(c)
-            lab = Text(caption, font=theme.FONT, font_size=17,
-                       color=theme.MUTED).move_to(c + DOWN * 0.95)
+            lab = self.caption(caption, size=18).move_to(c + DOWN * 0.95)
             self.play(FadeIn(group), FadeIn(lab), run_time=0.5)
             if beats:
                 self.play(*[tr.animate(rate_func=rf).set_value(target)
@@ -177,7 +176,7 @@ class S11Conclusion(BaseScene):
         self.wait(1.4)
 
         # --- It was one object all along --------------------------------------
-        corr = MathTex(r"\langle E_i^{*}\,E_j\rangle", font_size=76,
+        corr = MathTex(r"\langle E_i^{*}\,E_j\rangle", font_size=theme.MATH_DISPLAY_SIZE,
                        color=theme.FG)
         # always_redraw children would fight the converge animation; freeze them.
         for g in built:
@@ -188,11 +187,10 @@ class S11Conclusion(BaseScene):
         )
         self.wait(1.0)
 
-        punch = Tex(r"polarization is one face of the \emph{coherence of light}",
-                    font_size=36, color=theme.HIGHLIGHT).next_to(corr, DOWN, buff=0.7)
+        punch = self.conclusion("Polarization is one face of the coherence of light")
         self.play(FadeIn(punch))
         self.wait(1.0)
-        outro = Tex(r"from two phasors --- a whole picture of light",
-                    font_size=30, color=theme.MUTED).next_to(punch, DOWN, buff=0.4)
+        outro = self.caption("From two phasors, a whole picture of light").next_to(
+            punch, UP, buff=0.35)
         self.play(FadeIn(outro))
         self.wait(3.0)

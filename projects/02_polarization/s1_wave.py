@@ -8,7 +8,7 @@ Render with (from the repo root):
 from __future__ import annotations
 
 from manim import (
-    ThreeDAxes, Create, FadeIn, FadeOut, Text, PI, UP, DOWN, rate_functions,
+    ThreeDAxes, Create, FadeIn, FadeOut, MathTex, PI, UP, DOWN, rate_functions,
 )
 
 from shared.scenes import Base3DScene
@@ -42,24 +42,28 @@ class S1Wave(Base3DScene):
         # slides sideways into the curves instead of away from them. Only z
         # buys real clearance, and both labels sit beyond the 1.3 amplitude so
         # the waves never sweep through them.
-        e_lab = Text("E", font=theme.FONT, font_size=theme.BODY_SIZE,
-                     color=wave.e_color).move_to(axes.c2p(-3.1, 0, 1.9))
-        b_lab = Text("B", font=theme.FONT, font_size=theme.BODY_SIZE,
-                     color=wave.b_color).move_to(axes.c2p(-3.2, 0.6, -2.15))
+        e_lab = MathTex(r"\mathbf{E}", font_size=theme.MATH_LABEL_SIZE,
+                        color=wave.e_color).move_to(axes.c2p(-3.1, 0, 1.9))
+        b_lab = MathTex(r"\mathbf{B}", font_size=theme.MATH_LABEL_SIZE,
+                        color=wave.b_color).move_to(axes.c2p(-3.2, 0.6, -2.15))
         self.add_fixed_orientation_mobjects(e_lab, b_lab)
         self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.6)
 
-        label = Text("light = electromagnetic wave", font=theme.FONT,
-                     font_size=theme.BODY_SIZE, color=theme.FG).to_edge(UP)
-        self.add_fixed_in_frame_mobjects(label)
+        # Title stays put; the line underneath it does the moving.
+        title = self.pin_title("Light You Cannot Watch")
+        first = self.conclusion("Light is an electromagnetic wave",
+                                color=theme.FG)
+        self.add_fixed_in_frame_mobjects(title, first)
+        self.remove(title, first)
+        self.play(FadeIn(title), FadeIn(first))
         self.play(wave.phase.animate.set_value(6 * PI),
                   run_time=3, rate_func=rate_functions.linear)
 
         # "Too fast to measure": ramp frequency up until it blurs.
-        fast = Text("~5×10¹⁴ Hz — too fast to measure E(t)", font=theme.FONT,
-                    font_size=theme.BODY_SIZE, color=theme.HIGHLIGHT).to_edge(UP)
+        fast = self.conclusion("About 5×10¹⁴ times a second: too fast to measure E(t)")
         self.add_fixed_in_frame_mobjects(fast)
-        self.remove(label)
+        self.remove(fast)
+        self.play(FadeOut(first), FadeIn(fast))
         self.play(wave.phase.animate.set_value(120 * PI),
                   run_time=3, rate_func=rate_functions.ease_in_sine)
         self.wait(1.5)
@@ -67,8 +71,8 @@ class S1Wave(Base3DScene):
         # Land the point on the blurred wave itself: we can never watch E(t).
         # (A detector panel was tried here and cut -- it added a prop without
         # adding an idea, and the blur already carries the whole point.)
-        never = Text("we can never watch E(t) directly", font=theme.FONT,
-                     font_size=theme.BODY_SIZE, color=theme.FG).to_edge(DOWN, buff=0.7)
+        never = self.conclusion("We can never watch E(t) directly")
         self.add_fixed_in_frame_mobjects(never)
-        self.play(FadeIn(never))
+        self.remove(never)
+        self.play(FadeOut(fast), FadeIn(never))
         self.wait(2.5)

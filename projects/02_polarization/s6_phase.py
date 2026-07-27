@@ -21,7 +21,7 @@ from shared import theme
 
 class S6Phase(BaseScene):
     def construct(self):
-        title = self.pin_title("relative phase δ sets the shape")
+        title = self.pin_title("Relative Phase Sets the Shape")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],
                             background_line_style={"stroke_color": theme.MUTED,
                                                    "stroke_opacity": 0.25})
@@ -54,9 +54,7 @@ class S6Phase(BaseScene):
                 shape_name = "elliptical"
             return f"δ = {deg:3.0f}°   ({shape_name})"
 
-        readout = always_redraw(lambda: Text(
-            readout_label(), font=theme.FONT, font_size=theme.BODY_SIZE,
-            color=theme.HIGHLIGHT).to_edge(DOWN))
+        readout = always_redraw(lambda: self.conclusion(readout_label()))
         self.add(shape, vec, dot, readout)
 
         # Spin the phasor, then sweep delta 0deg -> 180deg; the smooth curve morphs.

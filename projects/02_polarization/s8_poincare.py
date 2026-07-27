@@ -22,8 +22,7 @@ class S8Poincare(Base3DScene):
     def construct(self):
         self.set_camera_orientation(phi=65 * DEGREES, theta=-45 * DEGREES)
 
-        title = Text("the Poincaré sphere", font=theme.FONT,
-                     font_size=theme.BODY_SIZE, color=theme.FG).to_edge(UP)
+        title = self.pin_title("The Poincaré Sphere")
         self.add_fixed_in_frame_mobjects(title)
         self.play(FadeIn(title), run_time=0.8)
 
@@ -47,8 +46,7 @@ class S8Poincare(Base3DScene):
         labels = []
         for direction, name, col in axis_labels:
             pos = np.array(direction) * sphere.radius * 1.36
-            lbl = Text(name, font=theme.FONT, font_size=theme.LABEL_SIZE, color=col)
-            lbl.move_to(pos)
+            lbl = self.annotation(name, color=col).move_to(pos)
             self.add_fixed_orientation_mobjects(lbl)
             labels.append(lbl)
         self.play(*[FadeIn(l) for l in labels], run_time=0.6)
@@ -69,8 +67,7 @@ class S8Poincare(Base3DScene):
             point = PoincareSphere.stokes_to_point(
                 optics.coherence_to_stokes(J), sphere.radius)
             dot = sphere.add_state(J, color=col)          # dot only, no label
-            lbl = Text(name, font=theme.FONT, font_size=theme.LABEL_SIZE,
-                       color=col).move_to(point + off)
+            lbl = self.annotation(name, color=col).move_to(point + off)
             self.add_fixed_orientation_mobjects(lbl)
             self.play(FadeIn(dot), FadeIn(lbl), run_time=0.4)
 
@@ -79,8 +76,7 @@ class S8Poincare(Base3DScene):
         # on-axis offset would sit on a line.
         J_unpol = np.eye(2, dtype=complex) * 0.5
         dot_u = sphere.add_state(J_unpol, color=theme.MUTED)
-        lbl_u = Text("unpol", font=theme.FONT, font_size=theme.LABEL_SIZE,
-                     color=theme.MUTED).move_to(np.array([0.52, 0.52, -0.34]))
+        lbl_u = self.annotation("unpol").move_to(np.array([0.46, 0.46, -0.78]))
         self.add_fixed_orientation_mobjects(lbl_u)
         self.play(FadeIn(dot_u), FadeIn(lbl_u), run_time=0.4)
 
@@ -106,8 +102,7 @@ class S8Poincare(Base3DScene):
         self.play(FadeIn(mover), run_time=0.6)
 
         def beat(text, color, *anims, run_time=2.6):
-            cap = Text(text, font=theme.FONT, font_size=theme.LABEL_SIZE,
-                       color=color).to_edge(DOWN, buff=0.6)
+            cap = self.conclusion(text, color=color)
             self.add_fixed_in_frame_mobjects(cap)
             self.play(FadeIn(cap), run_time=0.5)
             self.play(*anims, run_time=run_time)
@@ -115,16 +110,16 @@ class S8Poincare(Base3DScene):
             self.play(FadeOut(cap), run_time=0.4)
 
         # Phase opens the ellipse: equator -> pole (S6).
-        beat("phase turns the shape: equator → pole", theme.ACCENT_2,
+        beat("Phase turns the shape: equator to pole", theme.ACCENT_2,
              delta.animate.set_value(np.pi / 2))
         # Unwind the phase first, uncaptioned -- this is the same knob running
         # backwards, so labelling it "amplitude" would point at the wrong one.
         self.play(delta.animate.set_value(0.0), run_time=1.8)
         # Amplitude swings the angle along the equator (S7).
-        beat("amplitude turns the angle: around the equator", theme.ACCENT_4,
+        beat("Amplitude turns the angle: around the equator", theme.ACCENT_4,
              alpha.animate.set_value(0.12))
         # Drift pulls the state inward, toward unpolarized (S5).
-        beat("drift pulls the state inward — toward P = 0", theme.NEGATIVE,
+        beat("Drift pulls the state inward, toward P = 0", theme.NEGATIVE,
              pol.animate.set_value(0.05), run_time=3.0)
 
         mover.clear_updaters()

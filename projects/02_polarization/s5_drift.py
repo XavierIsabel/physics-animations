@@ -55,7 +55,7 @@ X0, X1 = -5.4, 5.4          # entry / exit face
 SLAB_H = 1.25               # slab thickness on screen
 ELL_Y = 1.85                # where the travelling ellipse rides
 ELL_R = 0.46                # its size
-PY_LO, PY_HI = -2.80, -1.30  # P = 0 and P = 1 on the plot
+PY_LO, PY_HI = -2.65, -1.25  # P = 0 and P = 1 on the plot
 N_STEPS = 300                # depth samples
 N_REALIZATIONS = 1600        # photon paths in the ensemble
 STEP_SIGMA = 0.095           # Stokes-direction step per depth sample
@@ -91,7 +91,7 @@ def simulate():
 
 class S5Drift(BaseScene):
     def construct(self):
-        title = self.pin_title("follow one beam into tissue: the state drifts")
+        title = self.pin_title("Follow One Beam Into Tissue: The State Drifts")
         self.play(FadeIn(title))
 
         path, pol = simulate()
@@ -119,8 +119,8 @@ class S5Drift(BaseScene):
                           rng.uniform(-SLAB_H / 2 + 0.12, SLAB_H / 2 - 0.12), 0]),
                 radius=0.045, color=theme.MUTED, fill_opacity=0.55)
             for _ in range(46)])
-        slab_lab = Tex(r"tissue --- scattering, rough surfaces, birefringent grains",
-                       font_size=25, color=theme.MUTED).move_to(
+        slab_lab = self.annotation(
+            "Tissue: scattering, rough surfaces, birefringent grains").move_to(
             np.array([0, -SLAB_H / 2 - 0.35, 0]))
         self.play(FadeIn(slab), FadeIn(scatterers), FadeIn(slab_lab), run_time=1.0)
 
@@ -129,14 +129,14 @@ class S5Drift(BaseScene):
                         color=theme.MUTED, stroke_width=2)
         p_axis_x = Line(np.array([X0, PY_LO, 0]), np.array([X1, PY_LO, 0]),
                         color=theme.MUTED, stroke_width=2)
-        p_lab = MathTex("P", font_size=32, color=theme.FG).next_to(
+        p_lab = MathTex("P", font_size=theme.MATH_LABEL_SIZE, color=theme.FG).next_to(
             p_axis_y, LEFT, buff=0.2)
-        one = MathTex("1", font_size=26, color=theme.MUTED).move_to(
+        one = MathTex("1", font_size=theme.LABEL_SIZE, color=theme.MUTED).move_to(
             np.array([X0 - 0.28, PY_HI, 0]))
-        zero = MathTex("0", font_size=26, color=theme.MUTED).move_to(
+        zero = MathTex("0", font_size=theme.LABEL_SIZE, color=theme.MUTED).move_to(
             np.array([X0 - 0.28, PY_LO, 0]))
-        depth_lab = Tex(r"depth into the tissue $\rightarrow$", font_size=25,
-                        color=theme.MUTED).move_to(np.array([0, PY_LO - 0.36, 0]))
+        depth_lab = self.annotation("Depth into the tissue →").move_to(
+            np.array([0, PY_LO - 0.32, 0]))
         self.play(Create(p_axis_y), Create(p_axis_x), FadeIn(p_lab),
                   FadeIn(one), FadeIn(zero), FadeIn(depth_lab), run_time=0.9)
 
@@ -182,15 +182,15 @@ class S5Drift(BaseScene):
         # The live readout is parked in the free band above the ellipse trail:
         # following the marker would drag it across the slab caption, and the
         # curve below already shows where P is.
-        p_live_lab = MathTex(r"P =", font_size=38, color=theme.HIGHLIGHT).move_to(
+        p_live_lab = MathTex(r"P =", font_size=theme.MATH_SIZE, color=theme.HIGHLIGHT).move_to(
             np.array([4.05, 2.78, 0]))
-        p_num = DecimalNumber(pol[0], num_decimal_places=2, font_size=38,
+        p_num = DecimalNumber(pol[0], num_decimal_places=2, font_size=theme.MATH_SIZE,
                               color=theme.HIGHLIGHT)
         p_num.add_updater(lambda m: m.set_value(float(sample(pol)))
                           .next_to(p_live_lab, RIGHT, buff=0.18))
 
-        enter = Tex(r"fully polarized light enters ($P=1$)",
-                    font_size=30, color=theme.POSITIVE).to_edge(DOWN, buff=0.25)
+        enter = self.conclusion("Fully polarized light enters, with P = 1",
+                                color=theme.POSITIVE)
         self.play(FadeIn(marker), FadeIn(stem), FadeIn(live_ell),
                   FadeIn(p_live_lab), FadeIn(p_num), FadeIn(enter), run_time=1.0)
         self.add(curve)
@@ -198,8 +198,8 @@ class S5Drift(BaseScene):
 
         # --- Walk it through, leaving faded snapshots behind --------------------
         self.play(FadeOut(enter), run_time=0.4)
-        drifting = Tex(r"each scattering event nudges the state --- the ellipse wanders",
-                       font_size=30, color=theme.NEGATIVE).to_edge(DOWN, buff=0.25)
+        drifting = self.conclusion("Each scattering event nudges the state",
+                                   color=theme.NEGATIVE)
         self.play(FadeIn(drifting), run_time=0.5)
 
         trail = VGroup()
@@ -219,10 +219,8 @@ class S5Drift(BaseScene):
         # Same free band as the readout -- the trail now spans the full width
         # at the ellipse row, so there is no room left beside it.
         jtext = MathTex(r"J = \langle \mathbf{E}\,\mathbf{E}^{\dagger}\rangle",
-                        font_size=40, color=theme.FG).move_to(
+                        font_size=theme.MATH_SIZE, color=theme.FG).move_to(
             np.array([-4.3, 2.78, 0]))
-        ptext = Tex(r"no single ellipse describes it any more --- "
-                    r"$J$ averages the drift, $P$ measures it",
-                    font_size=30, color=theme.HIGHLIGHT).to_edge(DOWN, buff=0.25)
+        ptext = self.conclusion("J averages the drift, P measures it")
         self.play(FadeIn(jtext), FadeIn(ptext))
         self.wait(3.0)

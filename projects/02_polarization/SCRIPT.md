@@ -34,7 +34,9 @@ idea; the blur already carries the point.)
 perpendicular on the propagation axis with faint axis guides, both labelled;
 then a molecule (nucleus + electron cloud) dropped into the beam. The cloud is
 driven hard along E by `qE`; the `q v×B` force points along k̂, runs at 2ω, and
-is a twitch by ~v/c.
+is a twitch by ~v/c. Lands on **"Matter is driven by E"** and nothing further:
+the measurement-access half of the argument is narration only (see the note
+below), so the screen never claims more than the animation actually shows.
 
 > The wave carries two fields — and each of them has a polarization of its own.
 > So which one do we follow? Put a molecule in the beam and watch what happens.

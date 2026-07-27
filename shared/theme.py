@@ -36,13 +36,29 @@ def accent(i: int) -> ManimColor:
 
 
 # --- Typography --------------------------------------------------------------
+# ONE scale for the whole series. The rule that keeps it looking deliberate:
+#
+#   * All prose is sans (Text), set in FONT. Use Unicode for the odd symbol
+#     (delta, eta, degrees, arrows) rather than dropping into LaTeX, so a
+#     caption never changes typeface mid-sentence.
+#   * A serif face appears ONLY inside mathematics (MathTex). Equations are
+#     meant to look like a different kind of object from prose.
+#   * Titles are Title Case; every other line is sentence case.
+#   * No dashes anywhere in on-screen text: use a colon, a comma, or two
+#     sentences. Dashes read as minus signs next to equations.
 FONT = "sans-serif"           # used by Text()
-TITLE_SIZE = 48
-BODY_SIZE = 32
-LABEL_SIZE = 24
+
+TITLE_SIZE = 36               # scene title, pinned top
+CONCLUSION_SIZE = 32          # the takeaway, pinned bottom
+BODY_SIZE = 28                # supporting captions
+LABEL_SIZE = 22               # annotations sitting on a drawing
+MATH_SIZE = 34                # displayed equations
+MATH_LABEL_SIZE = 30          # symbols labelling part of a drawing
+MATH_DISPLAY_SIZE = 72        # the one hero equation a scene lands on
 
 # --- Layout ------------------------------------------------------------------
-TITLE_TO_EDGE = 0.6           # buffer for titles pinned to the top edge
+TITLE_TO_EDGE = 0.5           # buffer for titles pinned to the top edge
+CONCLUSION_TO_EDGE = 0.45     # buffer for takeaways pinned to the bottom edge
 
 
 def depth_opacity(z, z_near=-3.0, z_far=3.0, lo=0.25, hi=1.0) -> float:

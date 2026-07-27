@@ -59,7 +59,7 @@ def arrow(start, end, color, width, tip=0.3):
 
 class S2WhyElectric(BaseScene):
     def construct(self):
-        title = self.pin_title("both E and B have a polarization — so why track E?")
+        title = self.pin_title("Both E and B Have a Polarization, So Why Track E?")
         self.play(FadeIn(title))
 
         ph = ValueTracker(0.0)
@@ -77,7 +77,7 @@ class S2WhyElectric(BaseScene):
         k_arrow = Arrow(MOL_AT + K_HAT * 2.7, MOL_AT + K_HAT * 3.6,
                         buff=0, color=theme.MUTED, stroke_width=3,
                         max_tip_length_to_length_ratio=0.4)
-        k_lab = MathTex(r"\hat{\mathbf{k}}", font_size=30,
+        k_lab = MathTex(r"\hat{\mathbf{k}}", font_size=theme.MATH_LABEL_SIZE,
                         color=theme.MUTED).next_to(k_arrow, DOWN, buff=0.15)
         self.play(Create(axis), Create(k_arrow), FadeIn(k_lab), run_time=0.9)
 
@@ -99,9 +99,9 @@ class S2WhyElectric(BaseScene):
         b_axis = DashedLine(FIELD_AT - B_HAT * B_AMP, FIELD_AT + B_HAT * B_AMP,
                             color=theme.ACCENT_3, stroke_width=1.2,
                             stroke_opacity=0.25, dash_length=0.09)
-        e_lab = MathTex(r"\mathbf{E}", font_size=42, color=theme.ACCENT_1).move_to(
+        e_lab = MathTex(r"\mathbf{E}", font_size=theme.MATH_SIZE, color=theme.ACCENT_1).move_to(
             FIELD_AT + E_HAT * (E_AMP + 0.45))
-        b_lab = MathTex(r"\mathbf{B}", font_size=42, color=theme.ACCENT_3).move_to(
+        b_lab = MathTex(r"\mathbf{B}", font_size=theme.MATH_SIZE, color=theme.ACCENT_3).move_to(
             FIELD_AT + B_HAT * (B_AMP + 0.4))
 
         self.play(Create(e_axis), Create(b_axis), run_time=0.6)
@@ -134,8 +134,7 @@ class S2WhyElectric(BaseScene):
             radius=0.7, stroke_color=theme.ACCENT_1, stroke_width=2.5,
             fill_color=theme.ACCENT_1, fill_opacity=0.18).move_to(
             MOL_AT + cloud_offset()))
-        mol_lab = Tex(r"a molecule: nucleus $+$ electron cloud",
-                      font_size=28, color=theme.MUTED).move_to(
+        mol_lab = self.caption("A molecule: nucleus and electron cloud").move_to(
             MOL_AT + DOWN * 2.35)
 
         self.play(Create(track), FadeIn(electron), FadeIn(nucleus),
@@ -150,10 +149,10 @@ class S2WhyElectric(BaseScene):
             MOL_AT + cloud_offset(),
             MOL_AT + cloud_offset() + K_HAT * (0.22 * np.sin(2 * ph.get_value())),
             theme.ACCENT_3, 4, 0.45))
-        fe_lab = MathTex(r"q\mathbf{E}", font_size=36,
+        fe_lab = MathTex(r"q\mathbf{E}", font_size=theme.MATH_SIZE,
                          color=theme.ACCENT_1).move_to(MOL_AT + np.array([-0.95, 1.35, 0]))
         fb_lab = MathTex(r"q\,\mathbf{v}\times\mathbf{B}\;\sim\;\tfrac{v}{c}",
-                         font_size=32, color=theme.ACCENT_3).move_to(
+                         font_size=theme.MATH_LABEL_SIZE, color=theme.ACCENT_3).move_to(
             MOL_AT + np.array([1.95, 0.62, 0]))
 
         self.add(fe, fb)
@@ -163,9 +162,10 @@ class S2WhyElectric(BaseScene):
                   rate_func=rate_functions.linear)
 
         # --- The conclusion ----------------------------------------------------
-        punch = Tex(r"matter is driven by $\mathbf{E}$ --- and $\mathbf{E}$ is what "
-                    r"we can measure",
-                    font_size=34, color=theme.HIGHLIGHT).to_edge(DOWN, buff=0.42)
+        # The measurement-access argument is deliberately NOT on screen -- it
+        # belongs in the narration (see SCRIPT.md), where it can be stated
+        # honestly, i.e. that B is valuable but harder to get at.
+        punch = self.conclusion("Matter is driven by E")
         self.play(FadeIn(punch))
         self.play(ph.animate.set_value(10 * np.pi), run_time=4.0,
                   rate_func=rate_functions.linear)

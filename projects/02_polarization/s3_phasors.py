@@ -49,17 +49,17 @@ def dashed(start, end, color, opacity=0.5):
 
 class S3Phasors(BaseScene):
     def construct(self):
-        title = self.pin_title("the field is two phasors — our choice of basis")
+        title = self.pin_title("The Field Is Two Phasors: Our Choice of Basis")
         self.play(FadeIn(title))
 
         plane = NumberPlane(
             x_range=[-2.1, 2.1], y_range=[-2.1, 2.1],
             background_line_style={"stroke_color": theme.MUTED, "stroke_opacity": 0.2},
         ).scale(0.78).shift(LEFT * 3.5 + DOWN * 0.25)
-        xlab = Tex("$x$", color=theme.FG, font_size=28).next_to(plane.c2p(2.1, 0), RIGHT, buff=0.08)
-        ylab = Tex("$y$", color=theme.FG, font_size=28).next_to(plane.c2p(0, 2.1), UP, buff=0.08)
-        setup = Tex(r"$\mathbf{E}$ is transverse $\Rightarrow$ we \emph{choose} $(x,y)$",
-                    color=theme.MUTED, font_size=30).next_to(plane, DOWN, buff=0.3)
+        xlab = MathTex("x", color=theme.FG, font_size=theme.MATH_LABEL_SIZE).next_to(plane.c2p(2.1, 0), RIGHT, buff=0.08)
+        ylab = MathTex("y", color=theme.FG, font_size=theme.MATH_LABEL_SIZE).next_to(plane.c2p(0, 2.1), UP, buff=0.08)
+        setup = self.caption("E is transverse, so we choose x and y").next_to(
+            plane, DOWN, buff=0.3)
         self.play(Create(plane), FadeIn(xlab), FadeIn(ylab))
         self.play(FadeIn(setup))
 
@@ -93,14 +93,15 @@ class S3Phasors(BaseScene):
             foot = always_redraw(lambda: Dot(
                 center + RIGHT * (DIAL_R * np.cos(angle_fn())),
                 radius=0.055, color=color))
-            lbl = MathTex(name, color=color, font_size=32).next_to(
+            lbl = MathTex(name, color=color, font_size=theme.MATH_LABEL_SIZE).next_to(
                 ring, UP, buff=0.15)
             return VGroup(ring, axis, arm, drop, foot, lbl)
 
         dial_x = dial(np.array([3.4, 1.55, 0]), theta_x, theme.ACCENT_1, "E_x")
         dial_y = dial(np.array([3.4, -1.35, 0]), theta_y, theme.ACCENT_2, "E_y")
-        dial_cap = Tex(r"each component is a phasor: an \emph{amplitude} and a \emph{phase}",
-                       color=theme.MUTED, font_size=28).move_to(np.array([3.4, -2.75, 0]))
+        dial_cap = self.caption(
+            "Each component is a phasor: an amplitude and a phase").move_to(
+            np.array([3.4, -2.75, 0]))
         self.play(FadeIn(dial_x), FadeIn(dial_y), run_time=1.0)
         self.play(FadeIn(dial_cap))
         self.wait(1.0)
@@ -134,19 +135,19 @@ class S3Phasors(BaseScene):
         r = float(np.linalg.norm(plane.c2p(A, 0) - plane.c2p(0, 0)))
         circle = Circle(radius=r, color=theme.ACCENT_3,
                         stroke_width=3).move_to(plane.c2p(0, 0))
-        defn = Tex(r"a \emph{definite} relationship $=$ a definite polarization",
-                   color=theme.FG, font_size=32).to_edge(DOWN, buff=0.95)
-        circ = Tex(r"circular: $|E_x|=|E_y|$, $90^\circ$ out of phase "
-                   r"$\;\Rightarrow\; P=1$",
-                   color=theme.ACCENT_3, font_size=30).to_edge(DOWN, buff=0.4)
+        defn = self.caption("A definite relationship is a definite polarization",
+                            color=theme.FG).to_edge(DOWN, buff=1.05)
+        circ = self.conclusion("Circular: equal amplitudes, 90° out of phase, so P = 1",
+                               color=theme.ACCENT_3)
         self.play(FadeOut(setup), FadeOut(dial_cap), FadeIn(defn))
         self.play(Create(circle), FadeIn(circ))
 
         self.play(wt.animate.set_value(4 * np.pi), run_time=6.0,
                   rate_func=rate_functions.linear)
 
-        real = Tex(r"real \& fully determined --- a fast detector would track it exactly",
-                   color=theme.HIGHLIGHT, font_size=30).next_to(title, DOWN, buff=0.2)
+        real = self.caption(
+            "Real and fully determined: a fast detector would track it exactly",
+            color=theme.HIGHLIGHT).next_to(title, DOWN, buff=0.25)
         self.play(FadeIn(real))
         self.play(wt.animate.set_value(6 * np.pi), run_time=3.0,
                   rate_func=rate_functions.linear)

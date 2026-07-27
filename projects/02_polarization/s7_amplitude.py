@@ -25,7 +25,7 @@ from shared import theme
 
 class S7Amplitude(BaseScene):
     def construct(self):
-        title = self.pin_title("amplitude ratio sets the angle (linear light)")
+        title = self.pin_title("Amplitude Ratio Sets the Angle")
         plane = NumberPlane(x_range=[-3, 3], y_range=[-3, 3],
                             background_line_style={"stroke_color": theme.MUTED,
                                                    "stroke_opacity": 0.25})
@@ -60,11 +60,9 @@ class S7Amplitude(BaseScene):
 
         def readout_label():
             th = theta.get_value()
-            return f"Ay/Ax = {np.tan(th):.2f}   →   angle = {np.degrees(th):.0f}°"
+            return f"Ay/Ax = {np.tan(th):.2f}   gives angle = {np.degrees(th):.0f}°"
 
-        readout = always_redraw(lambda: Text(
-            readout_label(), font=theme.FONT, font_size=theme.BODY_SIZE,
-            color=theme.HIGHLIGHT).to_edge(DOWN))
+        readout = always_redraw(lambda: self.conclusion(readout_label()))
         self.add(readout)
 
         # Oscillate along the line, then rotate it by changing the amplitude ratio.

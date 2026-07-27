@@ -40,10 +40,10 @@ BEAM_Y = 0.15
 
 class S10Unified(BaseScene):
     def construct(self):
-        title = self.pin_title("let each entry connect two points: J → W")
+        title = self.pin_title("Let Each Entry Connect Two Points: J Becomes W")
         defn = MathTex(r"W_{ij}(\mathbf{r}_1,\mathbf{r}_2,\omega)"
                        r"=\langle E_i^{*}(\mathbf{r}_1)\,E_j(\mathbf{r}_2)\rangle",
-                       font_size=30, color=theme.MUTED).next_to(title, DOWN, buff=0.25)
+                       font_size=theme.MATH_LABEL_SIZE, color=theme.MUTED).next_to(title, DOWN, buff=0.25)
         self.play(FadeIn(title))
         self.play(FadeIn(defn))
 
@@ -71,9 +71,9 @@ class S10Unified(BaseScene):
 
         d1 = Dot(p1(), radius=0.09, color=theme.ACCENT_1)
         d2 = always_redraw(lambda: Dot(p2(), radius=0.09, color=theme.ACCENT_2))
-        l1 = MathTex(r"\mathbf{r}_1", font_size=32,
+        l1 = MathTex(r"\mathbf{r}_1", font_size=theme.MATH_LABEL_SIZE,
                      color=theme.ACCENT_1).next_to(d1, DOWN, buff=0.25)
-        l2 = always_redraw(lambda: MathTex(r"\mathbf{r}_2", font_size=32,
+        l2 = always_redraw(lambda: MathTex(r"\mathbf{r}_2", font_size=theme.MATH_LABEL_SIZE,
                                            color=theme.ACCENT_2)
                            .move_to(p2() + DOWN * 0.45))
         self.play(FadeIn(d1), FadeIn(l1), run_time=0.6)
@@ -106,16 +106,17 @@ class S10Unified(BaseScene):
         self.wait(1.2)
 
         # --- Wolf's degree of coherence, read out live ------------------------
-        eta_lab = MathTex(r"\eta =", font_size=40,
+        eta_lab = MathTex(r"\eta =", font_size=theme.MATH_SIZE,
                           color=theme.HIGHLIGHT).move_to(np.array([-0.75, -2.1, 0]))
-        eta_num = DecimalNumber(eta(), num_decimal_places=2, font_size=40,
+        eta_num = DecimalNumber(eta(), num_decimal_places=2, font_size=theme.MATH_SIZE,
                                 color=theme.HIGHLIGHT)
         eta_num.add_updater(lambda m: m.set_value(eta())
                             .next_to(eta_lab, RIGHT, buff=0.18))
         self.play(FadeIn(eta_lab), FadeIn(eta_num), run_time=0.8)
 
-        cap = Tex(r"$\eta$: how well the field at the two points marches together",
-                  font_size=32, color=theme.MUTED).to_edge(DOWN, buff=0.4)
+        cap = self.conclusion(
+            "η measures how well the two points march together",
+            color=theme.MUTED)
         self.play(FadeIn(cap))
         self.wait(2.2)
 
@@ -133,7 +134,7 @@ class S10Unified(BaseScene):
         # r2 now sits exactly on r1; drop its (duplicate) dot and label so one
         # point remains, and rename it from r1 to plain r.
         self.remove(d2, l2)
-        rlab = MathTex(r"\mathbf{r}", font_size=32,
+        rlab = MathTex(r"\mathbf{r}", font_size=theme.MATH_LABEL_SIZE,
                        color=theme.HIGHLIGHT).move_to(p1() + DOWN * 0.45)
         self.play(Transform(l1, rlab), d1.animate.set_color(theme.HIGHLIGHT),
                   run_time=0.8)
@@ -148,11 +149,10 @@ class S10Unified(BaseScene):
         # is off by a transpose under our own conventions.
         jdefn = MathTex(r"J_{ij}(\mathbf{r})=W_{ji}(\mathbf{r},\mathbf{r},\omega)"
                         r"=\langle E_i\,E_j^{*}\rangle",
-                        font_size=34, color=theme.HIGHLIGHT).move_to(defn.get_center())
+                        font_size=theme.MATH_SIZE, color=theme.HIGHLIGHT).move_to(defn.get_center())
         self.play(Transform(Wmat, Jmat), Transform(defn, jdefn), run_time=1.5)
         self.wait(1.5)
 
-        punch = Tex(r"polarization is coherence \emph{at a single point}",
-                    font_size=36, color=theme.HIGHLIGHT).to_edge(DOWN, buff=0.4)
+        punch = self.conclusion("Polarization is coherence at a single point")
         self.play(FadeOut(cap), FadeIn(punch))
         self.wait(3.0)

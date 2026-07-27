@@ -67,6 +67,29 @@ The correlation ⟨Eᵢ*Eⱼ⟩ recurs as ONE object: an *area* (S4), a *cloud* 
   evaluated directly, unlike S5's P which is measured off the ensemble. Now
   said plainly in the source. **Documented.**
 
+## House style (typography)
+One system, defined in `shared/theme.py` and reached through the `Typography`
+helpers on `BaseScene` / `Base3DScene`. Do not hand-roll `Text()` in a scene:
+go through `pin_title` / `conclusion` / `caption` / `annotation`, which is what
+keeps size, face and colour identical from scene to scene.
+
+- **Structure.** Every scene opens with a Title Case title pinned top and lands
+  on a sentence case takeaway pinned bottom. Captions sit wherever the drawing
+  needs them.
+- **Face.** All prose is sans (`Text`). A serif face appears *only* inside
+  mathematics (`MathTex`) so equations read as a different kind of object.
+  Prefer Unicode (δ, η, °, →) over dropping into LaTeX mid-sentence.
+- **Case.** Titles are Title Case; everything else is sentence case.
+- **No dashes** anywhere in on-screen text: use a colon, a comma, or two
+  sentences. Next to equations a dash reads as a minus sign.
+- **Scale.** `TITLE_SIZE` 36 · `CONCLUSION_SIZE` 32 · `BODY_SIZE` 28 ·
+  `LABEL_SIZE` 22 · `MATH_SIZE` 34 · `MATH_LABEL_SIZE` 30 ·
+  `MATH_DISPLAY_SIZE` 72 (the one hero equation a scene lands on).
+- **Width guard.** The helpers shrink any line wider than `SAFE_WIDTH` (12.8).
+  It is a backstop, not a licence: a line that trips it is usually too wordy.
+  Silent clipping at the frame edge is invisible until someone watches that
+  exact second, which is why this is enforced in code rather than by eye.
+
 ## Legibility fixes (same pass)
 - **S8 Poincaré labels overlapped.** Root cause: H and +45 sit *exactly* on the
   positive S1/S2 axis ends, where the axis labels were — they collide at any
