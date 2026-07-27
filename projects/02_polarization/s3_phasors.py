@@ -102,9 +102,9 @@ class S3Phasors(BaseScene):
         dial_cap = self.caption(
             "Each component is a phasor: an amplitude and a phase",
             column=(1, 2)).set_y(-2.75)
-        self.play(FadeIn(dial_x), FadeIn(dial_y), run_time=1.0)
+        self.play(FadeIn(dial_x), FadeIn(dial_y), run_time=2.03)
         self.play(FadeIn(dial_cap))
-        self.wait(1.0)
+        self.wait(5.5)
 
         # --- The dials drive the field vector ---------------------------------
         def ex():
@@ -129,7 +129,7 @@ class S3Phasors(BaseScene):
             plane.c2p(0, ey()), plane.c2p(ex(), ey()), theme.MUTED, 0.45))
 
         self.add(arm_x, arm_y, guide_x, guide_y, vec)
-        self.wait(1.2)
+        self.wait(6.6)
 
         # --- A definite relationship is a definite, real polarization ---------
         r = float(np.linalg.norm(plane.c2p(A, 0) - plane.c2p(0, 0)))
@@ -138,9 +138,9 @@ class S3Phasors(BaseScene):
         self.play(FadeOut(setup), FadeOut(dial_cap))
         self.play(Create(circle))
 
-        self.play(wt.animate.set_value(4 * np.pi), run_time=6.0,
+        self.play(wt.animate.set_value(4 * np.pi), run_time=12.15,
                   rate_func=rate_functions.linear)
 
-        self.play(wt.animate.set_value(6 * np.pi), run_time=3.0,
+        self.play(wt.animate.set_value(6 * np.pi), run_time=6.07,
                   rate_func=rate_functions.linear)
-        self.wait(1.2)
+        self.wait(6.6)

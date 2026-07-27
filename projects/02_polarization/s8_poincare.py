@@ -24,10 +24,10 @@ class S8Poincare(Base3DScene):
 
         title = self.pin_title("What Is the Poincaré Sphere?")
         self.add_fixed_in_frame_mobjects(title)
-        self.play(FadeIn(title), run_time=0.8)
+        self.play(FadeIn(title), run_time=1.08)
 
         sphere = PoincareSphere(radius=2.0)
-        self.play(Create(sphere.sphere), Create(sphere.axes), run_time=2)
+        self.play(Create(sphere.sphere), Create(sphere.axes), run_time=2.7)
 
         # Axis-end labels. shared.em.PoincareSphere draws the S1/S2/S3 axes as
         # bare colored lines with no text (kept as-is; not editing shared/), so
@@ -49,7 +49,7 @@ class S8Poincare(Base3DScene):
             lbl = self.annotation(name, color=col).move_to(pos)
             self.add_fixed_orientation_mobjects(lbl)
             labels.append(lbl)
-        self.play(*[FadeIn(l) for l in labels], run_time=0.6)
+        self.play(*[FadeIn(l) for l in labels], run_time=0.81)
 
         # Each state carries an explicit 3D label offset. add_state()'s default
         # nudges every label the same way, which stacks them where states sit
@@ -69,7 +69,7 @@ class S8Poincare(Base3DScene):
             dot = sphere.add_state(J, color=col)          # dot only, no label
             lbl = self.annotation(name, color=col).move_to(point + off)
             self.add_fixed_orientation_mobjects(lbl)
-            self.play(FadeIn(dot), FadeIn(lbl), run_time=0.4)
+            self.play(FadeIn(dot), FadeIn(lbl), run_time=0.54)
 
         # Unpolarized state sits at the center of the sphere (P = 0). Its label
         # goes out along a diagonal: all three axes cross the centre, so any
@@ -78,7 +78,7 @@ class S8Poincare(Base3DScene):
         dot_u = sphere.add_state(J_unpol, color=theme.MUTED)
         lbl_u = self.annotation("unpol").move_to(np.array([0.46, 0.46, -0.78]))
         self.add_fixed_orientation_mobjects(lbl_u)
-        self.play(FadeIn(dot_u), FadeIn(lbl_u), run_time=0.4)
+        self.play(FadeIn(dot_u), FadeIn(lbl_u), run_time=0.54)
 
         # --- One moving point ties S6, S7 and S5 back to the sphere -----------
         # The state is the Jones vector (cos a, sin a * e^{i d}) -- `a` is the
@@ -99,22 +99,22 @@ class S8Poincare(Base3DScene):
         trail = TracedPath(state_point, stroke_color=theme.HIGHLIGHT,
                            stroke_width=3, dissipating_time=2.0)
         self.add(mover, trail)
-        self.play(FadeIn(mover), run_time=0.6)
+        self.play(FadeIn(mover), run_time=0.81)
 
-        def beat(text, color, *anims, run_time=2.6):
+        def beat(text, color, *anims, run_time=3.51):
             cap = self.conclusion(text, color=color)
             self.add_fixed_in_frame_mobjects(cap)
-            self.play(FadeIn(cap), run_time=0.5)
+            self.play(FadeIn(cap), run_time=0.68)
             self.play(*anims, run_time=run_time)
-            self.wait(0.8)
-            self.play(FadeOut(cap), run_time=0.4)
+            self.wait(1.48)
+            self.play(FadeOut(cap), run_time=0.54)
 
         # Phase opens the ellipse: equator -> pole (S6).
         beat("Phase turns the shape: equator to pole", theme.ACCENT_2,
              delta.animate.set_value(np.pi / 2))
         # Unwind the phase first, uncaptioned -- this is the same knob running
         # backwards, so labelling it "amplitude" would point at the wrong one.
-        self.play(delta.animate.set_value(0.0), run_time=1.8)
+        self.play(delta.animate.set_value(0.0), run_time=2.43)
         # Amplitude swings the angle along the equator (S7). alpha lands on
         # exactly 0, not near it: that is the Jones vector (1, 0), which is the
         # H state already plotted, so the moving dot finishes precisely on it.
@@ -125,10 +125,10 @@ class S8Poincare(Base3DScene):
         # where the unpolarized state sits. Stopping at 0.05 left it visibly
         # short of the centre.
         beat("Depolarization means moving inward, toward P = 0", theme.NEGATIVE,
-             pol.animate.set_value(0.0), run_time=3.0)
+             pol.animate.set_value(0.0), run_time=4.05)
 
         mover.clear_updaters()
         self.remove(trail)
         self.begin_ambient_camera_rotation(rate=0.2)
-        self.wait(5)
+        self.wait(9.24)
         self.stop_ambient_camera_rotation()

@@ -45,7 +45,7 @@ class S1bDefinition(BaseScene):
         VGroup(card, VGroup(why, why2).arrange(DOWN, buff=0.25)).arrange(
             DOWN, buff=1.0).move_to(DOWN * 0.25)
 
-        self.play(FadeIn(card), run_time=1.2)
-        self.wait(2.6)
-        self.play(FadeIn(why), FadeIn(why2), run_time=1.0)
-        self.wait(3.0)
+        self.play(FadeIn(card), run_time=1.62)
+        self.wait(10.24)
+        self.play(FadeIn(why), FadeIn(why2), run_time=1.35)
+        self.wait(11.81)

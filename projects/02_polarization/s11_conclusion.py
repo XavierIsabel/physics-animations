@@ -15,8 +15,9 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Text, Tex, MathTex, VGroup, Circle, Ellipse, Rectangle, Line, Arrow, Dot,
-    ParametricFunction, FadeIn, FadeOut, Write, Create,
+    Text, Tex, MathTex, VGroup, Circle, Ellipse, Rectangle, RoundedRectangle,
+    Line, Arrow, Dot, ParametricFunction, FadeIn, FadeOut, Write, Create,
+    Transform,
     always_redraw, ValueTracker, rate_functions,
     DEGREES, DOWN, RIGHT, UP, ORIGIN,
 )
@@ -159,6 +160,41 @@ ICONS = [
 ]
 
 
+def next_episode_thumb():
+    """A miniature of S5's journey through tissue, as the closing teaser.
+
+    Deliberately quotes the scene the viewer has already watched -- same slab,
+    same spreading ellipse trail, same falling P -- so the tease reads as "more
+    of that" rather than as an unrelated card.
+    """
+    rng = np.random.default_rng(optics.SEED + 11)
+
+    slab = Rectangle(width=4.6, height=0.8, stroke_width=0,
+                     fill_color=theme.ACCENT_5, fill_opacity=0.16)
+    scatterers = VGroup(*[
+        Dot(np.array([rng.uniform(-2.2, 2.2), rng.uniform(-0.3, 0.3), 0]),
+            radius=0.032, color=theme.MUTED, fill_opacity=0.6)
+        for _ in range(24)])
+
+    # The ellipse opens out and tilts with depth, exactly as it does in S5.
+    trail = VGroup(*[
+        Ellipse(width=0.5, height=0.5 * (1 - 0.15 * k),
+                color=theme.ACCENT_1, stroke_width=2.2,
+                stroke_opacity=0.9 - 0.09 * k)
+        .rotate(0.55 * k).move_to(np.array([-2.0 + 0.8 * k, 1.0, 0]))
+        for k in range(6)])
+
+    # P falling away with depth.
+    curve = ParametricFunction(
+        lambda t: np.array([t, -0.66 - 0.52 * (1 - np.exp(-(t + 2.2) / 1.5)), 0]),
+        t_range=[-2.2, 2.2, 0.05], color=theme.HIGHLIGHT, stroke_width=3)
+
+    frame = RoundedRectangle(width=5.5, height=3.15, corner_radius=0.14,
+                             stroke_color=theme.MUTED, stroke_width=2,
+                             stroke_opacity=0.45)
+    return VGroup(frame, slab, scatterers, trail, curve)
+
+
 class S11Conclusion(BaseScene):
     def construct(self):
         title = self.pin_title("What Did We Learn?")
@@ -176,16 +212,16 @@ class S11Conclusion(BaseScene):
             c = grid_pos(i)
             group, beats = builder(c)
             lab = labels[i]
-            self.play(FadeIn(group), FadeIn(lab), run_time=0.5)
+            self.play(FadeIn(group), FadeIn(lab), run_time=0.58)
             if beats:
                 self.play(*[tr.animate(rate_func=rf).set_value(target)
-                            for tr, target, rf in beats], run_time=1.8)
+                            for tr, target, rf in beats], run_time=2.07)
             else:
-                self.wait(1.8)
-            self.wait(0.4)
+                self.wait(2.18)
+            self.wait(0.48)
             built.append(VGroup(group, lab))
 
-        self.wait(1.4)
+        self.wait(1.69)
 
         # --- It was one object all along --------------------------------------
         corr = MathTex(r"\langle E_i^{*}\,E_j\rangle", font_size=theme.MATH_DISPLAY_SIZE,
@@ -195,14 +231,25 @@ class S11Conclusion(BaseScene):
             g.clear_updaters()
         self.play(
             *[FadeOut(g, target_position=ORIGIN, scale=0.15) for g in built],
-            Write(corr), run_time=2.2,
+            Write(corr), run_time=2.52,
         )
-        self.wait(1.0)
+        self.wait(1.21)
 
         punch = self.conclusion("Polarization is one face of the coherence of light")
         self.play(FadeIn(punch))
-        self.wait(1.0)
-        outro = self.caption("From two phasors, a whole picture of light").next_to(
-            punch, UP, buff=0.35)
-        self.play(FadeIn(outro))
-        self.wait(3.0)
+        self.wait(7.2)
+
+        # --- Tease the next episode -------------------------------------------
+        # Given its own beat rather than squeezed under the equation: a thumbnail
+        # competing with the closing line would weaken both.
+        # The teaser keeps the house structure: a Title Case title stays pinned
+        # top (morphed from this scene's own), the takeaway stays pinned
+        # bottom. An earlier cut faded the title out and floated a caption as a
+        # pseudo-heading, which broke the rule every other scene follows.
+        self.play(FadeOut(corr), FadeOut(punch), run_time=0.92)
+        thumb = next_episode_thumb().move_to(DOWN * 0.3)
+        tease = self.conclusion("What matter does to polarization")
+        self.play(Transform(title, self.pin_title("Next Episode")), run_time=1.04)
+        self.play(FadeIn(thumb), run_time=1.38)
+        self.play(FadeIn(tease))
+        self.wait(7.2)

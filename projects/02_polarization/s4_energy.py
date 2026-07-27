@@ -71,9 +71,9 @@ class S4Energy(BaseScene):
             ey, LEFT, buff=0.12)
         recall = self.annotation("The same Ex and Ey",
                                  column=(0, 4)).next_to(plane, DOWN, buff=0.3)
-        self.play(Create(plane), run_time=0.7)
-        self.play(Create(ex), Create(ey), FadeIn(exl), FadeIn(eyl), run_time=0.8)
-        self.play(Create(res), FadeIn(recall), run_time=0.6)
+        self.play(Create(plane), run_time=0.94)
+        self.play(Create(ex), Create(ey), FadeIn(exl), FadeIn(eyl), run_time=1.08)
+        self.play(Create(res), FadeIn(recall), run_time=0.81)
 
         # --- Beat 1: the total energy is blind --------------------------------
         l1 = MathTex(r"I \;=\; \frac{1}{T}\int_0^{T}\!\big|\mathbf{E}(t)\big|^2 dt"
@@ -89,11 +89,11 @@ class S4Energy(BaseScene):
         cap1 = self.caption("A detector integrates the energy over time",
                             column=(1, 4, 3)).next_to(l1, UP, buff=0.28)
 
-        self.play(FadeIn(cap1), Write(l1), run_time=1.4)
-        self.wait(1.2)
-        self.play(FadeIn(l2), run_time=0.8)
-        self.wait(1.0)
-        self.play(Write(l3), run_time=1.2)
+        self.play(FadeIn(cap1), Write(l1), run_time=1.89)
+        self.wait(4.22)
+        self.play(FadeIn(l2), run_time=1.08)
+        self.wait(3.52)
+        self.play(Write(l3), run_time=1.62)
         # x and y are orthogonal, so the cross term is simply not there.
         # Centred on the free right-hand column rather than left-aligned to the
         # block: left-aligned, this line runs off the frame.
@@ -101,11 +101,11 @@ class S4Energy(BaseScene):
             "No cross term: the total energy is blind to the correlation",
             color=theme.NEGATIVE, column=(1, 4, 3)).next_to(block, DOWN, buff=0.7)
         self.play(FadeIn(blind))
-        self.wait(2.6)
+        self.wait(9.15)
 
         # --- Beat 2: so mix them — project onto a rotated direction -----------
         self.play(FadeOut(cap1), FadeOut(l1), FadeOut(l2), FadeOut(l3),
-                  FadeOut(blind), run_time=0.8)
+                  FadeOut(blind), run_time=1.08)
 
         # The analyzer direction, drawn in the plane as a geometric object.
         u = Arrow(plane.c2p(0, 0), plane.c2p(1.35, 1.35), buff=0,
@@ -115,7 +115,7 @@ class S4Energy(BaseScene):
                      font_size=theme.MATH_LABEL_SIZE).next_to(u.get_end(), UP, buff=0.1)
         pol_lab = self.annotation("A polarizer's axis", color=theme.ACCENT_5,
                                   column=(0, 4)).next_to(plane, DOWN, buff=0.72)
-        self.play(FadeIn(u), FadeIn(ul), FadeIn(pol_lab), run_time=0.7)
+        self.play(FadeIn(u), FadeIn(ul), FadeIn(pol_lab), run_time=0.94)
 
         m1 = MathTex(r"\hat{u}_\theta \;=\; \cos\theta\,\hat{x} + \sin\theta\,\hat{y}",
                      font_size=theme.MATH_SIZE, color=theme.ACCENT_5)
@@ -131,19 +131,19 @@ class S4Energy(BaseScene):
             "Project onto û, which is exactly what a polarizer does",
             column=(1, 4, 3)).next_to(m1, UP, buff=0.28)
 
-        self.play(FadeIn(cap2), FadeIn(m1), run_time=0.9)
-        self.wait(0.9)
-        self.play(FadeIn(m2), run_time=0.9)
-        self.wait(0.9)
-        self.play(Write(m3), run_time=1.4)
-        self.wait(0.8)
+        self.play(FadeIn(cap2), FadeIn(m1), run_time=1.22)
+        self.wait(3.17)
+        self.play(FadeIn(m2), run_time=1.22)
+        self.wait(3.17)
+        self.play(Write(m3), run_time=1.89)
+        self.wait(2.82)
 
         m3[1].set_color(theme.HIGHLIGHT)
         box = SurroundingRectangle(m3[1], color=theme.HIGHLIGHT,
                                    buff=0.13, corner_radius=0.08)
         self.play(Indicate(m3[1], color=theme.HIGHLIGHT), Create(box))
-        self.wait(2.0)
+        self.wait(7.04)
 
         punch = self.conclusion("The invisible field becomes measurable numbers")
         self.play(FadeIn(punch))
-        self.wait(2.5)
+        self.wait(8.8)

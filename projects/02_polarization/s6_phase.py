@@ -58,9 +58,10 @@ class S6Phase(BaseScene):
         self.add(shape, vec, dot, readout)
 
         # Spin the phasor, then sweep delta 0deg -> 180deg; the smooth curve morphs.
-        self.play(phasor.animate.set_value(4 * np.pi), run_time=2,
+        self.play(phasor.animate.set_value(4 * np.pi), run_time=4.59,
                   rate_func=rate_functions.linear)
         self.play(delta.animate.set_value(np.pi),
                   phasor.animate.set_value(4 * np.pi + 16 * np.pi),
-                  run_time=9, rate_func=rate_functions.linear)
-        self.wait(0.5)
+                  run_time=20.66, rate_func=rate_functions.linear)
+        self.wait(3.3)
+        self.wait(3.0)

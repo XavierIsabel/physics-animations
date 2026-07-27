@@ -53,7 +53,7 @@ class S10Unified(BaseScene):
         beam.move_to(UP * BEAM_Y)
         axis = Line(LEFT * 6.3 + UP * BEAM_Y, RIGHT * 6.3 + UP * BEAM_Y,
                     color=theme.MUTED, stroke_width=1, stroke_opacity=0.3)
-        self.play(FadeIn(beam), Create(axis), run_time=1.0)
+        self.play(FadeIn(beam), Create(axis), run_time=1.24)
 
         x2 = ValueTracker(3.4)
 
@@ -76,9 +76,9 @@ class S10Unified(BaseScene):
         l2 = always_redraw(lambda: MathTex(r"\mathbf{r}_2", font_size=theme.MATH_LABEL_SIZE,
                                            color=theme.ACCENT_2)
                            .move_to(p2() + DOWN * 0.45))
-        self.play(FadeIn(d1), FadeIn(l1), run_time=0.6)
+        self.play(FadeIn(d1), FadeIn(l1), run_time=0.75)
         self.add(d2, l2)
-        self.wait(0.4)
+        self.wait(0.62)
 
         # --- The correlation link: brighter the better the two points agree ---
         def link():
@@ -93,7 +93,7 @@ class S10Unified(BaseScene):
 
         arc = always_redraw(link)
         self.add(arc)
-        self.wait(0.8)
+        self.wait(1.23)
 
         # --- The 2x2 W matrix rides above the pair ----------------------------
         Wmat = Matrix([[r"W_{xx}", r"W_{xy}"], [r"W_{yx}", r"W_{yy}"]], h_buff=1.6)
@@ -102,8 +102,8 @@ class S10Unified(BaseScene):
         # high enough to clear the apex of the correlation arc.
         Wmat.add_updater(lambda m: m.move_to(
             np.array([(X1 + x2.get_value()) / 2, BEAM_Y + 1.5, 0])))
-        self.play(FadeIn(Wmat), run_time=1.0)
-        self.wait(1.2)
+        self.play(FadeIn(Wmat), run_time=1.24)
+        self.wait(1.85)
 
         # --- Wolf's degree of coherence, read out live ------------------------
         eta_lab = MathTex(r"\eta =", font_size=theme.MATH_SIZE,
@@ -112,21 +112,21 @@ class S10Unified(BaseScene):
                                 color=theme.HIGHLIGHT)
         eta_num.add_updater(lambda m: m.set_value(eta())
                             .next_to(eta_lab, RIGHT, buff=0.18))
-        self.play(FadeIn(eta_lab), FadeIn(eta_num), run_time=0.8)
+        self.play(FadeIn(eta_lab), FadeIn(eta_num), run_time=0.99)
 
         cap = self.conclusion(
             "η measures how coherent the two points are spatially",
             color=theme.MUTED)
         self.play(FadeIn(cap))
-        self.wait(2.2)
+        self.wait(3.39)
 
         # --- Bring the points together: eta climbs, the link tightens ---------
-        self.play(x2.animate.set_value(0.4), run_time=3.5,
+        self.play(x2.animate.set_value(0.4), run_time=4.35,
                   rate_func=rate_functions.smooth)
-        self.wait(1.8)
-        self.play(x2.animate.set_value(X1), run_time=3.5,
+        self.wait(2.77)
+        self.play(x2.animate.set_value(X1), run_time=4.35,
                   rate_func=rate_functions.smooth)
-        self.wait(1.0)
+        self.wait(1.54)
 
         # --- Collapse: W(r,r) is just J ---------------------------------------
         Wmat.clear_updaters()
@@ -137,7 +137,7 @@ class S10Unified(BaseScene):
         rlab = MathTex(r"\mathbf{r}", font_size=theme.MATH_LABEL_SIZE,
                        color=theme.HIGHLIGHT).move_to(p1() + DOWN * 0.45)
         self.play(Transform(l1, rlab), d1.animate.set_color(theme.HIGHLIGHT),
-                  run_time=0.8)
+                  run_time=0.99)
         Jmat = Matrix([[r"J_{xx}", r"J_{xy}"], [r"J_{yx}", r"J_{yy}"]], h_buff=1.6)
         Jmat.set_color(theme.HIGHLIGHT).scale(0.8).move_to(Wmat.get_center())
         # Indices swap on W, and that is not a typo. This project defines
@@ -150,9 +150,9 @@ class S10Unified(BaseScene):
         jdefn = MathTex(r"J_{ij}(\mathbf{r})=W_{ji}(\mathbf{r},\mathbf{r},\omega)"
                         r"=\langle E_i\,E_j^{*}\rangle",
                         font_size=theme.MATH_SIZE, color=theme.HIGHLIGHT).move_to(defn.get_center())
-        self.play(Transform(Wmat, Jmat), Transform(defn, jdefn), run_time=1.5)
-        self.wait(1.5)
+        self.play(Transform(Wmat, Jmat), Transform(defn, jdefn), run_time=1.87)
+        self.wait(2.31)
 
         punch = self.conclusion("Polarization is coherence at a single point")
         self.play(FadeOut(cap), FadeIn(punch))
-        self.wait(3.0)
+        self.wait(4.62)

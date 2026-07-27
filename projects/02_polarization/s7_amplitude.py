@@ -66,8 +66,9 @@ class S7Amplitude(BaseScene):
         self.add(readout)
 
         # Oscillate along the line, then rotate it by changing the amplitude ratio.
-        self.play(field.t.animate.set_value(2 * np.pi), run_time=1.5)
+        self.play(field.t.animate.set_value(2 * np.pi), run_time=3.86)
         self.play(theta.animate.set_value(70 * DEGREES),
-                  field.t.animate.set_value(10 * np.pi), run_time=5,
+                  field.t.animate.set_value(10 * np.pi), run_time=12.82,
                   rate_func=rate_functions.linear)
-        self.wait(0.5)
+        self.wait(3.3)
+        self.wait(3.5)

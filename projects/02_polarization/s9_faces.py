@@ -64,7 +64,7 @@ class S9Faces(BaseScene):
         obs = self.conclusion("Parallel polarizations give fringes",
                               color=theme.POSITIVE)
         self.play(FadeIn(obs))
-        self.wait(1.4)
+        self.wait(1.69)
 
         # Transform into the orthogonal-polarization state so the visibility
         # drop from cos^2(0)=1 to cos^2(pi/2)=0 reads as a smooth wash-out of
@@ -77,9 +77,9 @@ class S9Faces(BaseScene):
             Transform(tbi.fringes, orthogonal.fringes),
             Transform(tbi.arrows, orthogonal.arrows),
             FadeOut(obs), FadeIn(obs2),
-            run_time=1.8,
+            run_time=2.07,
         )
-        self.wait(1.4)
+        self.wait(1.69)
         self.play(FadeOut(tbi), FadeOut(obs2))
 
         # --- The master correlation, with three knobs to turn -----------------
@@ -100,13 +100,13 @@ class S9Faces(BaseScene):
 
         self.play(FadeOut(title), FadeIn(title2))
         self.play(FadeIn(master))
-        self.wait(1.5)
+        self.wait(1.81)
 
         cx = [-4.7, 0.0, 4.7]          # panel centres
         py = 0.15                      # panel vertical centre
 
         # === Panel 1: turn the component knob -> polarization =================
-        self.play(comp_knobs.animate.set_color(theme.ACCENT_1), run_time=0.6)
+        self.play(comp_knobs.animate.set_color(theme.ACCENT_1), run_time=0.69)
 
         delta = ValueTracker(0.0)
         p1 = np.array([cx[0], py, 0])
@@ -119,19 +119,19 @@ class S9Faces(BaseScene):
         lab1 = self.caption("Polarization", color=theme.ACCENT_1,
                             column=(0, 3)).set_y(py - 1.85)
 
-        self.play(Create(frame1), run_time=0.5)
+        self.play(Create(frame1), run_time=0.58)
         self.add(ellipse)
-        self.play(FadeIn(lab1), run_time=0.4)
-        self.wait(0.6)
-        self.play(delta.animate.set_value(np.pi), run_time=4.5,
+        self.play(FadeIn(lab1), run_time=0.46)
+        self.wait(0.73)
+        self.play(delta.animate.set_value(np.pi), run_time=5.17,
                   rate_func=rate_functions.smooth)
         # Settle on the circle rather than resting on the degenerate line.
-        self.play(delta.animate.set_value(np.pi / 2), run_time=1.2,
+        self.play(delta.animate.set_value(np.pi / 2), run_time=1.38,
                   rate_func=rate_functions.smooth)
-        self.wait(0.9)
+        self.wait(1.09)
 
         # === Panel 2: turn the delay knob -> temporal coherence ===============
-        self.play(time_knobs.animate.set_color(theme.ACCENT_2), run_time=0.6)
+        self.play(time_knobs.animate.set_color(theme.ACCENT_2), run_time=0.69)
 
         tau = ValueTracker(0.0)
         p2 = np.array([cx[1], py, 0])
@@ -144,16 +144,16 @@ class S9Faces(BaseScene):
         lab2 = self.caption("Temporal coherence", color=theme.ACCENT_2,
                             column=(1, 3)).set_y(py - 1.85)
 
-        self.play(Create(train_a), run_time=0.5)
+        self.play(Create(train_a), run_time=0.58)
         self.add(train_b, strip2)
-        self.play(FadeIn(lab2), run_time=0.4)
-        self.wait(0.6)
-        self.play(tau.animate.set_value(1.35), run_time=4.5,
+        self.play(FadeIn(lab2), run_time=0.46)
+        self.wait(0.73)
+        self.play(tau.animate.set_value(1.35), run_time=5.17,
                   rate_func=rate_functions.smooth)
-        self.wait(0.9)
+        self.wait(1.09)
 
         # === Panel 3: turn the position knob -> spatial coherence ==============
-        self.play(space_knobs.animate.set_color(theme.ACCENT_3), run_time=0.6)
+        self.play(space_knobs.animate.set_color(theme.ACCENT_3), run_time=0.69)
 
         sep = ValueTracker(0.12)
         p3 = np.array([cx[2], py, 0])
@@ -173,13 +173,13 @@ class S9Faces(BaseScene):
         lab3 = self.caption("Spatial coherence", color=theme.ACCENT_3,
                             column=(2, 3)).set_y(py - 1.85)
 
-        self.play(Create(screen), run_time=0.4)
+        self.play(Create(screen), run_time=0.46)
         self.add(slits, gap, strip3)
-        self.play(FadeIn(lab3), run_time=0.4)
-        self.wait(0.6)
-        self.play(sep.animate.set_value(0.85), run_time=4.5,
+        self.play(FadeIn(lab3), run_time=0.46)
+        self.wait(0.73)
+        self.play(sep.animate.set_value(0.85), run_time=5.17,
                   rate_func=rate_functions.smooth)
-        self.wait(0.9)
+        self.wait(1.09)
 
         # --- One object, three faces ------------------------------------------
         punch = self.conclusion("Three phenomena, one correlation")
@@ -187,4 +187,4 @@ class S9Faces(BaseScene):
                   comp_knobs.animate.set_color(theme.ACCENT_1),
                   time_knobs.animate.set_color(theme.ACCENT_2),
                   space_knobs.animate.set_color(theme.ACCENT_3))
-        self.wait(3.5)
+        self.wait(4.24)

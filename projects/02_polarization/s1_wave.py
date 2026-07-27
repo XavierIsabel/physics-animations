@@ -29,8 +29,8 @@ class S1Wave(Base3DScene):
         axes = ThreeDAxes(x_range=[-4, 4], y_range=[-2, 2], z_range=[-2, 2],
                           x_length=9.0, y_length=4.0, z_length=4.0)
         wave = EMWave(axes, amplitude=1.3, k=2.0)
-        self.play(Create(axes), run_time=1.0)
-        self.play(Create(wave.e_curve), Create(wave.b_curve), run_time=1.5)
+        self.play(Create(axes), run_time=1.35)
+        self.play(Create(wave.e_curve), Create(wave.b_curve), run_time=2.03)
 
         # Name the two curves, colour-matched to them (blue E / pink B is the
         # code used across the whole series, so colour carries the association)
@@ -47,7 +47,7 @@ class S1Wave(Base3DScene):
         b_lab = MathTex(r"\mathbf{B}", font_size=theme.MATH_LABEL_SIZE,
                         color=wave.b_color).move_to(axes.c2p(-3.2, 0.6, -2.15))
         self.add_fixed_orientation_mobjects(e_lab, b_lab)
-        self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.6)
+        self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.81)
 
         title = self.pin_title("What Is Light?")
         bottom = self.conclusion("It is way too fast to measure directly")
@@ -55,11 +55,11 @@ class S1Wave(Base3DScene):
         self.remove(title, bottom)
         self.play(FadeIn(title))
         self.play(wave.phase.animate.set_value(6 * PI),
-                  run_time=3, rate_func=rate_functions.linear)
+                  run_time=4.05, rate_func=rate_functions.linear)
 
         # Ramp the frequency up until the wave blurs; the single line lands
         # with it. (Two earlier lines were cut: the blur makes the point.)
         self.play(FadeIn(bottom))
         self.play(wave.phase.animate.set_value(120 * PI),
-                  run_time=3, rate_func=rate_functions.ease_in_sine)
-        self.wait(2.5)
+                  run_time=4.05, rate_func=rate_functions.ease_in_sine)
+        self.wait(15.62)

@@ -79,7 +79,7 @@ class S2WhyElectric(BaseScene):
                         max_tip_length_to_length_ratio=0.4)
         k_lab = MathTex(r"\hat{\mathbf{k}}", font_size=theme.MATH_LABEL_SIZE,
                         color=theme.MUTED).next_to(k_arrow, DOWN, buff=0.15)
-        self.play(Create(axis), Create(k_arrow), FadeIn(k_lab), run_time=0.9)
+        self.play(Create(axis), Create(k_arrow), FadeIn(k_lab), run_time=2.32)
 
         # --- E and B, drawn perpendicular and both labelled -------------------
         # Labels sit at fixed points, not on the arrow tips: the tips sweep
@@ -104,13 +104,13 @@ class S2WhyElectric(BaseScene):
         b_lab = MathTex(r"\mathbf{B}", font_size=theme.MATH_SIZE, color=theme.ACCENT_3).move_to(
             FIELD_AT + B_HAT * (B_AMP + 0.4))
 
-        self.play(Create(e_axis), Create(b_axis), run_time=0.6)
+        self.play(Create(e_axis), Create(b_axis), run_time=1.54)
         self.add(e_arrow, b_arrow)
         self.play(FadeIn(e_arrow), FadeIn(b_arrow),
-                  FadeIn(e_lab), FadeIn(b_lab), run_time=0.9)
-        self.play(ph.animate.set_value(2 * np.pi), run_time=2.4,
+                  FadeIn(e_lab), FadeIn(b_lab), run_time=2.32)
+        self.play(ph.animate.set_value(2 * np.pi), run_time=6.16,
                   rate_func=rate_functions.smooth)
-        self.wait(0.6)
+        self.wait(3.3)
 
         # --- Drop a molecule into the beam ------------------------------------
         def cloud_offset():
@@ -148,7 +148,7 @@ class S2WhyElectric(BaseScene):
         mol_lab = self.caption("Molecule").move_to(MOL_AT + DOWN * 2.35)
 
         self.play(Create(track), FadeIn(electron), FadeIn(e_dot), FadeIn(e_sign),
-                  FadeIn(nucleus), FadeIn(nuc_lab), FadeIn(mol_lab), run_time=1.0)
+                  FadeIn(nucleus), FadeIn(nuc_lab), FadeIn(mol_lab), run_time=2.56)
 
         # --- The two forces on that cloud --------------------------------------
         fe = always_redraw(lambda: arrow(
@@ -166,9 +166,9 @@ class S2WhyElectric(BaseScene):
             MOL_AT + np.array([1.95, 0.62, 0]))
 
         self.add(fe, fb)
-        self.play(FadeIn(fe), FadeIn(fe_lab), run_time=0.7)
-        self.play(FadeIn(fb), FadeIn(fb_lab), run_time=0.7)
-        self.play(ph.animate.set_value(6 * np.pi), run_time=5.0,
+        self.play(FadeIn(fe), FadeIn(fe_lab), run_time=1.79)
+        self.play(FadeIn(fb), FadeIn(fb_lab), run_time=1.79)
+        self.play(ph.animate.set_value(6 * np.pi), run_time=12.82,
                   rate_func=rate_functions.linear)
 
         # --- The conclusion ----------------------------------------------------
@@ -177,6 +177,6 @@ class S2WhyElectric(BaseScene):
         # honestly, i.e. that B is valuable but harder to get at.
         punch = self.conclusion("Matter is driven more strongly by E")
         self.play(FadeIn(punch))
-        self.play(ph.animate.set_value(10 * np.pi), run_time=4.0,
+        self.play(ph.animate.set_value(10 * np.pi), run_time=10.26,
                   rate_func=rate_functions.linear)
-        self.wait(1.4)
+        self.wait(7.7)

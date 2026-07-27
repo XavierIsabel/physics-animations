@@ -122,7 +122,7 @@ class S5Drift(BaseScene):
         slab_lab = self.annotation(
             "Tissue: scattering, rough surfaces, birefringent grains").move_to(
             np.array([0, -SLAB_H / 2 - 0.35, 0]))
-        self.play(FadeIn(slab), FadeIn(scatterers), FadeIn(slab_lab), run_time=1.0)
+        self.play(FadeIn(slab), FadeIn(scatterers), FadeIn(slab_lab), run_time=1.35)
 
         # --- The P(z) plot underneath ------------------------------------------
         p_axis_y = Line(np.array([X0, PY_LO, 0]), np.array([X0, PY_HI, 0]),
@@ -138,7 +138,7 @@ class S5Drift(BaseScene):
         depth_lab = self.annotation("Depth into the tissue →").move_to(
             np.array([0, PY_LO - 0.32, 0]))
         self.play(Create(p_axis_y), Create(p_axis_x), FadeIn(p_lab),
-                  FadeIn(one), FadeIn(zero), FadeIn(depth_lab), run_time=0.9)
+                  FadeIn(one), FadeIn(zero), FadeIn(depth_lab), run_time=1.22)
 
         def p_point(i):
             return np.array([X0 + (i / N_STEPS) * (X1 - X0),
@@ -191,25 +191,25 @@ class S5Drift(BaseScene):
 
 
         self.play(FadeIn(marker), FadeIn(stem), FadeIn(live_ell),
-                  FadeIn(p_live_lab), FadeIn(p_num), run_time=1.0)
+                  FadeIn(p_live_lab), FadeIn(p_num), run_time=1.35)
         self.add(curve)
-        self.wait(1.4)
+        self.wait(4.56)
 
         # --- Walk it through, leaving faded snapshots behind --------------------
         drifting = self.conclusion("Each scattering event nudges the state",
                                    color=theme.NEGATIVE)
-        self.play(FadeIn(drifting), run_time=0.5)
+        self.play(FadeIn(drifting), run_time=0.68)
 
         trail = VGroup()
         self.add(trail)
         for k in range(N_SNAPSHOTS):
             target = (k + 1) / N_SNAPSHOTS
-            self.play(z.animate.set_value(target), run_time=1.6,
+            self.play(z.animate.set_value(target), run_time=2.16,
                       rate_func=rate_functions.linear)
             # Leave the current state behind as a faded ghost at this depth.
             trail.add(ellipse_at(sample(path), x_of_z(), theme.ACCENT_1, 2, 0.3))
             self.add(trail)
 
-        self.wait(1.0)
+        self.wait(3.26)
 
-        self.wait(3.0)
+        self.wait(9.77)
