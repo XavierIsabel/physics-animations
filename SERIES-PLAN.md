@@ -94,48 +94,54 @@ their own word counts. Adding length means adding a *question*, not holds.
 
 ---
 
-## Ep 2 — What does matter actually do to light? (~18–20 min)
+## Ep 2 — What does matter actually do to light? (~13 min 45 s)
 
 *One idea: there is only one mechanism — charges get driven, and driven charges
 radiate. Everything else follows.*
 
-Status: **not started.**
+Status: **script written** (`projects/04_matter/SCRIPT.md`), nothing built.
+Directory numbers are creation order, not episode order.
 
-The question chain, in order:
+The chain below is the scripted one. It is the eight questions this plan
+originally listed, with two added during scripting because the chain had real
+gaps: the sky (a single scatterer paying off the dipole null before the harder
+surface case) and the polarizer (the mechanism for diattenuation, without which
+"rotate or pull" explains only the rotate).
 
-1. **What actually happens when light hits glass?** Nothing bounces. The field
-   drives the charges, the charges re-radiate, and the "reflected" and
-   "transmitted" beams are the interference of the original wave with
-   everything those charges emit. (Ewald–Oseen, told physically.)
-2. **If matter only makes charges wiggle, why does the polarization change?**
-   Because a charge is not free to wiggle equally in every direction. The
-   response is direction-dependent. This is the origin of everything below.
-3. **Why does a reflection prefer one polarization?** Because a wiggling charge
-   radiates *nothing along its own axis*. Look where the driven dipoles point
-   and there is nothing to see.
-4. **Is there an angle where that null is exact?** Brewster — a geometry
-   result, not an algebra result. Sunglasses: one sentence, then move on.
-5. **Why do other materials reshape the ellipse instead of filtering it?**
-   Because the response can differ in *timing* as well as strength. A delay
-   that depends on direction changes the relative phase, so the ellipse changes
-   shape. (Birefringence, from binding anisotropy.)
-6. **Why does light lose its polarization in milk but not in glass?** In glass
-   every scatterer sees the same geometry, so re-radiation adds coherently and
-   the state survives. In tissue each event has its own random geometry: an
-   *ensemble* of different transformations.
-7. **So is depolarized light damaged?** No. No energy is lost. Polarization was
-   a *correlation* (Ep 1); depolarization spreads that correlation across an
-   ensemble, and some of it can be recovered.
-8. **Can we bookkeep all this?** *Now* the matrices: Jones for one fixed
-   geometry, Mueller when you must average over an ensemble. On the sphere:
-   retarders rotate it, diattenuators pull states toward a point, and
-   depolarization shrinks the ball — which no map of the surface can do. That
-   impossibility is what forces Mueller.
+| # | Question | Target |
+|---|---|---:|
+| 1 | Why does light slow down in glass? | 64 s |
+| 2 | So where does the reflection come from? | 43 s |
+| 3 | If matter only makes charges wiggle, why does the polarization change? | 63 s |
+| 4 | Which way does a wiggling charge not radiate? | 55 s |
+| 5 | Why does the sky come out polarized? | 53 s |
+| 6 | Why does a reflection prefer one polarization? | 60 s |
+| 7 | Is there an angle where the null is exact? | 56 s |
+| 8 | Why do some materials reshape the ellipse instead of filtering it? | 61 s |
+| 9 | Why does a polarizer absorb the other half? | 66 s |
+| 10 | Why does light lose its polarization in milk but not in glass? | 63 s |
+| 11 | So is depolarized light damaged? | 54 s |
+| 12 | Can one matrix hold all of this? | 61 s |
+| 13 | Why isn't one matrix enough? | 76 s |
+| 14 | What did we learn? + teaser to Ep 3 | 52 s |
 
-Callbacks to set up: reuse the Poincaré sphere from Ep 1 as the continuity
-device; re-explain `s5_drift`'s tissue journey as the ball contracting.
+The impossibility that does the work: **a Jones matrix cannot depolarize.** A
+pure J has rank 1, so `M J M†` has rank at most 1 and P stays exactly 1
+(verified to 3.3e-15 over 4000 random Jones matrices). Rotations and
+diattenuations both keep the point on the *surface* of the sphere. Yet Ep 1
+watched P fall from 1 to 0.06 in tissue. Nothing on the surface can do that,
+which is what forces Mueller.
 
----
+Callbacks set up: the Poincaré sphere from Ep 1 returns as the continuity
+device in S12 and S13; `s5_drift`'s tissue journey is re-explained as the ball
+contracting; S8 quotes Ep 1's "relative phase sets the shape".
+
+**On the runtime.** This plan estimated 18 to 20 minutes and the honest script
+comes to ~13:45, the same over-estimate as Ep 1 (13 planned, 9:32 built). Three
+further questions are ranked at the end of `SCRIPT.md` if the episode wants
+length: total internal reflection making circular light, why a metal mirror
+barely polarizes, and dispersion. The first two fit the through-line; the third
+is not about polarization and would be the first to cut.
 
 ## Ep 3 — When does matter tell left from right? (~12–15 min)
 
@@ -200,10 +206,15 @@ build and slot into the gaps, so nothing has to be renumbered later.
 
 ## Open risks
 
-- **Ep 2 is the longest and most mechanism-heavy.** If the re-radiation picture
-  proves hard to animate, the fallback is to keep the mechanism qualitative and
-  lean harder on the sphere geometry — but do not retreat to a formalism-first
-  telling.
+- **Ep 2's opener is the riskiest scene in the series.** S1 has to show
+  wavelets summing to a progressively lagged wave, and it either works or it
+  does not. Build S1 before committing to the rest. Fallback unchanged: keep
+  the mechanism qualitative and lean harder on the sphere geometry, but do not
+  retreat to a formalism-first telling.
+- **Both episodes so far have come in well under their planned runtime** (Ep 1:
+  13 planned, 9:32 built; Ep 2: 18-20 planned, 13:45 scripted). The estimates
+  are optimistic, not the content thin. Treat the Ep 3 and Ep 4 figures below
+  as similarly soft, and add questions rather than holds if length is wanted.
 - **Ep 3 is the most likely to be thin.** If it will not fill 12 minutes
   honestly, fold chirality and Faraday into Ep 2 as its final act rather than
   padding.
