@@ -2,7 +2,7 @@
 
 > Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root,
 > the story and narration are in `SCRIPT.md` beside this file.
-> **Status: S1 to S3 built and verified. Scenes 4 to 14 to build.**
+> **Status: S1 to S5 built and verified. Scenes 6 to 14 to build.**
 
 ## Status
 
@@ -11,8 +11,8 @@
 | 1 | S1 slow | lattice of charges, wavelets at c, running sum lags | **done** |
 | 2 | S2 reflection | same charges, backward family sums | **done** |
 | 3 | S3 anisotropy | charge in an elliptical well; response ≠ push | **done** |
-| 4 | S4 null | `sin²Θ` lobes, orbiting observer, brightness → 0 | to build |
-| 5 | S5 sky | sun, molecule, observer at 90°, one axis aimed at you | to build |
+| 4 | S4 null | `sin²Θ` lobes, orbiting observer, brightness → 0 | **done** |
+| 5 | S5 sky | sun, molecule, observer at 90°, one axis aimed at you | **done** |
 | 6 | S6 prefers | interface, two dipole families, DOP climbing | to build |
 | 7 | S7 Brewster | right-angle marker; dipole arrow meets reflected ray | to build |
 | 8 | S8 wave plate | two responses, same size different lag; ellipse morphs | to build |
