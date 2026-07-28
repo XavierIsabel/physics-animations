@@ -65,4 +65,4 @@ class S1Wave(Base3DScene):
         self.play(FadeIn(bottom))
         self.play(wave.phase.animate.set_value(120 * PI),
                   run_time=4.05, rate_func=rate_functions.ease_in_sine)
-        self.wait(15.62)
+        self.wait(30.46)

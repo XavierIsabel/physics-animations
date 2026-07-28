@@ -43,6 +43,16 @@ in both documents, the `Makefile` and the build script.
 > statistical" would be false — what is definite in S3 is the *polarization*,
 > a pure state, not the field amplitude.
 
+> **Planned S1 visual, not yet built.** Before the clean E/B wave appears, show
+> the field as a *fuzzy* band whose relative fuzziness shrinks as the number of
+> steps climbs, resolving into the smooth sinusoid already animated. That is the
+> honest quantum picture: a mode's state is a blob in the quadrature plane, the
+> blob's size is fixed by the vacuum, and adding quanta displaces it — so the
+> *relative* uncertainty falls as 1/√n and the wave sharpens. It ties S1 to S3
+> directly, since a phasor dial arm is really the centre of that blob. Do NOT
+> draw photons as little balls flying along; that is the picture this framing
+> exists to avoid.
+
 > **House style for on-screen text:** every scene opens with a Title Case
 > question and lands on a sentence case takeaway pinned to the bottom. Prose is
 > sans, mathematics is the only serif. No dashes. Titles are questions because
@@ -50,7 +60,7 @@ in both documents, the `Makefile` and the build script.
 
 ---
 
-## S1 — What Is Light?  ·  ~30 s
+## S1 — What Is Light?  ·  ~45 s
 **On screen:** 3D E (blue) and B (pink) wave running left to right, each curve
 labelled in its own colour; the wave then speeds up until it blurs. The wave
 shown is the field expectation of a many-quanta (coherent) state, which the
@@ -58,12 +68,13 @@ narration establishes before the animation is read as "light is a wave".
 **Bottom:** "It is way too fast for any ordinary detector".
 
 > Light is an excitation of the electromagnetic field. Not a wave and a
-> particle: one field, whose quanta we call photons. Point a laser at
-> something and so many quanta share a single mode that the field behaves
-> exactly like a classical wave, and that is where we will work. It oscillates
-> around ten to the fourteen times a second, far faster than any ordinary
-> detector can follow. So we never watch the field itself. Everything we know
-> about light, we infer from what survives that blur.
+> particle: one field. Add energy to it and it goes up in steps, and one step
+> is what we call a photon. In a laser beam so many steps pile into a single
+> mode that the field behaves exactly like a classical wave, and that is the
+> regime we work in. It oscillates ten to the fourteen times a second, far
+> faster than any ordinary detector can follow. So we never watch the field
+> itself. Everything we know about light, we infer from what survives that
+> blur.
 
 ---
 
@@ -408,7 +419,7 @@ Play order, which is the order in `scripts/build_series.sh`.
 
 | # | Scene | Content | Target | Actual |
 |--:|------:|---------|-------:|-------:|
-| 1 | S1 | What is light? | 30 s | 30.1 |
+| 1 | S1 | What is light? | 45 s | 44.9 |
 | 2 | S1b | Why do we measure polarization? | 26 s | 26.1 |
 | 3 | S2 | Why track E? | 55 s | 54.7 |
 | 4 | S3 | How do we model polarization? | 45 s | 44.1 |
@@ -420,7 +431,7 @@ Play order, which is the order in `scripts/build_series.sh`.
 | 10 | S5 | What matter does to polarization | 41 s | 40.9 |
 | 11 | S8 | The Poincaré sphere | 40 s | 39.5 |
 | 12 | S11 | Recap, and the next episode | 58 s | 58.2 |
-| | **Total** | | | **9 min 32 s** |
+| | **Total** | | | **9 min 47 s** |
 
 Every scene is within ~1 s of its target (S7b −0.3, S4b +0.4, S11 +0.5).
 
