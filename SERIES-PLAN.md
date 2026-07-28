@@ -1,7 +1,7 @@
-# Polarization of light — series plan
+# Reading Matter with Light — series plan
 
-Four episodes. Each answers one question, completely. 10–20 min each; length is
-set by the subject being finished, not by a target runtime.
+A series about how light carries information about matter, and how you get it
+out. Molecular sensing, spectroscopy, imaging.
 
 > **Read `.claude/skills/physics-video/SKILL.md` before building any of this.**
 > It holds the house style, the verification gate, the Manim traps and the
@@ -22,36 +22,67 @@ question about the formalism. "If matter only makes charges wiggle, why does
 the polarization change at all?" passes: it is about the world.
 
 **Formalism arrives last, as bookkeeping for something already understood.**
-Episode 1 works because the coherence matrix and the Stokes parameters appear
-only *after* the measurement problem is understood. Episode 2 must do the same
-with Jones and Mueller matrices, and Episode 3 with the tensors.
+The coherence matrix and the Stokes parameters appear only *after* the
+measurement problem is understood; Jones and Mueller only after depolarization
+is; the SNR equation only after the three noise regimes are.
 
-**Each construct should be forced by an obstruction.** Episode 1's spine:
-
-```
-can't watch E(t)  →  can only measure time-averaged energy
-                  →  orthogonal components have NO cross term
-                  →  so you must project  (the polarizer, forced)
-                  →  what survives is a correlation
-                  →  correlations form J  →  Stokes, P, the sphere
-```
-
-Nothing is introduced; everything is cornered into existence. Episode 2 has the
-same shape, with an impossibility result doing the work (a Jones matrix cannot
-depolarize, yet we watched light depolarize).
+**Each construct should be forced by an obstruction.** Nothing is introduced;
+everything is cornered into existence. Look for the impossibility result that
+does the work.
 
 **Avoid worn hooks.** Polarized sunglasses are a one-sentence corollary of
 Brewster, not a framing device.
 
 ---
 
-## Ep 1 — What can we know about light? (~9 min 32 s)
+## How the series is arranged
+
+Every optical measurement is the same chain, and each **strand** owns one link
+in it:
+
+```
+light is prepared → it meets matter → it is collected → it becomes a number → it becomes a claim
+    STRAND I           STRAND II            STRAND III                          STRAND IV
+```
+
+This is a spine at the series level, the same way each episode has one. Each
+strand asks a different *kind* of question, so no episode is a longer version of
+another.
+
+Every episode carries two names:
+
+- a **handle** — two or three words, the sayable name for a title card,
+  thumbnail or playlist entry;
+- a **question title** — what the episode actually answers, which is what gives
+  its scenes their spine.
+
+| Strand | The question it owns | Ep | Handle | Question title | Directory | Status |
+|---|---|---|---|---|---|---|
+| **I. The Signal** | What is the light carrying? | I·1 | **The State** | What can we know about light? | `02_polarization` | ✅ 9 min 32 s |
+| | | I·2 | **Coherence** | When does a wave remember itself? | `03_coherence` | 2 scenes built |
+| **II. The Encounter** | What does matter do to it? | II·1 | **The Mechanism** | What does matter actually do to light? | `04_matter` | ✅ 13 min 46 s |
+| | | II·2 | **Handedness** | When does matter tell left from right? | — | planned |
+| **III. The Catch** | How does light become a number? | III·1 | **Counting Photons** | How little light can you see? | `05_detectors` | in build |
+| **IV. The Claim** | What may you conclude? | — | — | — | — | held |
+
+**Directories are never renumbered.** They are cross-referenced from every
+`SCRIPT.md`, `VISUAL-PLAN.md`, the `Makefile` and the build scripts, so
+directory numbers are creation order and nothing else. Play order is a property
+of the strand.
+
+---
+
+# Strand I — The Signal
+
+*What is the light carrying, and how much of that can we get at?*
+
+## I·1 · The State — What can we know about light? (9 min 32 s)
 
 *One idea: a polarization state is two phasors, and every representation is a
 way of writing that down.*
 
 Status: **COMPLETE** (`projects/02_polarization/`). All 12 scenes built,
-audited, frame-checked and paced. The restructure is done.
+audited, frame-checked and paced.
 
 | # | Question | Scene |
 |---|---|---|
@@ -61,21 +92,27 @@ audited, frame-checked and paced. The restructure is done.
 | 4 | How do we model polarization? | `s3_phasors` |
 | 5 | What does the phase control? | `s6_phase` |
 | 6 | What does the amplitude control? | `s7_amplitude` |
-| 7 | What shape does the field actually trace? | `s7b_ellipse` ✅ |
+| 7 | What shape does the field actually trace? | `s7b_ellipse` |
 | 8 | How do we measure polarization? | `s4_energy` |
-| 9 | How many numbers pin a state down? | `s4b_stokes` ✅ |
+| 9 | How many numbers pin a state down? | `s4b_stokes` |
 | 10 | What happens to polarization with matter? | `s5_drift` |
 | 11 | What is the Poincaré sphere? | `s8_poincare` |
-| 12 | What did we learn? + teaser to Ep 2 | `s11_conclusion` |
+| 12 | What did we learn? + teaser | `s11_conclusion` |
 
-Play order is that table, top to bottom, and is deliberately not numerical:
-scenes keep their build numbers so the cross-references in `SCRIPT.md`,
-`VISUAL-PLAN.md`, the `Makefile` and `scripts/build_series.sh` stay valid.
+Play order is that table, top to bottom, and is deliberately not numerical.
 
-### How the two new scenes were forced
+The spine:
 
-**S7b, the ellipse**, is built on an impossibility rather than a definition.
-Two perpendicular sinusoids can trace the whole Lissajous zoo, but only at
+```
+can't watch E(t)  →  can only measure time-averaged energy
+                  →  orthogonal components have NO cross term
+                  →  so you must project  (the polarizer, forced)
+                  →  what survives is a correlation
+                  →  correlations form J  →  Stokes, P, the sphere
+```
+
+**S7b, the ellipse**, is built on an impossibility rather than a definition. Two
+perpendicular sinusoids can trace the whole Lissajous zoo, but only at
 *different* frequencies; one wave means one frequency, and the conic's
 discriminant is then negative for every phase and amplitude. An ellipse is the
 only shape available. It ends on the one thing a frozen ellipse cannot show:
@@ -84,30 +121,47 @@ which way round the field goes.
 **S4b, the Stokes parameters**, picks that up directly. Counting measurements
 hits a wall: a linear polarizer reads exactly S₀/2 from circular light *and*
 from unpolarized light at every angle, so S₀, S₁ and S₂ agree exactly on two
-plainly different states. A fourth measurement is forced, not introduced, and
-it is forced by precisely the quantity S7b left dangling. Only afterwards do
-the four readings become J and P.
+plainly different states. A fourth measurement is forced, not introduced, and it
+is forced by precisely the quantity S7b left dangling.
 
-**On the runtime.** This plan estimated ~13 min for Episode 1; it came out at
-9:32. The estimate was optimistic, not the scenes thin: both are paced from
-their own word counts. Adding length means adding a *question*, not holds.
+## I·2 · Coherence — When does a wave remember itself? (~14 min)
+
+*One idea: polarization is coherence at a single point.*
+
+Status: **two scenes built**, in `projects/03_coherence/`: `s1_faces.py`
+(`S1Faces`) and `s6_unified.py` (`S6Unified`). Numbering follows the chain below
+and is deliberately gapped, so nothing has to be renumbered later.
+
+1. **A clue that does not fit**: interfere two beams. Parallel polarizations
+   give fringes, perpendicular give none (Fresnel–Arago). Polarization is
+   secretly controlling interference — why? — *built* (`s1_faces`).
+2. Because interference is a correlation too. What is coherence?
+3. **Temporal coherence**: how long does the wave stay in step with itself?
+   Coherence time, and its link to the spectrum.
+4. **Spatial coherence**: two points, van Cittert–Zernike.
+5. The master correlation with three knobs: component, delay, separation —
+   *built* (the three panels of `s1_faces`).
+6. **The cross-spectral density W**: let each entry connect two points —
+   *built* (`s6_unified`). Wolf's η, and `J = W(r,r)`.
+7. Why it matters: speckle, imaging resolution, interferometry.
+
+This episode goes late because `W` generalizes `J`, so `J` must be solid first,
+and because "it was all one thing" is a stronger ending than a middle chapter.
+It also lets II·1's depolarization be reused as *lost coherence*.
 
 ---
 
-## Ep 2 — What does matter actually do to light? (13 min 46 s)
+# Strand II — The Encounter
+
+*What does matter actually do to the light, and by what mechanism?*
+
+## II·1 · The Mechanism — What does matter actually do to light? (13 min 46 s)
 
 *One idea: there is only one mechanism — charges get driven, and driven charges
 radiate. Everything else follows.*
 
 Status: **COMPLETE** (`projects/04_matter/`). All 14 scenes built, audited,
 frame-checked and paced.
-Directory numbers are creation order, not episode order.
-
-The chain below is the scripted one. It is the eight questions this plan
-originally listed, with two added during scripting because the chain had real
-gaps: the sky (a single scatterer paying off the dipole null before the harder
-surface case) and the polarizer (the mechanism for diattenuation, without which
-"rotate or pull" explains only the rotate).
 
 | # | Question | Target |
 |---|---|---:|
@@ -124,27 +178,20 @@ surface case) and the polarizer (the mechanism for diattenuation, without which
 | 11 | So is depolarized light damaged? | 54 s |
 | 12 | Can one matrix hold all of this? | 61 s |
 | 13 | Why isn't one matrix enough? | 76 s |
-| 14 | What did we learn? + teaser to Ep 3 | 52 s |
+| 14 | What did we learn? + teaser | 52 s |
 
 The impossibility that does the work: **a Jones matrix cannot depolarize.** A
 pure J has rank 1, so `M J M†` has rank at most 1 and P stays exactly 1
 (verified to 3.3e-15 over 4000 random Jones matrices). Rotations and
-diattenuations both keep the point on the *surface* of the sphere. Yet Ep 1
+diattenuations both keep the point on the *surface* of the sphere. Yet I·1
 watched P fall from 1 to 0.06 in tissue. Nothing on the surface can do that,
 which is what forces Mueller.
 
-Callbacks set up: the Poincaré sphere from Ep 1 returns as the continuity
-device in S12 and S13; `s5_drift`'s tissue journey is re-explained as the ball
-contracting; S8 quotes Ep 1's "relative phase sets the shape".
+Three further questions are ranked at the end of its `SCRIPT.md` if the episode
+ever wants length: total internal reflection making circular light, why a metal
+mirror barely polarizes, and dispersion.
 
-**On the runtime.** This plan estimated 18 to 20 minutes and the honest script
-comes to ~13:45, the same over-estimate as Ep 1 (13 planned, 9:32 built). Three
-further questions are ranked at the end of `SCRIPT.md` if the episode wants
-length: total internal reflection making circular light, why a metal mirror
-barely polarizes, and dispersion. The first two fit the through-line; the third
-is not about polarization and would be the first to cut.
-
-## Ep 3 — When does matter tell left from right? (~12–15 min)
+## II·2 · Handedness — When does matter tell left from right? (~12–15 min)
 
 *One idea: anisotropy explains linear birefringence, but handedness is a
 different question — it is about broken symmetry.*
@@ -154,68 +201,114 @@ Status: **not started.**
 1. Anisotropy gave us retarders and diattenuators. But some materials treat
    left- and right-circular light differently. **Why should nature have a
    handedness at all?**
-2. Chiral molecules: a helix is not its mirror image. Sugar solutions rotate
-   the plane of polarization; the rotation direction is a property of the
-   molecule, not the geometry of the experiment.
+2. Chiral molecules: a helix is not its mirror image. Sugar solutions rotate the
+   plane of polarization; the rotation direction is a property of the molecule,
+   not the geometry of the experiment.
 3. Circular birefringence as the clean way to say it: left and right circular
    are the eigenstates, with different indices.
 4. **Faraday rotation**: a magnetic field *imposes* a handedness on a medium
-   that had none, and breaks time-reversal symmetry. This pays off the debt
-   from Ep 1's S2, which promised that magnetic polarization is genuinely
-   valuable but harder to get at.
+   that had none, and breaks time-reversal symmetry. This pays off the debt from
+   I·1's S2, which promised that magnetic polarization is genuinely valuable but
+   harder to get at.
 5. Why it matters: optical isolators, magnetometry, measuring sugar.
 
-The conceptual boundary with Ep 2 is real, not editorial: Ep 2 is about
-*direction*, Ep 3 is about *sense of rotation*.
+The conceptual boundary with II·1 is real, not editorial: II·1 is about
+*direction*, II·2 is about *sense of rotation*.
 
 ---
 
-## Ep 4 — Polarization is one face of coherence (~14 min)
+# Strand III — The Catch
 
-*One idea: polarization is coherence at a single point.*
+*The light has met the sample and is on its way to you. How does it become a
+number, and what does that cost?*
 
-Status: **two scenes already built**, in `projects/03_coherence/`:
-`s1_faces.py` (`S1Faces`) and `s6_unified.py` (`S6Unified`). Numbering follows
-the chain below and is deliberately gapped — scenes 2–4 and 7 are still to
-build and slot into the gaps, so nothing has to be renumbered later.
+## III·1 · Counting Photons — How little light can you see? (~13–14 min)
 
-1. **A clue that does not fit**: interfere two beams. Parallel polarizations
-   give fringes, perpendicular give none (Fresnel–Arago). Polarization is
-   secretly controlling interference — why? — *built* (`s1_faces`).
-2. Because interference is a correlation too. What is coherence?
-3. **Temporal coherence**: how long does the wave stay in step with itself?
-   Coherence time, and its link to the spectrum.
-4. **Spatial coherence**: two points, van Cittert–Zernike.
-5. The master correlation with three knobs: component, delay, separation —
-   *built* (the three panels of `s1_faces`).
-6. **The cross-spectral density W**: let each entry connect two points —
-   *built* (`s6_unified`). Wolf's η, and `J = W(r,r)`.
-7. Why it matters: speckle, imaging resolution, interferometry.
+*One idea: a detector turns photons into electrons, and every design choice is
+one of three answers to the fact that one electron is unmeasurable — until you
+hit a floor that belongs to the light and not to any detector.*
+
+Status: **in build** (`projects/05_detectors/`). Source material:
+`understanding-light-detectors.md` at the repo root, Parts 1, 4, 5, 7 and
+Appendix A.
+
+The spine:
+
+```
+light arrives in countable lumps, and a detector only ever counts them
+  →  one photon frees exactly ONE electron
+  →  any amplifier's own hiss is worth thousands of electrons     ← the obstruction
+  →  so there are exactly three escapes: multiply / accumulate / use more light
+        multiply    → the PMT cascade ... but each stage is a coin flip
+        accumulate  → the bucket ... but heat fills the same bucket
+        more light  → the honest photodiode ... fast, quiet, sensitive: pick two
+  →  "just use more light" invites: how much more? is there a floor?
+  →  YES: the count itself scatters as √N                         ← the impossibility
+          swap the detector and the scatter does not change: it belongs to the light
+  →  which REDEFINES winning: not less noise, but detector noise pushed BELOW the light's
+  →  and the crossover has a wrong side: above ~2 e⁻/pixel/frame gain HURTS
+  →  so pick a better detector? no: étendue says you never had the photons
+  →  and the budget was fixed by the sample before you switched anything on
+```
+
+The impossibility is the same *shape* as I·1's ("you cannot watch E(t), so you
+can only measure time-averaged energy") but about a different quantity. That is
+the callback that earns Strand I → Strand III.
+
+**The visual through-line** is three glasses under a UV lamp: **tonic water,
+olive oil, milk** — bright, faint, and buried in scatter. Each of the three
+escapes claims one glass. I·1's recurring object was the correlation as an area
+and II·1's was a driven charge; this episode's is that row, and any scene that
+cannot be traced back to it does not belong.
+
+Scene list and narration are in `projects/05_detectors/SCRIPT.md`.
+
+## Recorded, not built
+
+Material from `understanding-light-detectors.md` that is real but deliberately
+out of scope, so it is not lost and not padded into III·1:
+
+- **Coherent detection** (Part 3): the local oscillator, the beat term,
+  homodyne and heterodyne, and **coherence gating**. This belongs with
+  interferometry and OCT, not with a detector episode. Park it for a future
+  interferometry episode, which will also want I·2's temporal coherence.
+- **The order of nonlinearity** (Part 2): two-photon absorption, the virtual
+  level, quartic detectors, autocorrelators, non-descanned detection. Shelved —
+  it needs pulsed lasers, which the series is not covering.
+- **Instrument and artefact work** (Part 6, rest of Part 7): responsivity versus
+  QE, NEP and D\*, afterpulsing, pile-up, optical crosstalk, the instrument
+  response function and its diffusion tail, etaloning, the photon transfer
+  curve, and the multiplex advantage's reversal between the read-noise and
+  shot-noise regimes. This is Strand IV's material and should wait until III
+  exists to build on.
 
 ---
 
-## Why this order
+# Strand IV — The Claim
 
-- Ep 1 is about **epistemic access**; Ep 2 about **mechanism**; Ep 3 about
-  **symmetry**; Ep 4 about **unification**. Each is a different kind of
-  question, so no episode is a longer version of another.
-- Coherence goes last because `W` generalizes `J`, so `J` must be solid first,
-  and because "it was all one thing" is a stronger ending than a middle
-  chapter. It also lets Ep 2's depolarization be reused as *lost coherence*.
-- Brewster is explained twice from different directions (Ep 2 geometry, Ep 3
-  dipole radiation), which is a feature.
+*You have numbers. What may you actually conclude from them?*
+
+Status: **held.** Do not plan this until Strand III has an episode built. The
+candidate material is listed above under "Recorded, not built" — spectra,
+artefacts that look like signal, and how you tell a real feature from your own
+instrument. It is a genuine strand and probably an episode, but planning it now
+would be planning against nothing.
+
+---
 
 ## Open risks
 
-- **Ep 2's opener is the riskiest scene in the series.** S1 has to show
-  wavelets summing to a progressively lagged wave, and it either works or it
-  does not. Build S1 before committing to the rest. Fallback unchanged: keep
-  the mechanism qualitative and lean harder on the sphere geometry, but do not
-  retreat to a formalism-first telling.
-- **Both episodes so far have come in well under their planned runtime** (Ep 1:
-  13 planned, 9:32 built; Ep 2: 18-20 planned, 13:45 scripted). The estimates
-  are optimistic, not the content thin. Treat the Ep 3 and Ep 4 figures below
-  as similarly soft, and add questions rather than holds if length is wanted.
-- **Ep 3 is the most likely to be thin.** If it will not fill 12 minutes
-  honestly, fold chirality and Faraday into Ep 2 as its final act rather than
+- **Every episode so far has come in well under its planned runtime** (I·1: 13
+  planned, 9:32 built; II·1: 18–20 planned, 13:46 built). The estimates are
+  optimistic, not the content thin. Treat the figures for unbuilt episodes as
+  similarly soft, and **add a question rather than a hold** if length is wanted.
+- **III·1's riskiest scene is S9**, the √N scene, the way II·1's was S1. Showing
+  that the randomness belongs to the *light* and not the instrument either reads
+  or it does not, and the whole back half of the episode rests on it. Build it
+  first. Fallback: two different detectors watching one source side by side,
+  rather than any retreat to a plotted curve with a caption.
+- **II·2 is the most likely to be thin.** If it will not fill 12 minutes
+  honestly, fold chirality and Faraday into II·1 as its final act rather than
   padding.
+- **Brewster is explained twice** from different directions (II·1 geometry, II·2
+  dipole radiation), which is a feature.
