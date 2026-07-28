@@ -37,6 +37,66 @@ def jones_to_coherence(jones, ensemble=None) -> np.ndarray:
     return np.outer(v, v.conj())
 
 
+def snell_angle(theta_i, n1=1.0, n2=1.5) -> float:
+    """Refraction angle from the incidence angle."""
+    return float(np.arcsin(np.clip(n1 * np.sin(theta_i) / n2, -1.0, 1.0)))
+
+
+def brewster_angle(n1=1.0, n2=1.5) -> float:
+    """The angle at which the in-plane dipoles point along the reflected ray.
+
+    tan(theta_B) = n2/n1, which is equivalent to theta_B + theta_t = 90 deg.
+    That equivalence is the physical content: it is a statement about where the
+    driven charges point, not an algebraic accident of the Fresnel formulas.
+    """
+    return float(np.arctan2(n2, n1))
+
+
+def fresnel_amplitudes(theta_i, n1=1.0, n2=1.5):
+    """(r_s, r_p) amplitude reflection coefficients.
+
+    s is perpendicular to the plane of incidence, p is in it. r_p passes
+    through zero at Brewster and changes sign; r_s does not vanish at any angle.
+    """
+    th_t = snell_angle(theta_i, n1, n2)
+    ci, ct = np.cos(theta_i), np.cos(th_t)
+    rs = (n1 * ci - n2 * ct) / (n1 * ci + n2 * ct)
+    rp = (n2 * ci - n1 * ct) / (n2 * ci + n1 * ct)
+    return float(rs), float(rp)
+
+
+def dipole_factor(theta_i, n1=1.0, n2=1.5) -> float:
+    """cos(theta_i + theta_t): the in-plane dipoles' emission toward the
+    reflected ray, as an amplitude.
+
+    This is not a separate model bolted on beside Fresnel. The exact identity
+
+        r_p / r_s = -cos(theta_i + theta_t) / cos(theta_i - theta_t)
+
+    puts this factor in the numerator, so the dipole picture Ep2 is built on and
+    the Fresnel algebra vanish at the same angle for the same reason.
+
+    The leading minus is a convention, not physics: it records which direction
+    counts as positive p AFTER reflection, and flipping that convention flips
+    it. The ZERO is convention-independent, and the zero is the only thing S7
+    spends. Both facts are pinned in tests/test_fresnel.py.
+    """
+    return float(np.cos(theta_i + snell_angle(theta_i, n1, n2)))
+
+
+def reflected_dop(theta_i, n1=1.0, n2=1.5) -> float:
+    """Degree of polarization of the reflection of UNPOLARIZED light.
+
+    Peaks at exactly 1 at Brewster and falls away again toward grazing: it is
+    NOT monotonic in angle, which any sweep on screen has to show.
+    """
+    rs, rp = fresnel_amplitudes(theta_i, n1, n2)
+    Rs, Rp = rs * rs, rp * rp
+    if Rs + Rp <= 0:
+        return 0.0
+    return float(abs(Rs - Rp) / (Rs + Rp))
+
+
 def linear_analyzer(theta) -> np.ndarray:
     """Transmission-axis unit vector of a linear polarizer at angle theta."""
     return np.array([np.cos(theta), np.sin(theta)], dtype=complex)
