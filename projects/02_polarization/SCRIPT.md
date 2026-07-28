@@ -43,15 +43,24 @@ in both documents, the `Makefile` and the build script.
 > statistical" would be false — what is definite in S3 is the *polarization*,
 > a pure state, not the field amplitude.
 
-> **Planned S1 visual, not yet built.** Before the clean E/B wave appears, show
-> the field as a *fuzzy* band whose relative fuzziness shrinks as the number of
-> steps climbs, resolving into the smooth sinusoid already animated. That is the
-> honest quantum picture: a mode's state is a blob in the quadrature plane, the
-> blob's size is fixed by the vacuum, and adding quanta displaces it — so the
-> *relative* uncertainty falls as 1/√n and the wave sharpens. It ties S1 to S3
-> directly, since a phasor dial arm is really the centre of that blob. Do NOT
-> draw photons as little balls flying along; that is the picture this framing
-> exists to avoid.
+> **The S1 quantum visual, built.** Before the clean E/B wave appears the field
+> is drawn as a *bundle of sampled realizations* whose relative spread shrinks as
+> the quantum number climbs, resolving into the smooth sinusoid. A mode's state
+> is a blob in the quadrature plane; the blob's size is fixed by the vacuum and
+> adding quanta displaces its centre to |α| = √n, so the relative uncertainty
+> falls as 1/√n. Each drawn curve is one draw from that blob, which is why it is
+> a bundle and not a blur: a blur reads as out-of-focus video, i.e. as a
+> rendering fault, whereas a spread of distinct sinusoids reads as an ensemble.
+> Every individual curve is sharp; only the spread is uncertain, which is also
+> the honest statement. It ties S1 to S3, since a phasor dial arm is the centre
+> of that blob. Photons are never drawn as balls flying along the beam.
+>
+> The ladder starts at n = 6, not n = 1. The drawing is normalized to constant
+> mean amplitude (physically the amplitude grows as √n at fixed vacuum noise; on
+> screen the amplitude is held and the noise shrinks, which is the same ratio),
+> and at n = 1 the widest realizations reach |z| = 2.76 against an axis range of
+> 2.0 and ran up into the pinned title. n = 6 is the lowest rung that stays
+> inside, and is still plainly a bundle.
 
 > **House style for on-screen text:** every scene opens with a Title Case
 > question and lands on a sentence case takeaway pinned to the bottom. Prose is
@@ -60,11 +69,14 @@ in both documents, the `Makefile` and the build script.
 
 ---
 
-## S1 — What Is Light?  ·  ~45 s
-**On screen:** 3D E (blue) and B (pink) wave running left to right, each curve
-labelled in its own colour; the wave then speeds up until it blurs. The wave
-shown is the field expectation of a many-quanta (coherent) state, which the
-narration establishes before the animation is read as "light is a wave".
+## S1 — What Is Light?  ·  ~49 s
+**On screen:** the field first appears as a *bundle* of sampled realizations,
+visibly fuzzy, with a live readout of the quantum number; as n climbs 6 → 25 →
+100 → 1000 → 10 000 the bundle tightens and resolves seamlessly into the smooth
+sinusoid, which is the many-quanta limit rather than a different object. Then
+3D E (blue) and B (pink) running left to right, each curve labelled in its own
+colour; the wave then speeds up until it blurs. The title is pinned from the
+first frame, since a fifteen second beat now precedes the wave.
 **Bottom:** "It is way too fast for any ordinary detector".
 
 > Light is an excitation of the electromagnetic field. Not a wave and a
@@ -419,9 +431,9 @@ Play order, which is the order in `scripts/build_series.sh`.
 
 | # | Scene | Content | Target | Actual |
 |--:|------:|---------|-------:|-------:|
-| 1 | S1 | What is light? | 45 s | 44.9 |
+| 1 | S1 | What is light? | 49 s | 48.9 |
 | 2 | S1b | Why do we measure polarization? | 26 s | 26.1 |
-| 3 | S2 | Why track E? | 55 s | 54.7 |
+| 3 | S2 | Why track E? | 55 s | 54.9 |
 | 4 | S3 | How do we model polarization? | 45 s | 44.1 |
 | 5 | S6 | What the phase controls | 32 s | 32.5 |
 | 6 | S7 | What the amplitude controls | 25 s | 24.6 |
@@ -431,9 +443,17 @@ Play order, which is the order in `scripts/build_series.sh`.
 | 10 | S5 | What matter does to polarization | 41 s | 40.9 |
 | 11 | S8 | The Poincaré sphere | 40 s | 39.5 |
 | 12 | S11 | Recap, and the next episode | 58 s | 58.2 |
-| | **Total** | | | **9 min 47 s** |
+| | **Total** | | | **9 min 51 s** |
 
-Every scene is within ~1 s of its target (S7b −0.3, S4b +0.4, S11 +0.5).
+Every scene is within ~1 s of its target (S7b −0.3, S4b +0.4, S11 +0.5,
+S1 −0.1).
+
+**S1's target was itself wrong until now.** Its 100 words are 44.4 s of
+speech, so the documented `+10%` air rule gives 48.9 s, not the 45 s the
+table carried; the scene rendered 44.9 s, i.e. 1% air, which means the
+narration was still running when the picture stopped. Adding the quantum
+opening was the occasion to fix it, not the cause: the beat is paid for out
+of a 30.5 s terminal hold on the blurred wave, now 14.3 s.
 
 **On the length.** `SERIES-PLAN.md` estimated these two scenes would bring
 Episode 1 to ~13 minutes. They bring it to ~9 min 32 s. The estimate was
