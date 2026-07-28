@@ -45,7 +45,7 @@ Brewster, not a framing device.
 
 ---
 
-## Ep 1 — What can we know about light? (~9 min 25 s)
+## Ep 1 — What can we know about light? (~9 min 32 s)
 
 *One idea: a polarization state is two phasors, and every representation is a
 way of writing that down.*
@@ -89,7 +89,7 @@ it is forced by precisely the quantity S7b left dangling. Only afterwards do
 the four readings become J and P.
 
 **On the runtime.** This plan estimated ~13 min for Episode 1; it came out at
-9:25. The estimate was optimistic, not the scenes thin: both are paced from
+9:32. The estimate was optimistic, not the scenes thin: both are paced from
 their own word counts. Adding length means adding a *question*, not holds.
 
 ---

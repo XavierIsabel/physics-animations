@@ -1,10 +1,15 @@
 """S11 — What we learned: a montage that converges on the correlation.
 
-Each earlier scene gets one iconic beat replayed as a thumbnail on a ring:
-the blurring wave (S1), the sweeping phasor (S3), the (a+b)^2 square (S4),
-the drift cloud (S5), the morphing ellipse (S6), the rotating line (S7), the
-sphere (S8) and the three coherence slices (S9). Then all eight collapse
-inward into the one object they were always about: <E_i* E_j>.
+Ten thumbnails, one per earlier scene, each replaying that scene's iconic
+beat; then all ten collapse inward into the one object they were always
+about: <E_i* E_j>.
+
+The montage runs in PLAY order, because the narration opens by promising to
+retrace the path. That ordering is load-bearing and it has already gone stale
+once: when S7b and S4b were inserted, Episode 1 was reordered so the two
+knobs (S6, S7) and the ellipse they make (S7b) run before measurement (S4,
+S4b), and this list still ran S4 and S5 ahead of S6 and S7. A recap that
+claims to retrace the path has to actually walk it.
 
 Render with (from the repo root):
 
@@ -16,7 +21,8 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     Text, Tex, MathTex, VGroup, Circle, Ellipse, Rectangle, RoundedRectangle,
-    Line, Arrow, Dot, ParametricFunction, FadeIn, FadeOut, Write, Create,
+    Line, DashedLine, Arrow, Dot, ParametricFunction, FadeIn, FadeOut,
+    Write, Create,
     Transform,
     always_redraw, ValueTracker, rate_functions,
     DEGREES, DOWN, RIGHT, UP, ORIGIN,
@@ -32,9 +38,18 @@ from shared import theme, optics
 #
 # Columns come from the shared grid so the captions, which are fitted to the
 # same columns, line up with the icons they belong to.
-N_COLS = 4
-ROW_Y = [1.55, -1.35]
+# Five columns, not four: ten thumbnails. Captions are two lines each so they
+# still fit the narrower column -- at one line the shared fit factor came out
+# at 0.77, under the composition auditor's 0.80 "shrunk to fit" threshold. With
+# them broken it is 0.91, set by "Depolarization", which is a single unbreakable
+# word and the house term (never "drift"), so it keeps its slight shrink.
+N_COLS = 5
+ROW_Y = [1.62, -1.28]
 ICON_R = 0.62             # nominal icon half-size
+# Captions clear the icon above them by this much. Two-line captions are twice
+# as tall as the old one-line ones, and at the previous 0.95 the top row's
+# caption reached into the bottom of its own icon.
+LABEL_DROP = 1.10
 
 
 def grid_pos(i):
@@ -159,14 +174,58 @@ def icon_matrix(c):
     return tiles, []
 
 
+def icon_zoo(c):
+    """S7b: the zoo collapses -- a figure-eight becomes an ellipse.
+
+    Blends the two curves pointwise instead of sweeping the frequency ratio:
+    at a non-integer ratio the curve does not close and scribbles over the
+    thumbnail, which at this size reads as a rendering fault rather than as
+    physics. Only y moves, since both curves share x = R cos t.
+    """
+    b = ValueTracker(0.0)
+    R, d = 0.60, np.radians(50.0)
+
+    def pt(t):
+        k = b.get_value()
+        y8 = -R * np.sin(2 * t)
+        ye = R * np.cos(t + d)
+        return c + np.array([R * np.cos(t), (1 - k) * y8 + k * ye, 0])
+
+    curve = always_redraw(lambda: ParametricFunction(
+        pt, t_range=[0, 2 * np.pi, 0.02], color=theme.ACCENT_1, stroke_width=3))
+    return VGroup(curve), [(b, 1.0, rate_functions.smooth)]
+
+
+def icon_stokes(c):
+    """S4b: the two readings coincide, then the quarter-wave delay splits them.
+
+    At amplitude zero the sinusoid *is* the dashed flat line, which is the
+    obstruction the scene is built on; it then swings out, which is the fourth
+    measurement arriving. One tracker replays the whole argument.
+    """
+    amp = ValueTracker(0.0)
+    W, A = 0.64, 0.44
+    flat = DashedLine(c + np.array([-W, 0, 0]), c + np.array([W, 0, 0]),
+                      color=theme.FG, stroke_width=2.5, dash_length=0.07)
+    wave = always_redraw(lambda: ParametricFunction(
+        lambda x: c + np.array(
+            [x, amp.get_value() * A * np.sin(np.pi * x / W), 0]),
+        t_range=[-W, W, 0.01], color=theme.ACCENT_1, stroke_width=3))
+    return VGroup(flat, wave), [(amp, 1.0, rate_functions.smooth)]
+
+
+# In PLAY order. See the module docstring: this list going stale after a
+# reorder is a real failure mode, not a hypothetical one.
 ICONS = [
-    (icon_wave,     "Too fast to watch"),
-    (icon_phasor,   "Two phasors"),
-    (icon_analyzer, "Project and read"),
-    (icon_cloud,    "Depolarization"),
-    (icon_ellipse,  "Phase sets shape"),
-    (icon_line,     "Amplitude sets\nangle"),
-    (icon_sphere,   "One point,\none state"),
+    (icon_wave,     "Too fast\nto watch"),      # S1
+    (icon_phasor,   "Two phasors"),             # S3
+    (icon_ellipse,  "Phase sets\nshape"),       # S6
+    (icon_line,     "Amplitude\nsets angle"),   # S7
+    (icon_zoo,      "Always an\nellipse"),      # S7b
+    (icon_analyzer, "Project\nand read"),       # S4
+    (icon_stokes,   "Four\nenergies"),          # S4b
+    (icon_cloud,    "Depolarization"),          # S5
+    (icon_sphere,   "One point,\none state"),   # S8
     (icon_matrix,   "One matrix: J"),
 ]
 
@@ -216,7 +275,7 @@ class S11Conclusion(BaseScene):
         labels = [self.caption(cap, size=theme.LABEL_SIZE) for _, cap in ICONS]
         self.fit_columns(labels, [(i % N_COLS, N_COLS) for i in range(len(ICONS))])
         for i, lab in enumerate(labels):
-            lab.set_y(grid_pos(i)[1] - 0.95)
+            lab.set_y(grid_pos(i)[1] - LABEL_DROP)
 
         built = []
         for i, (builder, caption) in enumerate(ICONS):

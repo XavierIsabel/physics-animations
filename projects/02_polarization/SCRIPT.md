@@ -327,28 +327,45 @@ inward, toward P = 0".
 
 ---
 
-## S11 — What Did We Learn?  ·  ~52 s
-**On screen:** eight thumbnails replay one beat each, then collapse inward as
-⟨Eᵢ*Eⱼ⟩ writes in. **Bottom:** "Polarization is a correlation you can
-measure". Then a final beat: a framed thumbnail quoting S5's tissue journey, under
-the heading "Next episode", landing on "What matter does to polarization".
+## S11 — What Did We Learn?  ·  ~58 s
+**On screen:** ten thumbnails on a 5x2 grid replay one beat each **in play
+order**, then collapse inward as ⟨Eᵢ*Eⱼ⟩ writes in. **Bottom:** "Polarization is
+a correlation you can measure". Then a final beat: a framed thumbnail quoting
+S5's tissue journey, under the heading "Next episode", landing on "What matter
+does to polarization".
 
-> Let us retrace the path. We began with a field too fast to ever watch. So we
-> made a choice, a basis, and asked not what the field is at an instant, but how
-> its parts correlate. Projecting and reading energy made them measurable: four
-> numbers pin it down. A definite correlation is a real, sharp polarization; and
-> when matter scrambles it, polarization becomes statistical. Phase and
-> amplitude made an ellipse; every state became a point on a sphere. And
-> underneath all of it, one object: the correlation between the two components,
-> which we can actually measure. Next time, what matter does to it.
+> Let us retrace the path. We began with a field too fast to watch. So we made
+> a choice, a basis, and asked not what the field is at an instant, but how its
+> parts correlate. Phase set the shape, amplitude set the angle, and together
+> they could only make an ellipse. Then we projected and read energy: four
+> filtered intensities pin the state down completely. A definite correlation is
+> a real, sharp polarization; and when matter scrambles it, polarization becomes
+> statistical and the point falls inward. Every state, one point on a sphere.
+> And underneath all of it, one object: the correlation between the two
+> components, which we can actually measure. Next time, what matter does to it.
 
-> **Script note, the montage was left at eight icons.** Every icon still matches
-> a scene that exists, so no callback is stale. The two new scenes are recapped
-> in the narration instead of getting thumbnails: the grid is 4 columns wide and
-> going to 5 shrinks every caption by about a quarter, which drops `LABEL_SIZE`
-> below the type scale and trips the composition auditor's "shrunk to fit"
-> check. Whether they deserve their own thumbnails is an open call; see
-> `VISUAL-PLAN.md`.
+> **Script note, the montage order is load-bearing and had gone stale.** The
+> narration opens by promising to retrace the path, so the thumbnails have to
+> run in play order. Inserting S7b and S4b reordered the episode, and the icon
+> list was still running S4 and S5 ahead of S6 and S7: the recap was walking a
+> path the episode no longer takes. Now: wave, phasors, phase, amplitude,
+> ellipse, project, four energies, depolarization, sphere, J.
+>
+> **Two icons added.** S7b's is a figure-eight that morphs into an ellipse,
+> blended pointwise between the two curves rather than by sweeping the
+> frequency ratio, because at a non-integer ratio the curve does not close and
+> scribbles over a thumbnail this small. S4b's is a dashed flat line with a
+> sinusoid that *starts exactly on top of it* and then swings out: the
+> obstruction and its resolution in one tracker.
+>
+> **Why the captions are all two lines now.** Ten icons means a 5-column grid,
+> whose columns are 2.09 units against the old 2.75. At one line the shared fit
+> factor came out at 0.77, under the composition auditor's 0.80 "shrunk to fit"
+> threshold. Broken over two lines it is 0.91, set by "Depolarization", which
+> is a single unbreakable word and the house term (never "drift"), so it keeps
+> its slight shrink. The captions also had to drop further below their icons:
+> two-line blocks are twice as tall and at the old offset the top row's caption
+> reached into the bottom of its own icon.
 
 ---
 
@@ -369,13 +386,13 @@ Play order, which is the order in `scripts/build_series.sh`.
 | 9 | **S4b** | **The Stokes parameters** | **96 s** | **96.7** |
 | 10 | S5 | What matter does to polarization | 41 s | 40.9 |
 | 11 | S8 | The Poincaré sphere | 40 s | 39.5 |
-| 12 | S11 | Recap, and the next episode | 52 s | 51.8 |
-| | **Total** | | | **9 min 25 s** |
+| 12 | S11 | Recap, and the next episode | 58 s | 58.2 |
+| | **Total** | | | **9 min 32 s** |
 
-Every scene is within ~1 s of its target (S7b −0.3, S4b +0.4).
+Every scene is within ~1 s of its target (S7b −0.3, S4b +0.4, S11 +0.5).
 
 **On the length.** `SERIES-PLAN.md` estimated these two scenes would bring
-Episode 1 to ~13 minutes. They bring it to ~9 min 25 s. The estimate was
+Episode 1 to ~13 minutes. They bring it to ~9 min 32 s. The estimate was
 optimistic rather than the scenes being thin: both are paced from their own word
 counts, and padding either to hit a runtime would break the rule that length is
 set by the subject being finished. If the episode should be longer, it needs

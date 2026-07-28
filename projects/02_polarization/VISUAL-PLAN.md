@@ -3,7 +3,7 @@
 > Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root.
 > The coherence scenes (old S9/S10) have moved to Episode 4 in
 > `projects/03_coherence/`. **Episode 1 is complete: all 12 scenes are built,
-> verified and paced (~9 min 25 s).**
+> verified and paced (~9 min 32 s).**
 
 ## Play order is not numerical order
 
@@ -213,13 +213,29 @@ being thin. Both are paced from their own word counts, and padding to hit a
 runtime would break the rule that length is set by the subject being finished.
 More length needs another *question*, not longer holds.
 
-## Open call: the S11 montage
-The recap still replays eight thumbnails, and every one matches a scene that
-exists, so nothing is stale. But S7b and S4b have no thumbnail; they are
-recapped in the narration only. Going to ten means a 5-column grid, which
-shrinks every caption by about a quarter, drops `LABEL_SIZE` below the type
-scale and trips the auditor's "shrunk to fit" check. Options if it should
-change: two rows of five with shorter captions, or drop two weaker icons.
+## S11 montage: now ten icons, in play order
+Two thumbnails added, and a real bug fixed while doing it. **The icon list was
+still in the old play order**, running S4 and S5 ahead of S6 and S7, so after
+the reorder the recap was walking a path the episode no longer takes, while its
+narration opened by promising to retrace it. Order is now wave, phasors, phase,
+amplitude, ellipse, project, four energies, depolarization, sphere, J.
+
+- **S7b's icon** is a figure-eight morphing into an ellipse, blended pointwise
+  between the two curves. Sweeping the frequency ratio instead would be more
+  literal but at a non-integer ratio the curve does not close, and a scribble
+  this small reads as a rendering fault rather than as physics.
+- **S4b's icon** is a dashed flat line with a sinusoid that starts exactly on
+  top of it and then swings out: the obstruction and its resolution, one
+  tracker, no caption needed.
+- **Captions are two lines each now.** Five columns are 2.09 units against the
+  old four columns' 2.75, and at one line the shared fit factor was 0.77, under
+  the auditor's 0.80 threshold. Two lines put it at 0.91, set by
+  "Depolarization" alone: one unbreakable word, and the house term, so it keeps
+  the slight shrink. The captions also drop further below their icons, since a
+  two-line block at the old offset reached into the bottom of its own icon.
+
+S11 grew from 51.8 s to 58.2 s, and its narration grew with it (100 to 118
+words) rather than the extra beats being padded around.
 
 ## What was wrong in the new scenes (and why the fixes are right)
 Kept for the same reason as the audit section above: each of these rendered
