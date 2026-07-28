@@ -55,12 +55,13 @@ in both documents, the `Makefile` and the build script.
 > the honest statement. It ties S1 to S3, since a phasor dial arm is the centre
 > of that blob. Photons are never drawn as balls flying along the beam.
 >
-> The ladder starts at n = 6, not n = 1. The drawing is normalized to constant
+> The count starts at n = 6, not n = 1. The drawing is normalized to constant
 > mean amplitude (physically the amplitude grows as √n at fixed vacuum noise; on
 > screen the amplitude is held and the noise shrinks, which is the same ratio),
 > and at n = 1 the widest realizations reach |z| = 2.76 against an axis range of
-> 2.0 and ran up into the pinned title. n = 6 is the lowest rung that stays
-> inside, and is still plainly a bundle.
+> 2.0 and ran up into the pinned title. n = 6 is the lowest value that stays
+> inside, and is still plainly a bundle. One tracker drives both the spread and
+> the readout, so the picture and the number cannot disagree.
 
 > **House style for on-screen text:** every scene opens with a Title Case
 > question and lands on a sentence case takeaway pinned to the bottom. Prose is
@@ -71,9 +72,10 @@ in both documents, the `Makefile` and the build script.
 
 ## S1 — What Is Light?  ·  ~49 s
 **On screen:** the field first appears as a *bundle* of sampled realizations,
-visibly fuzzy, with a live readout of the quantum number; as n climbs 6 → 25 →
-100 → 1000 → 10 000 the bundle tightens and resolves seamlessly into the smooth
-sinusoid, which is the many-quanta limit rather than a different object. Then
+visibly fuzzy, beside a single readout whose number counts up from 6 to 10 000
+on a log sweep; as it climbs the bundle tightens and resolves seamlessly into
+the smooth sinusoid, which is the many-quanta limit rather than a different
+object. Then
 3D E (blue) and B (pink) running left to right, each curve labelled in its own
 colour; the wave then speeds up until it blurs. The title is pinned from the
 first frame, since a fifteen second beat now precedes the wave.

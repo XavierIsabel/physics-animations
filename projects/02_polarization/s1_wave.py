@@ -64,12 +64,15 @@ VACUUM_SIGMA = 0.5
 #: One curve per draw from the blob. Enough to read as an ensemble, few enough
 #: that the individual sinusoids stay visible rather than merging into a wash.
 N_REALIZATIONS = 16
-#: The ladder starts at 6, not 1. The drawing is normalized to constant mean
+#: The count starts at 6, not 1. The drawing is normalized to constant mean
 #: amplitude, so the spread at n = 1 is +-50% and the widest realizations reach
 #: |z| = 2.76 against an axis range of 2.0 -- they left the axes entirely and
-#: ran up into the pinned title. n = 6 is the lowest rung whose worst-case
+#: ran up into the pinned title. n = 6 is the lowest value whose worst-case
 #: excursion (1.83) stays inside, and it is still plainly a bundle.
-QUANTA = [6, 25, 100, 1_000, 10_000]
+N_START, N_END = 6, 10_000
+#: Left edge of the readout, held fixed so the string grows rightwards as digits
+#: are added instead of re-centring itself on every tick.
+READOUT_LEFT, READOUT_Y = -1.55, -2.78
 
 #: On-screen angular rate, in rad/s. Every phase target below is derived from
 #: its own run_time through this, so re-pacing the scene cannot silently change
@@ -112,10 +115,15 @@ class S1Wave(Base3DScene):
         self.play(Create(axes), run_time=1.5)
 
         # ---- the field as a bundle of realizations ---------------------------
-        nq = ValueTracker(float(QUANTA[0]))
+        logn = ValueTracker(np.log10(N_START))
+
+        def quanta_now():
+            return int(round(10 ** logn.get_value()))
 
         def bundle():
-            rel = VACUUM_SIGMA / np.sqrt(max(nq.get_value(), 1e-9))
+            # One quantum number drives both the spread and the readout, so the
+            # picture and the number cannot disagree.
+            rel = VACUUM_SIGMA / np.sqrt(max(10 ** logn.get_value(), 1e-9))
             ph = wave.phase.get_value()
             g = VGroup()
             for xi_x, xi_p in XI:
@@ -133,36 +141,42 @@ class S1Wave(Base3DScene):
         self.add(fuzz)
         self.play(FadeIn(fuzz), run_time=1.0)
 
-        def quanta_label(n):
-            word = "quantum" if n == 1 else "quanta"
-            lab = self.annotation(f"n = {n:,} {word}".replace(",", " "),
+        # A single readout whose NUMBER climbs, not a carousel of labels
+        # cross-fading past one another. n is swept on a log scale so it moves
+        # at a steady visual rate through four orders of magnitude.
+        #
+        # always_redraw cannot be used here: it rebuilds the glyphs through
+        # become(), and a 3-D camera decides what is screen-space by looking up
+        # each mobject in a set populated at the time it was fixed, so the fresh
+        # glyphs would be projected as world geometry. Re-registering inside the
+        # updater is what keeps the label flat against the frame.
+        def quanta_text():
+            lab = self.annotation(f"n = {quanta_now():,} quanta".replace(",", " "),
                                   color=theme.HIGHLIGHT)
-            lab.move_to([0.0, -2.78, 0])
-            self.add_fixed_in_frame_mobjects(lab)
-            self.remove(lab)
-            return lab
+            return lab.move_to([READOUT_LEFT + lab.width / 2, READOUT_Y, 0])
 
-        readout = quanta_label(QUANTA[0])
+        readout = quanta_text()
+        self.add_fixed_in_frame_mobjects(readout)
+        self.remove(readout)
         self.play(FadeIn(readout), run_time=0.7)
+
+        def tick(mob):
+            mob.become(quanta_text())
+            self.add_fixed_in_frame_mobjects(mob)
+
+        readout.add_updater(tick)
         self.wait(1.9)
 
-        # Each step both fills the mode further and lets the wave travel, so the
-        # picture is never a static fuzz. The phase target is derived from the
-        # run_time, so the travel rate is the same here as in the clean beat.
-        step = 2.8
-        for n in QUANTA[1:]:
-            nxt = quanta_label(n)
-            # Offset cross-fade, not a fade in place: both labels sit at the
-            # same point, and dissolving one through the other reads as
-            # doubled text rather than as a value changing.
-            self.play(nq.animate.set_value(float(n)),
-                      wave.phase.animate.set_value(
-                          wave.phase.get_value() + OMEGA * step),
-                      FadeOut(readout, shift=UP * 0.22),
-                      FadeIn(nxt, shift=UP * 0.22),
-                      run_time=step, rate_func=rate_functions.linear)
-            readout = nxt
+        # The mode fills and the wave travels together, so the picture is never
+        # a static fuzz. The phase target is derived from the run_time, so the
+        # travel rate is the same here as in the clean beat.
+        climb = 11.2
+        self.play(logn.animate.set_value(np.log10(N_END)),
+                  wave.phase.animate.set_value(
+                      wave.phase.get_value() + OMEGA * climb),
+                  run_time=climb, rate_func=rate_functions.linear)
         self.wait(1.4)
+        readout.clear_updaters()
 
         # ---- and the classical wave IS that, at large n ----------------------
         # A straight swap, not a transition: at n = 10 000 the bundle and the
@@ -170,8 +184,25 @@ class S1Wave(Base3DScene):
         # always_redraw mobject overrides FadeOut, hence clear_updaters first.
         fuzz.clear_updaters()
         self.add(wave.e_curve)
+        wave.e_curve.update()
         self.play(FadeOut(fuzz), FadeOut(readout), run_time=0.9)
-        self.play(Create(wave.b_curve), run_time=1.5)
+
+        # B is drawn as a STATIC snapshot at the current phase, then handed off
+        # to the live curve. Create() on an always_redraw mobject fights its own
+        # updater: the animation reveals the geometry the curve was CONSTRUCTED
+        # with, at phase 0, while the updater snaps it to the phase the wave has
+        # actually reached, so B was drawn and then visibly flipped. The
+        # snapshot goes through the wave's own field_point, so there is still
+        # one source of truth for the shape.
+        ph = wave.phase.get_value()
+        b_entrance = ParametricFunction(
+            lambda s: wave.field_point(s, ph, "B"),
+            t_range=[SPAN[0], SPAN[1], 0.1],
+            color=wave.b_color, stroke_width=4)
+        self.play(Create(b_entrance), run_time=1.5)
+        self.remove(b_entrance)
+        self.add(wave.b_curve)
+        wave.b_curve.update()
 
         # Name the two curves, colour-matched to them (blue E / pink B is the
         # code used across the whole series, so colour carries the association)
