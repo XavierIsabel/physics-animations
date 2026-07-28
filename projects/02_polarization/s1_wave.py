@@ -50,7 +50,10 @@ class S1Wave(Base3DScene):
         self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.81)
 
         title = self.pin_title("What Is Light?")
-        bottom = self.conclusion("It is way too fast to measure directly")
+        # "too fast to measure directly" overclaimed: attosecond and petahertz
+        # field sampling do measure sub-cycle waveforms. The limit that
+        # actually drives this series is ordinary detection.
+        bottom = self.conclusion("It is way too fast for any ordinary detector")
         self.add_fixed_in_frame_mobjects(title, bottom)
         self.remove(title, bottom)
         self.play(FadeIn(title))

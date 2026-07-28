@@ -52,8 +52,10 @@ in both documents, the `Makefile` and the build script.
 
 ## S1 — What Is Light?  ·  ~30 s
 **On screen:** 3D E (blue) and B (pink) wave running left to right, each curve
-labelled in its own colour; the wave then speeds up until it blurs.
-**Bottom:** "It is way too fast to measure directly".
+labelled in its own colour; the wave then speeds up until it blurs. The wave
+shown is the field expectation of a many-quanta (coherent) state, which the
+narration establishes before the animation is read as "light is a wave".
+**Bottom:** "It is way too fast for any ordinary detector".
 
 > Light is an excitation of the electromagnetic field. Not a wave and a
 > particle: one field, whose quanta we call photons. Point a laser at
