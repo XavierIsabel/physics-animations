@@ -2,26 +2,27 @@
 
 > Strand III of *Reading Matter with Light*; the series plan is `SERIES-PLAN.md`
 > at the repo root, the story and narration are in `SCRIPT.md` beside this file.
-> **Status: scripted, in build.**
+> **Status: COMPLETE. All 14 scenes built, audited, frame-checked and paced
+> (13 min 59 s).**
 
 ## Status
 
 | # | Scene | Visual | Status |
 |--:|------:|--------|--------|
-| 1 | S1 lumps | three glasses under UV; dim the lamp until the glow resolves into flashes | to build |
-| 2 | S2 electron | one electron against an amplifier's hiss, drawn to the same scale | to build |
-| 3 | S3 options | one diagram growing exactly three branches, one per glass | to build |
-| 4 | S4 multiply | photocathode into vacuum, dynode cascade, the same hiss now dwarfed | to build |
-| 5 | S5 cost | five identical photons, five different totals; wide pulse-height histogram | to build |
-| 6 | S6 accumulate | buckets filling; the read toll paid once instead of continuously | to build |
-| 7 | S7 dark | lid on, buckets still fill; read vs dark contributions crossing | to build |
-| 8 | S8 photodiode | bare junction; QE bars; then one photon, and only the tube answers | to build |
+| 1 | S1 lumps | three glasses under UV; dim the lamp until the glow resolves into flashes | **done** (55.3 s) |
+| 2 | S2 electron | one electron against an amplifier's hiss, drawn to the same scale | **done** (55.1 s) |
+| 3 | S3 options | one diagram growing exactly three branches, one per glass | **done** (46.1 s) |
+| 4 | S4 multiply | photocathode into vacuum, dynode cascade, the same hiss now dwarfed | **done** (57.0 s) |
+| 5 | S5 cost | five identical photons, five different totals; wide pulse-height histogram | **done** (66.1 s) |
+| 6 | S6 accumulate | buckets filling; the read toll paid once instead of continuously | **done** (50.9 s) |
+| 7 | S7 dark | lid on, buckets still fill; read vs dark contributions crossing | **done** (46.0 s) |
+| 8 | S8 photodiode | bare junction; QE bars; then one photon, and only the tube answers | **done** (63.9 s) |
 | 9 | S9 floor | steady source, scattering counts, then three detectors and one √N | **done** (66.7 s) |
-| 10 | S10 winning | log-log: flat detector floor vs rising √N, and the crossing | to build |
-| 11 | S11 gain | the crossover numbered; gain helps left of it, costs √2 right of it | to build |
-| 12 | S12 étendue | milk into all angles vs one slit; bigger lens changes nothing | to build |
-| 13 | S13 budget | riboflavin counter falling; one pot, four straws | to build |
-| 14 | S14 recap | montage collapsing onto the SNR equation, three terms lighting up | to build |
+| 10 | S10 winning | log-log: flat detector floor vs rising √N, and the crossing | **done** (60.1 s) |
+| 11 | S11 gain | the crossover numbered; gain helps left of it, costs √2 right of it | **done** (71.0 s) |
+| 12 | S12 étendue | milk into all angles vs one slit; bigger lens changes nothing | **done** (74.1 s) |
+| 13 | S13 budget | riboflavin counter falling; one pot, four straws | **done** (66.1 s) |
+| 14 | S14 recap | montage collapsing onto the SNR equation, three terms lighting up | **done** (60.9 s) |
 
 ## The visual through-line
 
@@ -185,3 +186,31 @@ the first render, and all three are general:
   is the failure mode this repo keeps re-learning.
 - **Log-log axes** in S10 and S11: label the decades, and check the √N line
   really has slope ½ on screen rather than an eyeballed diagonal.
+
+## What building the rest taught
+
+Recorded because these are general, and because the last one is a hole in the
+tooling rather than a mistake in a scene:
+
+- **The auditor compares text against text only.** Every remaining composition
+  fault was a drawing sitting on a caption: S1's lamp body and its open shutter
+  blades, S2's hiss trace spiking into the caption band, S12's acceptance wedge.
+  All rendered perfectly and all passed the audit. Frame sampling is not
+  optional, and moving geometry has to be checked at its EXTREMES, not at rest.
+- **`always_redraw` plus `become` leaves a stale submobject when the line count
+  changes.** S11's readout appeared to overlap itself because it switched
+  between two and three lines. Keeping the line count constant fixed it. Prefer
+  a fixed-shape readout over a conditional one.
+- **Scanning `self.mobjects` to clean up is fragile.** S5 tried to clear a panel
+  by removing every `Rectangle` left of x = -0.8 and left all the text labels
+  behind, which then sat on the next beat. Collect what you build into a
+  VGroup and fade that.
+- **A readout must be pinned to the physics, not to the drawing.** S12's
+  collected-light figure is computed from `collected_fraction` on the
+  sample-side geometry alone, so it *cannot* respond when the lens grows. That
+  is the scene's claim, and wiring the number to the picture would have let it
+  drift into agreeing with whatever was drawn.
+- **The exact solid angle is not the paraxial one.** Halving the working
+  distance gives 3.87x at f/4 and 3.98x at f/10. The aperture was reduced so the
+  on-screen figure agrees with the narration's "quadruples" rather than
+  quietly contradicting it.

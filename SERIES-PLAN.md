@@ -62,7 +62,7 @@ Every episode carries two names:
 | | | I·2 | **Coherence** | When does a wave remember itself? | `03_coherence` | 2 scenes built |
 | **II. The Encounter** | What does matter do to it? | II·1 | **The Mechanism** | What does matter actually do to light? | `04_matter` | ✅ 13 min 46 s |
 | | | II·2 | **Handedness** | When does matter tell left from right? | — | planned |
-| **III. The Catch** | How does light become a number? | III·1 | **Counting Photons** | How little light can you see? | `05_detectors` | in build |
+| **III. The Catch** | How does light become a number? | III·1 | **Counting Photons** | How little light can you see? | `05_detectors` | ✅ 13 min 59 s |
 | **IV. The Claim** | What may you conclude? | — | — | — | — | held |
 
 **Directories are never renumbered.** They are cross-referenced from every
@@ -228,7 +228,8 @@ number, and what does that cost?*
 one of three answers to the fact that one electron is unmeasurable — until you
 hit a floor that belongs to the light and not to any detector.*
 
-Status: **in build** (`projects/05_detectors/`). Source material:
+Status: **COMPLETE** (`projects/05_detectors/`). All 14 scenes built,
+audited, frame-checked and paced. Source material:
 `understanding-light-detectors.md` at the repo root, Parts 1, 4, 5, 7 and
 Appendix A.
 
@@ -302,11 +303,13 @@ would be planning against nothing.
   planned, 9:32 built; II·1: 18–20 planned, 13:46 built). The estimates are
   optimistic, not the content thin. Treat the figures for unbuilt episodes as
   similarly soft, and **add a question rather than a hold** if length is wanted.
-- **III·1's riskiest scene is S9**, the √N scene, the way II·1's was S1. Showing
-  that the randomness belongs to the *light* and not the instrument either reads
-  or it does not, and the whole back half of the episode rests on it. Build it
-  first. Fallback: two different detectors watching one source side by side,
-  rather than any retreat to a plotted curve with a caption.
+- **III·1 came in ON its estimate**, which is the first time in the series: 13-14
+  planned, 13 min 59 s built. That is not the plan getting better at estimating,
+  it is the first episode whose scene list was priced from a finished script
+  rather than from a chapter outline. Price future episodes the same way.
+- **III·1's riskiest scene was S9**, the √N scene, the way II·1's was S1, and
+  building it first was the right call: it needed three rounds before the claim
+  read. The fallback was never used.
 - **II·2 is the most likely to be thin.** If it will not fill 12 minutes
   honestly, fold chirality and Faraday into II·1 as its final act rather than
   padding.

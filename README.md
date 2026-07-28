@@ -13,8 +13,12 @@ manimations/
 │   ├── mobjects.py          # reusable custom mobjects (LabeledDot, Card, ...)
 │   └── scenes.py            # base Scene classes (BaseScene, title helpers)
 ├── projects/
-│   └── 01_intro_vectors/    # one folder per animation
-│       └── scene.py
+│   ├── 01_intro_vectors/    # one folder per animation
+│   │   └── scene.py
+│   ├── 02_polarization/     # "Reading Matter with Light" ep I.1
+│   ├── 03_coherence/        # ep I.2 (two scenes so far)
+│   ├── 04_matter/           # ep II.1
+│   └── 05_detectors/        # ep III.1
 ├── media/                   # rendered output (gitignored)
 ├── manim.cfg                # repo-wide render defaults
 ├── Makefile                 # render/preview/gif shortcuts

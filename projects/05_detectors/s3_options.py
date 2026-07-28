@@ -34,7 +34,7 @@ import _parts as P                                                # noqa: E402
 CARD_X = (-4.45, 0.0, 4.45)
 CARD_Y = 0.05
 CARD_W, CARD_H = 4.05, 2.35
-GLASS_Y = -2.55
+GLASS_Y = -1.95
 
 # card title, which glass it claims (index into P.GLASSES)
 ROUTES = (
@@ -62,7 +62,7 @@ class S3Options(BaseScene):
 
         self.play(FadeIn(cap), FadeIn(e_dot), FadeIn(hiss), FadeIn(ratio),
                   run_time=1.0)
-        self.wait(6.6)
+        self.wait(8.0)
 
         # ---- three branches --------------------------------------------------
         cap2 = self.caption("Three places to attack it, and no others")
@@ -78,8 +78,8 @@ class S3Options(BaseScene):
                 stroke_color=theme.MUTED, stroke_width=2,
                 fill_color=theme.MUTED, fill_opacity=0.04,
             ).move_to([x, CARD_Y, 0])
-            branch = Arrow([-0.6 + x * 0.10, prob_y - 0.42, 0],
-                           [x, CARD_Y + CARD_H / 2 + 0.06, 0],
+            branch = Arrow([0.0, prob_y - 0.52, 0],
+                           [x * 0.86, CARD_Y + CARD_H / 2 + 0.08, 0],
                            buff=0.06, color=theme.MUTED, stroke_width=2.5,
                            max_tip_length_to_length_ratio=0.10)
             label = self.annotation(name, color=theme.HIGHLIGHT)
@@ -87,7 +87,7 @@ class S3Options(BaseScene):
             art = self._route_art(i, [x, CARD_Y - 0.36, 0])
             self.play(FadeIn(branch), FadeIn(card), FadeIn(label),
                       FadeIn(art), run_time=0.8)
-            self.wait(5.4)
+            self.wait(6.2)
 
         # ---- and which one is right depends on the glass --------------------
         cap3 = self.caption("Which one is right depends on how much light you have")
@@ -99,17 +99,17 @@ class S3Options(BaseScene):
         glasses = VGroup()
         names = VGroup()
         for i, (_, gi) in enumerate(ROUTES):
-            glasses.add(P.glass(gi, [CARD_X[i], GLASS_Y, 0]).scale(0.78))
+            glasses.add(P.glass(gi, [CARD_X[i], GLASS_Y, 0]).scale(0.68))
             names.add(self.annotation(P.GLASSES[gi][0], color=theme.MUTED)
                       .scale(0.9)
-                      .move_to([CARD_X[i], GLASS_Y - 0.92, 0]))
+                      .move_to([CARD_X[i], GLASS_Y - 0.77, 0]))
         self.play(FadeIn(glasses), FadeIn(names), run_time=1.0)
-        self.wait(6.4)
+        self.wait(8.0)
 
         takeaway = self.conclusion(
             "Three escapes, and every detector ever built is one of them")
         self.play(FadeIn(takeaway), run_time=0.9)
-        self.wait(2.6)
+        self.wait(3.6)
 
     def _route_art(self, which, centre):
         """A small diagram per route, each attacking a different part of S2."""

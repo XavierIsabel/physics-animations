@@ -16,7 +16,7 @@ QDIR_m = 720p30
 QDIR_h = 1080p60
 QDIR_k = 2160p60
 
-.PHONY: render preview gif sync clean test pol-all series mat-all matter
+.PHONY: render preview gif sync clean test pol-all series mat-all matter det-all detectors
 
 sync:
 	uv sync
@@ -81,3 +81,27 @@ matter: mat-all
 # Render every scene at quality Q and stitch them into media/polarization.mp4.
 series: pol-all
 	scripts/build_series.sh $(QDIR_$(Q))
+
+# Episode III.1, "Counting Photons" (projects/05_detectors). Scene numbers are
+# play order here: the episode was written before it was built. They still must
+# never be renumbered -- they are cross-referenced from SCRIPT.md,
+# VISUAL-PLAN.md, scripts/build_detectors.sh and here.
+det-all:
+	uv run manim render projects/05_detectors/s1_lumps.py S1Lumps -q$(Q)
+	uv run manim render projects/05_detectors/s2_electron.py S2Electron -q$(Q)
+	uv run manim render projects/05_detectors/s3_options.py S3Options -q$(Q)
+	uv run manim render projects/05_detectors/s4_multiply.py S4Multiply -q$(Q)
+	uv run manim render projects/05_detectors/s5_cost.py S5Cost -q$(Q)
+	uv run manim render projects/05_detectors/s6_accumulate.py S6Accumulate -q$(Q)
+	uv run manim render projects/05_detectors/s7_dark.py S7Dark -q$(Q)
+	uv run manim render projects/05_detectors/s8_photodiode.py S8Photodiode -q$(Q)
+	uv run manim render projects/05_detectors/s9_floor.py S9Floor -q$(Q)
+	uv run manim render projects/05_detectors/s10_winning.py S10Winning -q$(Q)
+	uv run manim render projects/05_detectors/s11_gain.py S11Gain -q$(Q)
+	uv run manim render projects/05_detectors/s12_etendue.py S12Etendue -q$(Q)
+	uv run manim render projects/05_detectors/s13_budget.py S13Budget -q$(Q)
+	uv run manim render projects/05_detectors/s14_recap.py S14Recap -q$(Q)
+
+# Render every Episode III.1 scene at quality Q and stitch to media/detectors.mp4.
+detectors: det-all
+	scripts/build_detectors.sh $(QDIR_$(Q))

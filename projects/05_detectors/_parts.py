@@ -172,6 +172,64 @@ def detector_body(centre, w=1.15, h=1.80):
                             ).move_to(centre)
 
 
+# --- the noise plot (S10 and S11) -------------------------------------------
+# Built once here so S11's numbered crossover is provably the same crossing S10
+# drew. If these two scenes disagreed by even a little, the reversal S11 is
+# built on would be arguing against a different picture from the one the viewer
+# was just shown.
+NP_X0, NP_W = -4.30, 8.85          # left edge and width of the plot area
+NP_Y0, NP_H = -2.45, 4.30          # baseline and height
+NP_LOGN = (-1.0, 5.0)              # decades of detected signal, log10 electrons
+NP_LOGV = (-0.7, 2.6)              # decades of noise, log10 electrons
+
+
+def np_x(n):
+    """Screen x for `n` detected electrons (log axis)."""
+    lo, hi = NP_LOGN
+    return NP_X0 + (np.log10(np.asarray(n, float)) - lo) / (hi - lo) * NP_W
+
+
+def np_y(v):
+    """Screen y for a noise of `v` electrons (log axis)."""
+    lo, hi = NP_LOGV
+    return NP_Y0 + (np.log10(np.asarray(v, float)) - lo) / (hi - lo) * NP_H
+
+
+def _polyline(xs, ys, colour, width=3.5, opacity=1.0, dashed=False):
+    g = VGroup()
+    for x0, y0, x1, y1 in zip(xs[:-1], ys[:-1], xs[1:], ys[1:]):
+        g.add(Line([x0, y0, 0], [x1, y1, 0], color=colour, stroke_width=width,
+                   stroke_opacity=opacity))
+    return g
+
+
+def noise_axes():
+    """Axes and frame for the noise plot. Labels are the caller's job."""
+    return VGroup(
+        Line([NP_X0, NP_Y0, 0], [NP_X0 + NP_W, NP_Y0, 0],
+             color=theme.MUTED, stroke_width=2),
+        Line([NP_X0, NP_Y0, 0], [NP_X0, NP_Y0 + NP_H, 0],
+             color=theme.MUTED, stroke_width=2),
+    )
+
+
+def noise_curves(sigma_r=1.5, F=1.0):
+    """(read, shot, total) drawn on the shared axes.
+
+    read  = sigma_r, flat: the same whether one photon arrives or a million.
+    shot  = sqrt(F N), slope one half on a log-log plot.
+    total = sqrt(F N + sigma_r^2), which is what you actually measure, and
+            which hugs each of the other two in its own regime.
+    """
+    ns = np.geomspace(10.0 ** NP_LOGN[0], 10.0 ** NP_LOGN[1], 220)
+    xs = np_x(ns)
+    read = _polyline(xs, np_y(np.full_like(ns, sigma_r)), theme.NEGATIVE)
+    shot = _polyline(xs, np_y(np.sqrt(F * ns)), theme.HIGHLIGHT)
+    total = _polyline(xs, np_y(np.sqrt(F * ns + sigma_r ** 2)), theme.FG,
+                      width=4.5)
+    return read, shot, total
+
+
 # --- buckets (S6, S7) -------------------------------------------------------
 def well(centre, w=0.62, h=1.15):
     """One pixel well, drawn open at the top so "it fills" reads correctly."""

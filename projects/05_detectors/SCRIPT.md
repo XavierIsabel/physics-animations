@@ -13,7 +13,8 @@ Narration paced at ~135 words/min. Each scene lists its **target duration**, wha
 is on screen, and the word-for-word narration. Scene durations are set from the
 word counts, plus ~10% air.
 
-**Status: scripted. 14 scenes, 1720 words, 12 min 44 s of narration, target 13 min 59 s.**
+**Status: COMPLETE. All 14 scenes built, audited, frame-checked and paced.
+1,720 words, 13 min 59 s.**
 
 ## The one idea
 
