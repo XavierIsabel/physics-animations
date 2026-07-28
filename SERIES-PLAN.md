@@ -144,6 +144,30 @@ and is deliberately gapped, so nothing has to be renumbered later.
 6. **The cross-spectral density W**: let each entry connect two points —
    *built* (`s6_unified`). Wolf's η, and `J = W(r,r)`.
 7. Why it matters: speckle, imaging resolution, interferometry.
+8. **Which light may be treated as a wave at all?** Everything above is
+   *first-order* coherence. Go up one order and the classical field finally
+   fails. The test needs no formalism: *can you make this light by taking a
+   definite classical wave and letting its amplitude and phase jitter?* Laser
+   light yes (tiny jitter); thermal light yes (jitter over everything); a single
+   photon **no** — send it at a beamsplitter and it never gives two clicks,
+   while every classical field sometimes does. Only then name it: that is the
+   Glauber–Sudarshan P function, and the light is classical exactly when P is a
+   genuine probability distribution. Photon *number* is not the criterion: a
+   Fock state with 36 quanta in one mode has zero field expectation and
+   g2(0) < 1.
+
+   This is the episode's closer, not an insert; item 7 becomes penultimate.
+   It retroactively licenses the classical treatment used in I·1 and throughout
+   this episode, which is currently assumed rather than earned.
+
+   **Placement was contested, and the alternative is III·1.** That episode's
+   impossibility is "the count scatters as √N and it belongs to the light, not
+   the detector" — and √N is precisely the *coherent-state* answer, which
+   nonclassical light beats. So this material is equally the sequel to III·1's
+   own punchline. It is parked here because g2 is second-order *coherence* and
+   this is the coherence episode, and because III·1 is already complete. If
+   III·1 is ever reopened, the √N floor should at least gain a sentence saying
+   whose floor it is.
 
 This episode goes late because `W` generalizes `J`, so `J` must be solid first,
 and because "it was all one thing" is a stronger ending than a middle chapter.

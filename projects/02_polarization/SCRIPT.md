@@ -23,10 +23,30 @@ in both documents, the `Makefile` and the build script.
 > always be quoted together.
 
 > **The quantum point of view.** This episode never says "light is a wave and
-> a particle". There is one electromagnetic field; its quanta are photons; and
-> a laser or a lamp puts so many quanta into one mode that the field behaves
-> classically. That regime is where the whole episode works, and it is stated
-> in S1 rather than assumed.
+> a particle". There is one electromagnetic field and its quanta are photons.
+> Laser light and thermal light (a lamp, the sun) can both be written as a
+> definite classical wave with its amplitude and phase jittering, so for them
+> the classical field is exact rather than approximate. That is the light this
+> episode works with, and it is stated in S1 rather than assumed.
+>
+> **Photon number is NOT the criterion, and an earlier cut of S1 said it was.**
+> It claimed that piling many quanta into one mode makes the field classical.
+> That is false: a Fock state with 36 quanta in a single mode has a field
+> expectation of exactly zero and g2(0) = 0.97, below the classical bound of 1,
+> so no classical field reproduces it however you jitter it. Classicality is a
+> property of the STATE, not of the count.
+>
+> Two facts were being welded into one, and they are separate:
+>
+> 1. **whether a classical field description exists at all** — the state must be
+>    a genuine mixture of coherent states. Laser and thermal light qualify;
+>    single photons and squeezed light do not;
+> 2. **whether that classical field is sharp or noisy** — this is the large-n
+>    effect, relative uncertainty falling as 1/√n.
+>
+> **S1's opening visual shows (2), not (1).** The bundle tightening as n climbs
+> is about sharpness. It is not an argument that the light is classical, and
+> the narration must not be read as making one.
 >
 > This costs nothing, because **polarization is the part of light that
 > quantisation does not change**: a single photon's polarization is the same
@@ -83,9 +103,9 @@ first frame, since a fifteen second beat now precedes the wave.
 
 > Light is an excitation of the electromagnetic field. Not a wave and a
 > particle: one field. Add energy to it and it goes up in steps, and one step
-> is what we call a photon. In a laser beam so many steps pile into a single
-> mode that the field behaves exactly like a classical wave, and that is the
-> regime we work in. It oscillates ten to the fourteen times a second, far
+> is what we call a photon. A laser or a lamp fills a mode so that the field
+> really is a classical wave. Not every state does, and a later episode shows
+> where it stops. It oscillates ten to the fourteen times a second, far
 > faster than any ordinary detector can follow. So we never watch the field
 > itself. Everything we know about light, we infer from what survives that
 > blur.
