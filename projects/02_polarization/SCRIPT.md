@@ -22,6 +22,27 @@ in both documents, the `Makefile` and the build script.
 > fixes the sign of S3 and the quarter-wave plate as `diag(1, -i)`; the two must
 > always be quoted together.
 
+> **The quantum point of view.** This episode never says "light is a wave and
+> a particle". There is one electromagnetic field; its quanta are photons; and
+> a laser or a lamp puts so many quanta into one mode that the field behaves
+> classically. That regime is where the whole episode works, and it is stated
+> in S1 rather than assumed.
+>
+> This costs nothing, because **polarization is the part of light that
+> quantisation does not change**: a single photon's polarization is the same
+> two complex numbers as the classical field's, the Jones vector *is* a qubit
+> state, and the Poincaré sphere *is* the Bloch sphere — pure states on the
+> surface, mixed states inside. So the classical description here is exact for
+> polarization, not an approximation. What quantisation changes is *how much
+> light there is* (photon statistics), not *what polarization is*.
+>
+> Two consequences the narration respects: a detector does not square the
+> field, it **absorbs quanta** (the rate involves the normally-ordered
+> correlation, which is why vacuum fluctuations do not make detectors click);
+> and no state of light has a noiseless field, so "nothing here is
+> statistical" would be false — what is definite in S3 is the *polarization*,
+> a pure state, not the field amplitude.
+
 > **House style for on-screen text:** every scene opens with a Title Case
 > question and lands on a sentence case takeaway pinned to the bottom. Prose is
 > sans, mathematics is the only serif. No dashes. Titles are questions because
@@ -34,11 +55,13 @@ in both documents, the `Makefile` and the build script.
 labelled in its own colour; the wave then speeds up until it blurs.
 **Bottom:** "It is way too fast to measure directly".
 
-> Light is an electromagnetic wave: an electric field and a magnetic field,
-> marching together through space. But it oscillates fantastically fast, around
-> ten to the fourteen times a second. No detector on Earth can follow the field
-> as it wiggles. So we can never simply watch it. Everything we know about
-> light, we infer from what survives that blur.
+> Light is an excitation of the electromagnetic field. Not a wave and a
+> particle: one field, whose quanta we call photons. Point a laser at
+> something and so many quanta share a single mode that the field behaves
+> exactly like a classical wave, and that is where we will work. It oscillates
+> around ten to the fourteen times a second, far faster than any ordinary
+> detector can follow. So we never watch the field itself. Everything we know
+> about light, we infer from what survives that blur.
 
 ---
 
@@ -94,8 +117,10 @@ on one row and held for the whole scene.
 > we pick two perpendicular axes, x and y, and describe the field by two
 > phasors, one for each. Each phasor carries an amplitude and a phase. Turn them
 > both, and their projections drive the field vector around. A definite
-> relationship between the two phasors is a definite, real state of
-> polarization. Nothing here is statistical. It is only too fast to watch.
+> relationship between the two phasors is a definite state of polarization.
+> And this is not a classical approximation: a single photon's polarization is
+> the same two numbers. Quantising light changes how much of it there is, not
+> what polarization is.
 
 ---
 

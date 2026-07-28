@@ -68,6 +68,36 @@ the first). So the single-point collapse is `J_ij = W_ji(r,r)`, **not**
 the opposite sign. The code was right and the citation was wrong. Flipping one
 without the other silently swaps the handedness of the Poincaré poles.
 
+## The quantum point of view (series-wide stance)
+
+Never present light as "a wave and a particle". There is one electromagnetic
+field; photons are its quanta; a laser or lamp puts enormous numbers of quanta
+into one mode, and *that* is why the classical wave description works. Say this
+once, early, then work in that regime deliberately.
+
+This is cheap to do honestly, because **polarization is the part of light that
+quantisation does not change**. The Jones vector *is* a qubit state, and the
+Poincaré sphere *is* the Bloch sphere: pure states on the surface, mixed states
+inside, and depolarization is exactly decoherence of that qubit. So the
+classical treatment of polarization is exact, not approximate. What quantisation
+changes is photon statistics, i.e. *how much* light there is.
+
+Two things a QED-consistent telling must not say:
+
+- **"The detector squares the field."** Photodetection is absorption of quanta;
+  the rate involves the *normally ordered* field correlation, which is precisely
+  why vacuum fluctuations do not make detectors click. "Absorbs quanta at a rate
+  set by the square of the field" is both true and no harder to say.
+- **"Nothing here is statistical."** No state of light has a noiseless field;
+  even a coherent state carries vacuum fluctuations in its quadratures. What is
+  definite about a polarized beam is its *polarization* (a pure state, a point
+  on the sphere's surface), not its field amplitude.
+
+Separately, and not a QED point: avoid claiming the optical field can *never* be
+sampled directly. Attosecond and petahertz field-sampling techniques do measure
+sub-cycle field waveforms. "Far faster than any ordinary detector can follow" is
+the honest phrasing.
+
 ## Nuance worth keeping
 
 Do not flatten these into a slogan; the honest version is more interesting.
