@@ -37,6 +37,43 @@ def jones_to_coherence(jones, ensemble=None) -> np.ndarray:
     return np.outer(v, v.conj())
 
 
+def linear_analyzer(theta) -> np.ndarray:
+    """Transmission-axis unit vector of a linear polarizer at angle theta."""
+    return np.array([np.cos(theta), np.sin(theta)], dtype=complex)
+
+
+def quarter_wave_plate(fast_axis=0.0) -> np.ndarray:
+    """Jones matrix of a quarter-wave plate, in the **e^{+i omega t}** convention.
+
+    With e^{+i omega t} the propagation factor is e^{-ikz}, so the SLOW axis
+    (larger n, larger k) picks up e^{-i pi/2} = -i relative to the fast axis:
+    diag(1, -i) in the fast-axis frame, rotated into the lab frame.
+
+    Writing diag(1, +i) here instead is the e^{-i omega t} convention, and it
+    silently flips the sign of S3. It is a nasty slip because the two matrices
+    agree on every state with S3 = 0 -- H, V, +45, -45 -- which are exactly the
+    states a quick check reaches for. That mistake was made while building S4b
+    and caught only by the round-trip test in tests/test_stokes.py.
+    """
+    a = float(fast_axis)
+    R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    return R @ np.diag([1.0, -1.0j]) @ R.T
+
+
+def transmitted_intensity(J, analyzer_angle=0.0, element=None) -> float:
+    """Energy a detector reads behind (optional `element`, then) a polarizer.
+
+    The beam passes through the Jones matrix `element` (identity if None) and
+    then a linear polarizer whose axis is at `analyzer_angle`. For u the
+    analyzer axis and M the element, the reading is u* M J M* u, which is
+    w* J w with w = M^dagger u -- the form used here, so only one matrix
+    product is needed.
+    """
+    u = linear_analyzer(analyzer_angle)
+    w = u if element is None else np.asarray(element, dtype=complex).conj().T @ u
+    return float(np.real(w.conj() @ np.asarray(J, dtype=complex) @ w))
+
+
 def coherence_to_stokes(J) -> np.ndarray:
     J = np.asarray(J, dtype=complex)
     S0 = (J[0, 0] + J[1, 1]).real
