@@ -9,7 +9,7 @@ Narration paced at ~135 words/min. Each scene lists its **target duration**, wha
 is on screen, and the word-for-word narration. Scene durations are set from the
 word counts, plus ~10% air.
 
-**Status: script only. No scene is built yet.**
+**Status: all 14 scenes built, verified and paced. 13 min 46 s.**
 
 ## The one idea
 
@@ -262,7 +262,7 @@ the reflected beam shows it extinguishing completely at one setting.
 
 ---
 
-## S8 — Why Do Some Materials Reshape the Ellipse Instead of Filtering It?  ·  ~61 s
+## S8 — Why Reshape the Ellipse Instead of Filtering It?  ·  ~61 s
 **On screen:** back to S3's anisotropic charge, but now the two axes are driven
 side by side and their *responses* are plotted against time: same amplitude,
 different lag. Then the two components recombine and the outgoing ellipse is
@@ -326,7 +326,7 @@ and it is **perpendicular** to the wires, with the wrong guess struck out.
 
 ---
 
-## S10 — Why Does Light Lose Its Polarization in Milk but Not in Glass?  ·  ~63 s
+## S10 — Why Does Light Depolarize in Milk but Not Glass?  ·  ~63 s
 **On screen:** two slabs side by side, same charges, same driving. Left (glass):
 every scatterer in the same geometry, dipoles aligned, wavelets in step, one
 sharp ellipse out, P = 1.00. Right (milk): a handful of photon paths, each
@@ -447,7 +447,7 @@ write in, acting on the four measured energies from Ep 1's S4b.
 ---
 
 ## S14 — What Did We Learn?  ·  ~52 s
-**On screen:** a montage in play order, one beat per scene, collapsing inward
+**On screen:** a montage in play order, **eight** thumbnails collapsing inward
 onto a single icon: a charge being driven, radiating. **Bottom:** "One
 mechanism: driven charges radiate". Then a next-episode teaser keeping the house
 structure, quoting a beat the viewer has seen: a helix, and a polarization plane
@@ -464,32 +464,41 @@ left from right".
 > a Jones matrix and a Mueller matrix. Next time, a harder question. How can
 > matter tell left from right?
 
-> **Script note.** The montage order must match play order and be re-checked if
-> scenes are ever reordered: Episode 1's recap silently went stale that way. The
-> teaser icon must quote a beat from *this* episode or a plainly readable
-> preview of the next, never a beat that was cut.
+> **Script note, eight thumbnails and not fourteen.** Five columns would drop
+> the shared caption fit factor under the composition auditor's 0.80 "shrunk to
+> fit" threshold, which is the same wall Episode 1's recap hit. A recap does not
+> have to be exhaustive to retrace the path, and the eight chosen are the beats
+> the narration actually names; S5 folds into S4's null, S6 into S7's angle, and
+> S11 into S10's ensemble.
+>
+> The montage order must match play order and be re-checked if scenes are ever
+> reordered: Episode 1's recap silently went stale exactly that way, and the
+> module docstring now says so. The teaser quotes the next episode's subject
+> directly, never a beat that was cut.
 
 ---
 
 ## Timing summary
 
-| # | Scene | Question | Target |
-|--:|------:|----------|-------:|
-| 1 | S1 | Why does light slow down in glass? | 64 s |
-| 2 | S2 | So where does the reflection come from? | 43 s |
-| 3 | S3 | If matter only wiggles charges, why does polarization change? | 63 s |
-| 4 | S4 | Which way does a wiggling charge not radiate? | 55 s |
-| 5 | S5 | Why does the sky come out polarized? | 53 s |
-| 6 | S6 | Why does a reflection prefer one polarization? | 60 s |
-| 7 | S7 | Is there an angle where the null is exact? | 56 s |
-| 8 | S8 | Why reshape the ellipse instead of filtering it? | 61 s |
-| 9 | S9 | Why does a polarizer absorb the other half? | 66 s |
-| 10 | S10 | Why milk and not glass? | 63 s |
-| 11 | S11 | So is depolarized light damaged? | 54 s |
-| 12 | S12 | Can one matrix hold all of this? | 61 s |
-| 13 | S13 | Why isn't one matrix enough? | 76 s |
-| 14 | S14 | What did we learn? | 52 s |
-| | **Total** | | **13 min 47 s** |
+| # | Scene | Question | Target | Actual |
+|--:|------:|----------|-------:|-------:|
+| 1 | S1 | Why does light slow down in glass? | 64 s | 63.5 |
+| 2 | S2 | So where does the reflection come from? | 43 s | 43.3 |
+| 3 | S3 | If matter only wiggles charges, why does polarization change? | 63 s | 62.5 |
+| 4 | S4 | Which way does a wiggling charge not radiate? | 55 s | 55.0 |
+| 5 | S5 | Why does the sky come out polarized? | 53 s | 53.0 |
+| 6 | S6 | Why does a reflection prefer one polarization? | 60 s | 59.9 |
+| 7 | S7 | Is there an angle where the null is exact? | 56 s | 56.0 |
+| 8 | S8 | Why reshape the ellipse instead of filtering it? | 61 s | 61.1 |
+| 9 | S9 | Why does a polarizer absorb the other half? | 66 s | 66.0 |
+| 10 | S10 | Why milk and not glass? | 63 s | 63.0 |
+| 11 | S11 | So is depolarized light damaged? | 54 s | 54.0 |
+| 12 | S12 | Can one matrix hold all of this? | 61 s | 61.0 |
+| 13 | S13 | Why isn't one matrix enough? | 76 s | 76.0 |
+| 14 | S14 | What did we learn? | 52 s | 52.0 |
+| | **Total** | | | **13 min 46 s** |
+
+Every scene is within ~1 s of its target (worst: S1 at -0.5 s).
 
 **On the length.** `SERIES-PLAN.md` estimated 18 to 20 minutes. Two scenes were
 added during scripting because the chain had real gaps, not to reach a number:

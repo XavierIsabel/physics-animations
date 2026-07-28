@@ -16,7 +16,7 @@ QDIR_m = 720p30
 QDIR_h = 1080p60
 QDIR_k = 2160p60
 
-.PHONY: render preview gif sync clean test pol-all series
+.PHONY: render preview gif sync clean test pol-all series mat-all matter
 
 sync:
 	uv sync
@@ -55,6 +55,28 @@ pol-all:
 	uv run manim render projects/02_polarization/s5_drift.py S5Drift -q$(Q)
 	uv run manim render projects/02_polarization/s8_poincare.py S8Poincare -q$(Q)
 	uv run manim render projects/02_polarization/s11_conclusion.py S11Conclusion -q$(Q)
+
+# Episode 2 (projects/04_matter). Scenes are numbered in play order here, since
+# the episode was built after its script rather than incrementally.
+mat-all:
+	uv run manim render projects/04_matter/s1_slow.py S1Slow -q$(Q)
+	uv run manim render projects/04_matter/s2_reflection.py S2Reflection -q$(Q)
+	uv run manim render projects/04_matter/s3_anisotropy.py S3Anisotropy -q$(Q)
+	uv run manim render projects/04_matter/s4_null.py S4Null -q$(Q)
+	uv run manim render projects/04_matter/s5_sky.py S5Sky -q$(Q)
+	uv run manim render projects/04_matter/s6_prefers.py S6Prefers -q$(Q)
+	uv run manim render projects/04_matter/s7_brewster.py S7Brewster -q$(Q)
+	uv run manim render projects/04_matter/s8_waveplate.py S8Waveplate -q$(Q)
+	uv run manim render projects/04_matter/s9_polarizer.py S9Polarizer -q$(Q)
+	uv run manim render projects/04_matter/s10_milk.py S10Milk -q$(Q)
+	uv run manim render projects/04_matter/s11_damaged.py S11Damaged -q$(Q)
+	uv run manim render projects/04_matter/s12_jones.py S12Jones -q$(Q)
+	uv run manim render projects/04_matter/s13_mueller.py S13Mueller -q$(Q)
+	uv run manim render projects/04_matter/s14_recap.py S14Recap -q$(Q)
+
+# Render every Episode 2 scene at quality Q and stitch to media/matter.mp4.
+matter: mat-all
+	scripts/build_matter.sh $(QDIR_$(Q))
 
 # Render every scene at quality Q and stitch them into media/polarization.mp4.
 series: pol-all

@@ -2,7 +2,7 @@
 
 > Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root,
 > the story and narration are in `SCRIPT.md` beside this file.
-> **Status: S1 to S11 built and verified. Scenes 12 to 14 to build.**
+> **Status: COMPLETE. All 14 scenes built, verified and paced (13 min 46 s).**
 
 ## Status
 
@@ -19,9 +19,9 @@
 | 9 | S9 polarizer | picket fence shown then demolished; wire grid | **done** |
 | 10 | S10 milk | two slabs: one geometry vs an ensemble | **done** |
 | 11 | S11 damaged? | fan of sharp ellipses; only the average goes soft | **done** |
-| 12 | S12 Jones | Ep 1's sphere: rigid rotation, then a slide | to build |
-| 13 | S13 Mueller | surface stays a surface; then the ball contracts | to build |
-| 14 | S14 recap | montage in play order → one driven charge | to build |
+| 12 | S12 Jones | Ep 1's sphere: rigid rotation, then a slide | **done** |
+| 13 | S13 Mueller | surface stays a surface; then the ball contracts | **done** |
+| 14 | S14 recap | montage in play order → one driven charge | **done** |
 
 ## The visual through-line
 
@@ -110,6 +110,36 @@ Checked numerically while scripting; see the script notes for context.
   not. Fallback named in the plan: keep the mechanism qualitative and lean on
   the sphere geometry later, but do *not* retreat to a formalism-first telling.
   Build S1 first, before committing to the rest.
-- **Runtime.** 14 scenes come to ~13:45 against the plan's 18 to 20 minutes.
-  Three candidate extra questions are listed at the end of `SCRIPT.md`, ranked;
-  the recommendation is to build the 14 first and decide afterwards.
+- **Runtime.** The 14 scenes came out at 13:46 against the plan's 18 to 20
+  minutes, within a second of the scripted 13:47. Three candidate extra
+  questions are ranked at the end of `SCRIPT.md` if the episode wants length:
+  total internal reflection making circular light, why a metal mirror barely
+  polarizes, and dispersion. The first two fit the through-line.
+
+## What went wrong while building, and why the fixes are right
+
+Kept for the same reason as Episode 1's audit section: every one of these
+rendered perfectly and was caught only by looking at frames.
+
+- **S2's backward wavelets never appeared.** The front tracker was left static
+  and the arcs' radii are front-relative, so every one was culled. The real
+  error was conceptual: `radius = front - source` only means anything DURING a
+  sweep, and I had written a steady state. Rebuilt as the switch-on transient,
+  which also makes the reflected beam's leading edge fall out correctly.
+- **S1's wavelets were unreadable at ±40°.** An arc that narrow is nearly
+  straight, so the family read as vertical dashes hugging the front line. ±60°
+  curves visibly. Radiating three chosen charges also left the screen empty for
+  most of the sweep; every charge radiates now, so a whole column shares a
+  radius and their common tangent is the front.
+- **Coincident curves read as one curve.** Hit twice: S8's fast and slow
+  responses at zero delay, exactly as Ep 1's S4b hit it. Dashed overlay plus an
+  explicit `z_index` both times.
+- **Panel headings collide with the caption band.** Hit in S5, S10 and S11.
+  S11 now carries the clearance as a named constant.
+- **Things that are not text are invisible to the auditor.** S1's slab band,
+  S4's orbiting observer marker, S6's reflected ray and S12's S3 axis label all
+  ran into captions without being flagged. Arrows, dots and rays are not `Text`.
+- **Clearing the auditor is not the same as clearing the eye.** S5's drive
+  labels were flagged, moved, and then sat just far enough apart to pass while
+  still plainly colliding. S7's readout and disc caption overlapped by 0.02
+  units, under the threshold and clearly touching.

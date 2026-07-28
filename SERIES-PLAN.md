@@ -94,12 +94,13 @@ their own word counts. Adding length means adding a *question*, not holds.
 
 ---
 
-## Ep 2 — What does matter actually do to light? (~13 min 45 s)
+## Ep 2 — What does matter actually do to light? (13 min 46 s)
 
 *One idea: there is only one mechanism — charges get driven, and driven charges
 radiate. Everything else follows.*
 
-Status: **script written** (`projects/04_matter/SCRIPT.md`), nothing built.
+Status: **COMPLETE** (`projects/04_matter/`). All 14 scenes built, audited,
+frame-checked and paced.
 Directory numbers are creation order, not episode order.
 
 The chain below is the scripted one. It is the eight questions this plan
