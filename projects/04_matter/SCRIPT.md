@@ -116,7 +116,7 @@ reflected beam. Nothing is ever drawn turning round at the surface.
 
 ---
 
-## S3 — If Matter Only Makes Charges Wiggle, Why Does the Polarization Change?  ·  ~63 s
+## S3 — If Matter Only Wiggles Charges, Why Does Polarization Change?  ·  ~63 s
 **On screen:** one charge in an anisotropic binding, drawn as an elliptical
 potential well (soft axis long, stiff axis short). An E arrow pushes at 45°; the
 displacement arrow does **not** follow it, but swings toward the soft axis, with
@@ -477,7 +477,7 @@ left from right".
 |--:|------:|----------|-------:|
 | 1 | S1 | Why does light slow down in glass? | 64 s |
 | 2 | S2 | So where does the reflection come from? | 43 s |
-| 3 | S3 | Why does the polarization change at all? | 63 s |
+| 3 | S3 | If matter only wiggles charges, why does polarization change? | 63 s |
 | 4 | S4 | Which way does a wiggling charge not radiate? | 55 s |
 | 5 | S5 | Why does the sky come out polarized? | 53 s |
 | 6 | S6 | Why does a reflection prefer one polarization? | 60 s |
