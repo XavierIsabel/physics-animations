@@ -194,6 +194,12 @@ ellipse, plus a sense of rotation".
 > screen, because it flips with the observer convention; the animation shows the
 > sense instead. Pinned by `tests/test_ellipse.py`.
 
+> **Script note, quantum stance.** The ellipse drawn here is the *field
+> expectation* of a many-quanta coherent state. A single photon has the same
+> polarization — the same two complex numbers, the same point on the sphere —
+> but no field trajectory to trace. The shape is the classical limit; the state
+> it encodes is exact. See the stance note at the top of this file.
+
 ---
 
 ## S4 — How Do We Measure Polarization?  ·  ~60 s
@@ -205,9 +211,9 @@ the correlation".
 Beat 2: project onto `û_θ` → `I(θ) = Iₓcos²θ + I_ysin²θ + 2cosθsinθ Re⟨EₓE_y*⟩`,
 cross term boxed. **Bottom:** "The invisible field becomes measurable numbers".
 
-> If we cannot measure the field, how do we pin any of this down? With energy. A
-> detector integrates: it averages the square of the field over a time
-> enormously long compared with one optical cycle. So write E as its two
+> How do we pin any of this down? With energy. A detector never follows the
+> field: it absorbs quanta, at a rate set by the field squared, averaged over a
+> time enormously long compared with one optical cycle. So write E as its two
 > components and square it. And here is the problem. Because x and y are
 > perpendicular, everything cancels but the two intensities. The total energy is
 > blind to the relationship between the components; it is the same whatever
