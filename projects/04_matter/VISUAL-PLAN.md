@@ -2,7 +2,7 @@
 
 > Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root,
 > the story and narration are in `SCRIPT.md` beside this file.
-> **Status: S1 to S7 built and verified. Scenes 8 to 14 to build.**
+> **Status: S1 to S11 built and verified. Scenes 12 to 14 to build.**
 
 ## Status
 
@@ -15,10 +15,10 @@
 | 5 | S5 sky | sun, molecule, observer at 90°, one axis aimed at you | **done** |
 | 6 | S6 prefers | interface, two dipole families, DOP climbing | **done** |
 | 7 | S7 Brewster | right-angle marker; dipole arrow meets reflected ray | **done** |
-| 8 | S8 wave plate | two responses, same size different lag; ellipse morphs | to build |
-| 9 | S9 polarizer | picket fence shown then demolished; wire grid | to build |
-| 10 | S10 milk | two slabs: one geometry vs an ensemble | to build |
-| 11 | S11 damaged? | fan of sharp ellipses; only the average goes soft | to build |
+| 8 | S8 wave plate | two responses, same size different lag; ellipse morphs | **done** |
+| 9 | S9 polarizer | picket fence shown then demolished; wire grid | **done** |
+| 10 | S10 milk | two slabs: one geometry vs an ensemble | **done** |
+| 11 | S11 damaged? | fan of sharp ellipses; only the average goes soft | **done** |
 | 12 | S12 Jones | Ep 1's sphere: rigid rotation, then a slide | to build |
 | 13 | S13 Mueller | surface stays a surface; then the ball contracts | to build |
 | 14 | S14 recap | montage in play order → one driven charge | to build |
