@@ -2,13 +2,13 @@
 
 > Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root,
 > the story and narration are in `SCRIPT.md` beside this file.
-> **Status: script written, nothing built.**
+> **Status: S1 built and verified. Scenes 2 to 14 to build.**
 
 ## Status
 
 | # | Scene | Visual | Status |
 |--:|------:|--------|--------|
-| 1 | S1 slow | lattice of charges, wavelets at c, running sum lags | to build |
+| 1 | S1 slow | lattice of charges, wavelets at c, running sum lags | **done** |
 | 2 | S2 reflection | same charges, backward family sums | to build |
 | 3 | S3 anisotropy | charge in an elliptical well; response ≠ push | to build |
 | 4 | S4 null | `sin²Θ` lobes, orbiting observer, brightness → 0 | to build |
