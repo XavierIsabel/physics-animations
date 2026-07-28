@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stitch the polarization scenes (in order) into one media/polarization.mp4.
+# Stitch Episode 1 (projects/02_polarization) scenes (in order) into one media/polarization.mp4.
 # Assumes the scenes have already been rendered at quality $Q (see `make pol-all`).
 # Usage: scripts/build_series.sh [quality-subdir]   (default 480p15)
 set -euo pipefail
@@ -19,8 +19,6 @@ SCENES=(
   "s6_phase:S6Phase"
   "s7_amplitude:S7Amplitude"
   "s8_poincare:S8Poincare"
-  "s9_faces:S9Faces"
-  "s10_unified:S10Unified"
   "s11_conclusion:S11Conclusion"
 )
 

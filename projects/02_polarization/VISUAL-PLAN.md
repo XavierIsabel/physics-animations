@@ -1,4 +1,9 @@
-# Visual redesign plan — make each scene *show* the idea
+# Episode 1 visual plan — make each scene *show* the idea
+
+> Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root.
+> The coherence scenes (old S9/S10) have moved to Episode 4 in
+> `projects/03_coherence/`. Two Episode 1 scenes are still to build: the
+> polarization ellipse, and the Stokes parameters.
 
 The storyline (SCRIPT.md) is locked. This plan replaces equation-dumps and
 text-lists with real visuals. Status tracked here so the work can resume cleanly.

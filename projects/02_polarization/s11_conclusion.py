@@ -138,14 +138,25 @@ def icon_sphere(c):
     return VGroup(outline, equator, pt), [(ang, 1.5, rate_functions.smooth)]
 
 
-def icon_slices(c):
-    """S9: component, time, space — three faces of one correlation."""
-    bars = VGroup()
-    for k, col in enumerate([theme.ACCENT_1, theme.ACCENT_2, theme.ACCENT_3]):
-        bars.add(Rectangle(width=0.3, height=0.95, stroke_width=0,
-                           fill_color=col, fill_opacity=0.75)
-                 .move_to(c + np.array([(k - 1) * 0.42, 0, 0])))
-    return bars, []
+def icon_matrix(c):
+    """The coherence matrix: diagonal are intensities, off-diagonal the correlations.
+
+    Replaces an earlier "component, time, space" icon, which replayed the
+    coherence material that has since moved to its own episode. A recap must
+    only replay beats this episode actually showed.
+    """
+    tiles = VGroup()
+    for k, (dx, dy) in enumerate([(-1, 1), (1, 1), (-1, -1), (1, -1)]):
+        on_diag = k in (0, 3)
+        tiles.add(Rectangle(width=0.42, height=0.42, stroke_width=0,
+                            fill_color=theme.ACCENT_1 if on_diag else theme.HIGHLIGHT,
+                            fill_opacity=0.75 if on_diag else 0.85)
+                  .move_to(c + np.array([dx * 0.26, dy * 0.26, 0])))
+    for side in (-1, 1):
+        x = c[0] + side * 0.72
+        tiles.add(Line(np.array([x, c[1] - 0.62, 0]), np.array([x, c[1] + 0.62, 0]),
+                       color=theme.MUTED, stroke_width=2.5))
+    return tiles, []
 
 
 ICONS = [
@@ -156,7 +167,7 @@ ICONS = [
     (icon_ellipse,  "Phase sets shape"),
     (icon_line,     "Amplitude sets\nangle"),
     (icon_sphere,   "One point,\none state"),
-    (icon_slices,   "Component, time,\nspace"),
+    (icon_matrix,   "One matrix: J"),
 ]
 
 
@@ -235,7 +246,7 @@ class S11Conclusion(BaseScene):
         )
         self.wait(1.21)
 
-        punch = self.conclusion("Polarization is one face of the coherence of light")
+        punch = self.conclusion("Polarization is a correlation you can measure")
         self.play(FadeIn(punch))
         self.wait(7.2)
 

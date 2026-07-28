@@ -8,6 +8,12 @@ description: Use when building or revising a Manim explainer video about a physi
 How videos get made in this repo. Read this before touching a scene file; the
 conventions here are settled and re-deriving them wastes a session.
 
+## Where the plan lives
+
+`SERIES-PLAN.md` at the repo root holds the four-episode plan, the per-episode
+question chains and what is built vs still to build. Read it before starting
+any new episode.
+
 ## The three documents
 
 A series has three artefacts, and they must stay in sync:
@@ -22,6 +28,31 @@ If you change a scene, update the other two in the same commit. A script that
 describes a scene that no longer exists is worse than no script.
 
 ## Non-negotiables
+
+**Build bottom-up from a physical question, never top-down from a formalism.**
+The test for a scene's question:
+
+> Would a researcher ask this while trying to understand *the world*, or only
+> while trying to organize *the mathematics*?
+
+"What is the most general linear map on a 2-vector?" fails - it is about the
+formalism. "If matter only makes charges wiggle, why does the polarization
+change at all?" passes - it is about the world. This distinction was the single
+most useful correction in building the first episode, and it is easy to drift
+back: a textbook table of contents is always the tempting outline.
+
+**Each construct should be forced by an obstruction.** Episode 1's spine is
+`can't watch E(t)` -> `can only measure averaged energy` -> `orthogonal
+components have NO cross term` -> `so you must project` -> `what survives is a
+correlation` -> `J, Stokes, the sphere`. Nothing is introduced; everything is
+cornered into existence. Look for the impossibility result that does the work.
+
+**Formalism arrives last, as bookkeeping for something already understood.**
+The coherence matrix appears only after the measurement problem is understood.
+Do the same with Jones/Mueller matrices and with tensors.
+
+**Avoid worn hooks.** Polarized sunglasses are a one-sentence corollary of
+Brewster, not a framing device.
 
 **Show the idea, do not caption it.** The recurring failure in this repo is a
 scene that states a fact in text next to a picture that does not demonstrate

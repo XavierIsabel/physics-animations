@@ -36,7 +36,9 @@ clean:
 test:
 	uv run pytest -q
 
-# Render every polarization scene at quality Q (default from top of Makefile).
+# Episode 1. Episode 4 (coherence) lives in projects/03_coherence and is not
+# wired into `series` yet -- it is only two scenes so far.
+# Render every Episode 1 scene at quality Q (default from top of Makefile).
 pol-all:
 	uv run manim render projects/02_polarization/s1_wave.py S1Wave -q$(Q)
 	uv run manim render projects/02_polarization/s1b_definition.py S1bDefinition -q$(Q)
@@ -47,8 +49,6 @@ pol-all:
 	uv run manim render projects/02_polarization/s6_phase.py S6Phase -q$(Q)
 	uv run manim render projects/02_polarization/s7_amplitude.py S7Amplitude -q$(Q)
 	uv run manim render projects/02_polarization/s8_poincare.py S8Poincare -q$(Q)
-	uv run manim render projects/02_polarization/s9_faces.py S9Faces -q$(Q)
-	uv run manim render projects/02_polarization/s10_unified.py S10Unified -q$(Q)
 	uv run manim render projects/02_polarization/s11_conclusion.py S11Conclusion -q$(Q)
 
 # Render every scene at quality Q and stitch them into media/polarization.mp4.

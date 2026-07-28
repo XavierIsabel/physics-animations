@@ -1,4 +1,8 @@
-# Polarization series — voiceover script & timings
+# Episode 1: What can we know about light? — script & timings
+
+> Part of a four-episode series; see `SERIES-PLAN.md` at the repo root.
+> The coherence material (old S9/S10) has moved to Episode 4 and now
+> lives in `projects/03_coherence/`.
 
 Narration paced at ~135 words/min. Each scene lists its **target duration**, what
 is actually on screen, and the word-for-word narration. Scene durations are set
@@ -198,52 +202,10 @@ inward, toward P = 0".
 
 ---
 
-## S9 — What Happens to Interference With Polarization?  ·  ~45 s
-**On screen:** Fresnel–Arago cold open (parallel → fringes, perpendicular →
-none), then the title changes to *Interference Is a Correlation Too* and the
-master correlation appears with three knobs, each lighting up as its panel
-plays: component → morphing ellipse; τ → two wavetrains sliding apart, fringes
-washing out; r₁,r₂ → two slits separating, visibility falling off.
-**Bottom:** "Three phenomena, one correlation".
-
-> We have now mapped polarization. But look at what every step had in common: a
-> correlation, how the two components relate. That idea is bigger than
-> polarization. Here is the clue. Interfere two beams: parallel polarizations
-> give fringes, perpendicular give none. Polarization is secretly controlling
-> interference. Why? Because interference is a correlation too. Take the field's
-> correlation with itself. Correlate the two components and you get
-> polarization. Correlate across time and you get temporal coherence, how long
-> the wave stays in step with itself. Correlate across space and you get spatial
-> coherence. Three phenomena, one correlation.
-
----
-
-## S10 — What Connects Polarization and Coherence?  ·  ~38 s
-**On screen:** two points riding the beam joined by a correlation link whose
-brightness tracks η (live, 0.10 → 1.00), with the 2×2 W above the pair. Sliding
-r₂ onto r₁ folds the link to a point and W becomes J.
-**Bottoms:** "η measures how coherent the two points are spatially", then
-"Polarization is coherence at a single point".
-
-> To carry all three at once, we let each entry of the matrix connect not one
-> point, but two. That is the cross-spectral density, W, the heart of the modern
-> unified theory of coherence and polarization. Its degree of coherence, eta,
-> measures how well the field at two points marches together. And when the two
-> points merge into one, W collapses back to the coherence matrix we started
-> with. Polarization is simply coherence, at a single point.
-
-> **Script note:** η here is the Gaussian Schell-model form evaluated directly,
-> not computed from a simulated field the way S5's P is. Right functional form,
-> asserted rather than derived. Also, `J_ij = W_ji(r,r)` and not `W_ij`: J
-> conjugates its second index and W its first, so the collapse carries a
-> transpose.
-
----
-
 ## S11 — What Did We Learn?  ·  ~52 s
 **On screen:** eight thumbnails replay one beat each, then collapse inward as
-⟨Eᵢ*Eⱼ⟩ writes in. **Bottom:** "Polarization is one face of the coherence of
-light". Then a final beat: a framed thumbnail quoting S5's tissue journey, under
+⟨Eᵢ*Eⱼ⟩ writes in. **Bottom:** "Polarization is a correlation you can
+measure". Then a final beat: a framed thumbnail quoting S5's tissue journey, under
 the heading "Next episode", landing on "What matter does to polarization".
 
 > Let us retrace the path. We began with a field too fast to ever watch. So we
@@ -252,8 +214,8 @@ the heading "Next episode", landing on "What matter does to polarization".
 > measurable. A definite correlation is a real, sharp polarization; and when
 > matter scrambles it, polarization becomes statistical. Phase set the shape,
 > amplitude set the angle, and every state became a single point on a sphere.
-> And in the end, polarization was never alone: it is one face of the coherence
-> of light. Next time, we go deeper into what matter does to it.
+> And underneath all of it, one object: the correlation between the two
+> components, which we can actually measure. Next time, what matter does to it.
 
 ---
 
@@ -264,17 +226,14 @@ the heading "Next episode", landing on "What matter does to polarization".
 | S1 | What is light? | 30 s | 30.1 |
 | S1b | Why do we measure polarization? | 26 s | 26.1 |
 | S2 | Why track E? | 55 s | 54.7 |
-| S3 | How do we model polarization? | 45 s | 45.1 |
-| S4 | How do we measure polarization? | 60 s | 60.0 |
+| S3 | How do we model polarization? | 45 s | 44.1 |
+| S4 | How do we measure polarization? | 60 s | 60.1 |
 | S5 | What matter does to polarization | 41 s | 40.9 |
 | S6 | What the phase controls | 32 s | 32.5 |
 | S7 | What the amplitude controls | 25 s | 24.6 |
 | S8 | The Poincaré sphere | 40 s | 39.5 |
-| S9 | Interference and polarization | 46 s | 44.9 |
-| S10 | Polarization and coherence | 38 s | 38.1 |
 | S11 | Recap, and the next episode | 52 s | 51.8 |
-| **Total** | | | **8 min 08 s** |
+| **Total** | | | **~6 min 45 s** |
 
-Targets are the narration word count at 135 wpm plus roughly ten percent of
-air. Every scene is now within about a second of its target, so a line is never
-still being spoken once the picture has moved on.
+Two scenes are still to build for this episode (the polarization ellipse, and
+the Stokes parameters). See `SERIES-PLAN.md`. They will bring it to ~13 min.
