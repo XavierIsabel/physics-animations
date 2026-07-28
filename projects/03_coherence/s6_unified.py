@@ -1,4 +1,4 @@
-"""S10 — Let each entry connect two points: J -> W, and back again.
+"""Ep4 S6 — Let each entry connect two points: J -> W, and back again.
 
 Two points ride on the beam with a correlation link between them. The 2x2
 matrix hovering over the pair is the cross-spectral density W: every entry now
@@ -7,9 +7,12 @@ coherence eta reads out live as the points move -- the closer they are, the
 better they march together. Slide r2 onto r1 and the link folds to a point:
 W collapses back into the coherence matrix J we started with.
 
+Episode 4 of the series (see SERIES-PLAN.md). Numbering is gapped on purpose:
+scenes 2-4 belong before this one and scene 7 (why it matters) after.
+
 Render with (from the repo root):
 
-    uv run manim render projects/02_polarization/s10_unified.py S10Unified -pql
+    uv run manim render projects/03_coherence/s6_unified.py S6Unified -pql
 """
 
 from __future__ import annotations
@@ -38,7 +41,7 @@ X1 = -3.4          # r1 sits still
 BEAM_Y = 0.15
 
 
-class S10Unified(BaseScene):
+class S6Unified(BaseScene):
     def construct(self):
         title = self.pin_title("What Connects Polarization and Coherence?")
         defn = MathTex(r"W_{ij}(\mathbf{r}_1,\mathbf{r}_2,\omega)"

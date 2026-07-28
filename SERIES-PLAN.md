@@ -156,22 +156,22 @@ The conceptual boundary with Ep 2 is real, not editorial: Ep 2 is about
 
 *One idea: polarization is coherence at a single point.*
 
-Status: **two scenes already built**, moved to `projects/03_coherence/`
-(`s9_faces.py`, `s10_unified.py`; class names `S9Faces`, `S10Unified` kept so
-the existing renders and tests still work). They need renumbering and new
-neighbours when this episode is written properly.
+Status: **two scenes already built**, in `projects/03_coherence/`:
+`s1_faces.py` (`S1Faces`) and `s6_unified.py` (`S6Unified`). Numbering follows
+the chain below and is deliberately gapped — scenes 2–4 and 7 are still to
+build and slot into the gaps, so nothing has to be renumbered later.
 
 1. **A clue that does not fit**: interfere two beams. Parallel polarizations
    give fringes, perpendicular give none (Fresnel–Arago). Polarization is
-   secretly controlling interference — why? — *built* (`s9_faces`).
+   secretly controlling interference — why? — *built* (`s1_faces`).
 2. Because interference is a correlation too. What is coherence?
 3. **Temporal coherence**: how long does the wave stay in step with itself?
    Coherence time, and its link to the spectrum.
 4. **Spatial coherence**: two points, van Cittert–Zernike.
 5. The master correlation with three knobs: component, delay, separation —
-   *built* (the three panels of `s9_faces`).
+   *built* (the three panels of `s1_faces`).
 6. **The cross-spectral density W**: let each entry connect two points —
-   *built* (`s10_unified`). Wolf's η, and `J = W(r,r)`.
+   *built* (`s6_unified`). Wolf's η, and `J = W(r,r)`.
 7. Why it matters: speckle, imaging resolution, interferometry.
 
 ---

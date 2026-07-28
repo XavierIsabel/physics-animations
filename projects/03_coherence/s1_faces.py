@@ -1,4 +1,4 @@
-"""S9 — Three faces of one correlation.
+"""Ep4 S1 — Three faces of one correlation.
 
 Fresnel-Arago cold open (parallel -> fringes, perpendicular -> none) shows that
 polarization secretly controls interference. Then one master correlation
@@ -11,9 +11,14 @@ instead of a text box:
 
 Same correlation, three phenomena.
 
+Episode 4 of the series (see SERIES-PLAN.md). Numbering follows the episode's
+plan and is deliberately gapped: scenes 2-4 (what coherence is, temporal,
+spatial) are still to build and belong between this scene and s6_unified. The
+repo convention is to leave room rather than renumber later.
+
 Render with (from the repo root):
 
-    uv run manim render projects/02_polarization/s9_faces.py S9Faces -pql
+    uv run manim render projects/03_coherence/s1_faces.py S1Faces -pql
 """
 
 from __future__ import annotations
@@ -55,7 +60,7 @@ def wave_packet(center, shift, color, half=1.9, env=0.5, amp=0.34, kk=11.0):
         t_range=[-half, half, 0.02], color=color, stroke_width=3)
 
 
-class S9Faces(BaseScene):
+class S1Faces(BaseScene):
     def construct(self):
         # --- Fresnel-Arago cold open: polarization controls interference ------
         title = self.pin_title("What Happens to Interference With Polarization?")
