@@ -2,8 +2,30 @@
 
 > Part of a four-episode series; the plan is `SERIES-PLAN.md` at the repo root.
 > The coherence scenes (old S9/S10) have moved to Episode 4 in
-> `projects/03_coherence/`. Two Episode 1 scenes are still to build: the
-> polarization ellipse, and the Stokes parameters.
+> `projects/03_coherence/`. **Episode 1 is complete: all 12 scenes are built,
+> verified and paced (~9 min 25 s).**
+
+## Play order is not numerical order
+
+`SCRIPT.md`, the `Makefile` and `scripts/build_series.sh` all run:
+
+    S1 · S1b · S2 · S3 · S6 · S7 · S7b · S4 · S4b · S5 · S8 · S11
+
+Scenes keep the numbers they were built with and are never renumbered, because
+they are cross-referenced by number in four places. The order changed when S7b
+and S4b landed, and the reason is content, not tidiness:
+
+- **S7b must precede S4b.** S7b ends on the one thing a frozen ellipse cannot
+  show, the sense of rotation; S4b's whole obstruction is that a linear
+  polarizer cannot measure exactly that. In the old order the payoff ran before
+  the setup.
+- **S4b must precede S5 and S8.** S5 plots P and S8 normalizes by S0; both were
+  previously using quantities the episode had not defined yet.
+- Three narration lines were rewritten for the new seams, all at neutral word
+  count so no verified scene needed re-rendering: S4's opener (its "that
+  relationship" pointed past the newly inserted S7b), S8's opener (it
+  introduced the Stokes parameters that S4b now derives, and said *three* where
+  S4b says four), and one clause in S11's recap.
 
 The storyline (SCRIPT.md) is locked. This plan replaces equation-dumps and
 text-lists with real visuals. Status tracked here so the work can resume cleanly.
@@ -23,6 +45,19 @@ text-lists with real visuals. Status tracked here so the work can resume cleanly
 - **S7 amplitude** ✅ — rotating line. keep.
 - **S8 Poincaré** ✅ — *Enhanced:* one live point driven by (phase, amplitude, P):
   equator→pole (S6), around the equator (S7), then pulled inward (S5).
+
+## New scenes (built this pass)
+- **S7b ellipse** ✅ — built on an *impossibility*, not a definition. Three
+  Lissajous thumbnails (1:2, 2:3, 3:4) are shown as the foil, then the ratios
+  are forced to 1:1 and all three collapse into ellipses: same frequency means
+  the zoo is unavailable. Then one large ellipse with its azimuth arc and minor
+  axis, a legend that gains a row as each feature is drawn, and finally the
+  curve splitting into two identical copies running opposite ways.
+- **S4b Stokes** ✅ — the episode's payoff. Counts measurements until it hits
+  the wall: a circular state and an unpolarized state give *identical* readings
+  at every analyzer angle, drawn as two traces (solid blue, dashed white) lying
+  exactly on top of each other for two full turns. A λ/4 badge then splits them
+  and the fourth number arrives. Only then do the four readings become J and P.
 
 ## Reworks (fall flat → real visuals)
 - **S4 energy** — ✅ DONE. Geometric `(a+b)²` square: a²(blue) · b²(green) · two
@@ -167,19 +202,68 @@ too, so the drift walks the state's **Stokes direction** over the Poincaré
 sphere. P is computed from the accumulated J, so the readout is the honest
 number rather than a scripted countdown.
 
-## Remaining: pacing (visuals are all done)
-All 11 scenes render and stitch (`make series` → `media/polarization.mp4`), but
-every scene runs short of its SCRIPT.md target — total **3 m 49 s vs ≈ 8 m 55 s**.
-Each beat needs holding long enough to read *and* voice over. Measured at `-ql`:
+## Status: complete
+All 12 scenes render, pass the composition auditor with zero output, and sit
+within ~1 s of their SCRIPT.md targets. `make series` → `media/polarization.mp4`,
+**9 min 25 s**.
 
-| Scene | Actual | Target | | Scene | Actual | Target |
-|------:|-------:|-------:|-|------:|-------:|-------:|
-| S1 | 15.3 s | 35 s | | S7 | 8.1 s | 35 s |
-| S2 | 16.7 s | 50 s | | S8 | 25.8 s | 40 s |
-| S3 | 20.4 s | 50 s | | S9 | 39.2 s | 60 s |
-| S4 | 9.7 s | 55 s | | S10 | 28.7 s | 45 s |
-| S5 | 18.9 s | 55 s | | S11 | 33.5 s | 50 s |
-| S6 | 12.5 s | 40 s | | | | |
+`SERIES-PLAN.md` guessed these last two scenes would take the episode to ~13
+minutes; they take it to ~9:25. The guess was optimistic rather than the scenes
+being thin. Both are paced from their own word counts, and padding to hit a
+runtime would break the rule that length is set by the subject being finished.
+More length needs another *question*, not longer holds.
 
-Worst offenders (S4, S7, S6, S2) are the ones still closest to a single held
-beat — they need extra intermediate beats, not just longer `wait()`s.
+## Open call: the S11 montage
+The recap still replays eight thumbnails, and every one matches a scene that
+exists, so nothing is stale. But S7b and S4b have no thumbnail; they are
+recapped in the narration only. Going to ten means a 5-column grid, which
+shrinks every caption by about a quarter, drops `LABEL_SIZE` below the type
+scale and trips the auditor's "shrunk to fit" check. Options if it should
+change: two rows of five with shorter captions, or drop two weaker icons.
+
+## What was wrong in the new scenes (and why the fixes are right)
+Kept for the same reason as the audit section above: each of these rendered
+perfectly and was caught only by looking.
+
+- **S7b's two panels collided with the legend.** They were placed on columns 0
+  and 1 of *two*, which put the right-hand panel straight through the legend
+  text. The composition auditor could not see it: it compares text against
+  text, and a panel is a `Rectangle`. Moved to columns 0 and 1 of four.
+- **S7b labelled its azimuth arc in place**, and the dashed major axis ran
+  through the label at exactly the angle being measured. The measured values
+  moved into the legend; the drawing keeps only the arc.
+- **S7b's two sense arrows pointed the same way.** The fix for "put both arrows
+  on the same part of the curve" was to negate t, which lands on the same two
+  points in the same *order*. The identity is `point(t, −δ) = point(−t, +δ)`, so
+  the range has to be **reversed**, not negated. Now they sit on one arc
+  pointing oppositely, which is the beat's entire claim.
+- **Text was morphed rather than cross-faded.** `Transform` between two
+  different strings interpolates glyph outlines and spends a second as garble.
+  Captions now swap with an offset fade.
+- **S4b's second trace was invisible for the whole beat.** The unpolarized
+  curve was drawn under the solid one and, coinciding exactly, could not be
+  seen at all: the scene's central claim had no evidence on screen. It is now
+  dashed with an explicit `z_index`, so "two states, identical readings" is
+  something the viewer can actually see.
+- **S4b's λ/4 badge straddled its panel border** and touched the state label.
+  Its position was derived from the panel centre; it now takes its own centre
+  from a laid-out vertical budget.
+- **S4b's axis label collided with the interim verdict.** Caught by the
+  auditor, not by eye.
+- **S4b's beat 4 left the right half of the frame empty for six seconds.** The
+  four readings now start screen-centred and slide aside as J arrives.
+
+## Physics found while building these
+- **The quarter-wave plate had the wrong time convention.** `diag(1, +i)` is
+  the `e^{-iωt}` form; this project uses `e^{+iωt}`, which gives `diag(1, -i)`.
+  It flipped the sign of S3. It survived the first check because the wrong
+  plate is *identical* to the right one on H, V, +45 and -45 — every state with
+  S3 = 0, which is exactly what one reaches for first. Same failure shape as
+  the old `cos²Δ` visibility bug. Both plates are now compared explicitly in
+  `tests/test_stokes.py`. **Fixed + pinned.**
+- **The azimuth of a circle is undefined**, so `polarization_ellipse` returns an
+  arbitrary tilt at Ax = Ay, δ = 90°. Not a bug; the ellipse test skips that
+  case explicitly rather than pretending to check it.
+- **Nothing on screen in either new scene is typed in.** Every number, trace
+  and arc is computed through `shared.optics` from the state being drawn, so
+  the picture and the numbers beside it cannot drift apart.

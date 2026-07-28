@@ -8,16 +8,22 @@ cd "$(git rev-parse --show-toplevel)"
 
 QDIR="${1:-480p15}"
 
-# scene dir : Scene class, in play order
+# scene dir : Scene class, in PLAY order -- deliberately not numerical order.
+# S6/S7 (the two knobs) and S7b (the ellipse they make together) now run
+# before S4/S4b (measuring), because S4b's fourth Stokes parameter is forced
+# by the handedness that S7b shows a frozen ellipse cannot carry. S5 follows
+# S4b so that P is defined before it is plotted.
 SCENES=(
   "s1_wave:S1Wave"
   "s1b_definition:S1bDefinition"
   "s2_why_electric:S2WhyElectric"
   "s3_phasors:S3Phasors"
-  "s4_energy:S4Energy"
-  "s5_drift:S5Drift"
   "s6_phase:S6Phase"
   "s7_amplitude:S7Amplitude"
+  "s7b_ellipse:S7bEllipse"
+  "s4_energy:S4Energy"
+  "s4b_stokes:S4bStokes"
+  "s5_drift:S5Drift"
   "s8_poincare:S8Poincare"
   "s11_conclusion:S11Conclusion"
 )

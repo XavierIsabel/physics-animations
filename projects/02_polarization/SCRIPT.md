@@ -9,17 +9,23 @@ is actually on screen, and the word-for-word narration. Scene durations are set
 from the word counts below, plus a little air, so a line is never still being
 spoken when the picture has moved on.
 
+**Sections are in play order**, which is the order in `scripts/build_series.sh`.
+Note that it is not numerical: the scenes are numbered by when they were built
+and are deliberately not renumbered, because they are cross-referenced by number
+in both documents, the `Makefile` and the build script.
+
 > Conventions baked in: the (x,y) basis is *our choice*; a definite polarization
 > (including circular) is *real and deterministic*, P=1; the fast optical
 > oscillation is a *measurement limit*, not the statistical part; statistics come
 > from the state wandering as light meets matter; `J[i,j] = <E_i E_j*>` with the
-> `e^{+iωt}` time convention (see `shared/optics.py`).
+> `e^{+iωt}` time convention (see `shared/optics.py`). That time convention also
+> fixes the sign of S3 and the quarter-wave plate as `diag(1, -i)`; the two must
+> always be quoted together.
 
 > **House style for on-screen text:** every scene opens with a Title Case
 > question and lands on a sentence case takeaway pinned to the bottom. Prose is
 > sans, mathematics is the only serif. No dashes. Titles are questions because
-> each scene answers the one it opens with; S9's mid-scene title change is the
-> single exception, because that change *is* the answer landing.
+> each scene answers the one it opens with.
 
 ---
 
@@ -93,72 +99,6 @@ on one row and held for the whole scene.
 
 ---
 
-## S4 — How Do We Measure Polarization?  ·  ~60 s
-**On screen:** a math scene in two beats. Left: the transverse plane recalling
-S3's Eₓ/E_y, later joined by `û_θ` labelled *a polarizer's axis*.
-Beat 1: `I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` → `E = Eₓx̂ + E_yŷ` →
-**`⟨|E|²⟩ = Iₓ + I_y`**, captioned "No cross term: the total energy is blind to
-the correlation".
-Beat 2: project onto `û_θ` → `I(θ) = Iₓcos²θ + I_ysin²θ + 2cosθsinθ Re⟨EₓE_y*⟩`,
-cross term boxed. **Bottom:** "The invisible field becomes measurable numbers".
-
-> If we cannot measure the field, how do we pin down that relationship? With
-> energy. A detector integrates: it averages the square of the field over a time
-> enormously long compared with one optical cycle. So write E as its two
-> components and square it. And here is the problem. Because x and y are
-> perpendicular, everything cancels but the two intensities. The total energy is
-> blind to the relationship between the components; it is the same whatever
-> their phase. To see it we have to project the field onto a direction that is
-> neither x nor y, and that projection is exactly what a polarizer does. Do
-> that, and a cross term appears: the correlation between the two components,
-> written in measurable energy.
-
-> **Script note, a real error fixed here.** An earlier cut wrote
-> `|E|² = |Eₓ|² + |E_y|² + 2Re(EₓE_y*)`. That is false: for *orthogonal*
-> components the cross term is identically zero and `⟨|E|²⟩ = Iₓ + I_y` exactly.
-> Worse, it inverted the lesson, since the whole reason a polarizer is needed is
-> that the cross term is *absent* until you rotate the basis. (A cross term does
-> appear when two beams of the *same* polarization interfere; that is S9.) The
-> explicit 45° rearrangement `2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)` was also cut, to
-> keep the scene to one idea.
-
----
-
-## S5 — What Happens to Polarization With Matter?  ·  ~41 s
-**On screen:** one beam followed into a tissue slab, everything hung off
-**depth**. A marker walks through the scatterers; the polarization ellipse rides
-above it, deforming continuously and leaving faded ghosts; `P(z)` is plotted
-live underneath, falling smoothly from 1 to 0.06. **Bottom:** "Each scattering
-event nudges the state".
-
-> Polarization becomes a statistical object only when the state drifts. So
-> follow one beam into a piece of tissue. It goes in fully polarized, one sharp
-> ellipse. Then it starts scattering. Every grain it meets nudges the
-> relationship between the components, and the ellipse wanders: tilting,
-> opening, closing. Look at the trail it leaves behind. The deeper it goes, the
-> more the states spread, and the degree of polarization falls smoothly from one
-> toward zero. Fully polarized at the surface; unpolarized in the depths.
-
-> **Script note, the model.** At a given depth the light is a mixture over many
-> photon paths, so the scene simulates an *ensemble*: 1600 realizations launched
-> in the same pure state, each random-walking its Stokes direction. Because J is
-> linear in the Stokes vector, the DOP of the average is just the length of the
-> mean Stokes direction, `P(z) = |⟨n⟩|`, so P starts at exactly 1 and decays.
-> The drawn ellipse is one representative realization.
->
-> On continuity: the ensemble-averaged `P(z)` is **smooth**, since propagation
-> obeys a linear transfer equation. A *single* realization is not: each
-> scattering event kicks the state discontinuously. Real discontinuities in P
-> come from interfaces and optical elements (a polarizer snaps P to 1), not from
-> propagation. P is also not always monotonic: Mie scattering's "polarization
-> memory" lets circular outlive linear, and some media repolarize light.
->
-> Drifting only the ellipse's *orientation* cannot depolarize at all: rotating
-> an ellipse never changes its handedness, so that average is pinned at
-> `P = 2ab/(a²+b²)`. An earlier cut did exactly that and could not get below 0.72.
-
----
-
 ## S6 — What Does the Phase Control?  ·  ~32 s
 **On screen:** smooth analytic ellipse morphing as δ sweeps 0° → 180°, with a
 phasor dot riding the curve. **Bottom (live):** "δ = 100°  (elliptical)", the
@@ -184,6 +124,183 @@ vector oscillates along it; sweeping the amplitude ratio rotates the line.
 
 ---
 
+## S7b — What Shape Does the Field Actually Trace?  ·  ~64 s
+**On screen, four beats.** (1) Three thumbnail panels showing Lissajous curves
+at frequency ratios 1:2, 2:3, 3:4, captioned "Two perpendicular oscillations can
+trace all of these". (2) The ratios are forced to 1:1 and all three collapse
+into ellipses, the caption turning over with the collapse. (3) One ellipse,
+large, on a plane at left; a dashed major axis with the azimuth arc, a dashed
+minor axis, and a legend right of centre whose rows arrive as their feature is
+drawn: "size / how much energy", "ψ = 23° / how it is tilted", "χ = 15° / how
+fat it is". (4) The ellipse splits into two identical copies running opposite
+ways, each with a curved arrow on the *same* arc of the *same* curve, and a
+fourth legend row "sense / which way round". **Bottom:** "A pure state is one
+ellipse, plus a sense of rotation".
+
+> So far we have turned one knob at a time: the phase, with the amplitudes held
+> equal, and the amplitude, with the components held in phase. Turn both at
+> once, and what comes out? You might expect a zoo. Two perpendicular
+> oscillations really can trace all of these. But every one of them needs the
+> two to run at different frequencies, and ours cannot: both components are the
+> same wave, so they share one frequency. Force that, and the whole zoo
+> collapses. Whatever you do to the two knobs, the field traces an ellipse. So
+> the shape takes just three numbers: how much energy, how it is tilted, and how
+> fat it is. And one more thing, which the frozen picture will not give you.
+> Which way round is it going? Watch.
+
+> **Script note, why the zoo is the right foil.** The scene is built on an
+> impossibility, not on a definition. Eliminating t from `Ex = Ax cos ωt`,
+> `Ey = Ay cos(ωt + δ)` gives the conic
+> `(x/Ax)² + (y/Ay)² − 2(x/Ax)(y/Ay)cos δ = sin²δ`, whose discriminant
+> `4(cos²δ − 1)/(AxAy)²` is negative for every δ except 0 and π. So an ellipse is
+> not one option among many: it is the only shape available, and the straight
+> line is its degenerate case. Showing the Lissajous zoo first and then
+> collapsing it is what makes that a result rather than an assertion.
+>
+> **The handedness beat is a deliberate setup for S4b.** What a frozen ellipse
+> cannot show is exactly what a linear polarizer cannot measure, so this is the
+> debt S4b's fourth Stokes parameter pays off.
+>
+> **Convention.** Under `e^{+iωt}` the real field is `(Ax cos ωt, Ay cos(ωt+δ))`,
+> whose velocity at t=0 is `(0, −Ay sin δ)`: for δ in (0, π) that is clockwise as
+> drawn, and `S3 = −2AxAy sin δ < 0`. Left/right naming is deliberately kept off
+> screen, because it flips with the observer convention; the animation shows the
+> sense instead. Pinned by `tests/test_ellipse.py`.
+
+---
+
+## S4 — How Do We Measure Polarization?  ·  ~60 s
+**On screen:** a math scene in two beats. Left: the transverse plane recalling
+S3's Eₓ/E_y, later joined by `û_θ` labelled *a polarizer's axis*.
+Beat 1: `I = (1/T)∫₀ᵀ|E(t)|²dt = ⟨|E|²⟩` → `E = Eₓx̂ + E_yŷ` →
+**`⟨|E|²⟩ = Iₓ + I_y`**, captioned "No cross term: the total energy is blind to
+the correlation".
+Beat 2: project onto `û_θ` → `I(θ) = Iₓcos²θ + I_ysin²θ + 2cosθsinθ Re⟨EₓE_y*⟩`,
+cross term boxed. **Bottom:** "The invisible field becomes measurable numbers".
+
+> If we cannot measure the field, how do we pin any of this down? With energy. A
+> detector integrates: it averages the square of the field over a time
+> enormously long compared with one optical cycle. So write E as its two
+> components and square it. And here is the problem. Because x and y are
+> perpendicular, everything cancels but the two intensities. The total energy is
+> blind to the relationship between the components; it is the same whatever
+> their phase. To see it we have to project the field onto a direction that is
+> neither x nor y, and that projection is exactly what a polarizer does. Do
+> that, and a cross term appears: the correlation between the two components,
+> written in measurable energy.
+
+> **Script note, a real error fixed here.** An earlier cut wrote
+> `|E|² = |Eₓ|² + |E_y|² + 2Re(EₓE_y*)`. That is false: for *orthogonal*
+> components the cross term is identically zero and `⟨|E|²⟩ = Iₓ + I_y` exactly.
+> Worse, it inverted the lesson, since the whole reason a polarizer is needed is
+> that the cross term is *absent* until you rotate the basis. (A cross term does
+> appear when two beams of the *same* polarization interfere; that is Episode 4.)
+> The explicit 45° rearrangement `2Re⟨EₓE_y*⟩ = 2I₄₅ − (Iₓ+I_y)` was also cut, to
+> keep the scene to one idea.
+>
+> **Opening line changed with the reorder.** It used to read "how do we pin down
+> *that relationship*", pointing back at S3's two phasors. S7b now sits between
+> them, so the referent had moved; "any of this" points at everything since S3.
+
+---
+
+## S4b — How Many Numbers Pin a State Down?  ·  ~96 s
+**On screen, four beats.** (1) Transverse plane at left with the worked
+elliptical state and a rotating analyzer axis; a live reading `I(θ)` under it;
+`S₀ = I_H + I_V = 1.00`, `S₁ = I_H − I_V = 0.34`, `S₂ = I₄₅ − I₁₃₅ = 0.60`
+writing in at right as the analyzer visits each setting. (2) Two panels: a
+circular state (blue circle, spinning dot) and unpolarized light (grey scatter
+cloud), one shared analyzer angle named between them, and below, `I` against θ
+with **two** traces, the circular one solid blue and the unpolarized one dashed
+white, lying exactly on top of each other at 0.5 for two full turns.
+**Interim bottom, in red:** "Identical at every angle, yet not the same light".
+(3) A `λ/4` badge appears under each panel; the sweep runs again and the blue
+trace becomes a full sinusoid from 0 to 1 while the dashed white one stays flat.
+(4) The four readings, centred, then sliding left as `J = ½(…)` and
+`P = √(S₁²+S₂²+S₃²)/S₀ = 1.00` arrive at right, captioned "Four is not a
+coincidence: it is all of the correlation matrix". **Bottom:** "Four energies
+pin the state down completely".
+
+> So we can put a filter in the beam and read an energy. That is the whole
+> toolkit. How many such numbers before the state is completely pinned down?
+> Start counting. Add the horizontal and vertical readings: that is the total
+> intensity. Subtract them instead, and you learn how far the light leans toward
+> horizontal. Turn the filter to forty five degrees and take the difference
+> again. Three numbers. Now watch this. Here is circular light, and here is
+> completely unpolarized light. Spin the analyzer all the way round. Neither
+> reading ever moves, and the two are identical at every single angle. Three
+> numbers agreeing exactly, on two states that are plainly not the same. A
+> linear filter is blind to which way the field turns. So put a quarter wave
+> delay in front of it. Now the circular light answers, and the unpolarized
+> light still does not. There is the fourth number. And four is not a
+> coincidence. A two by two correlation matrix holds exactly four real numbers,
+> so these four carry all of it. The Stokes parameters are not a new object.
+> They are the correlation, written as things a detector can actually read.
+
+> **Script note, the obstruction is the scene.** A linear polarizer transmits
+> exactly `S₀/2` from circular light *and* from unpolarized light, at every
+> angle, so `S₀`, `S₁` and `S₂` agree exactly on two plainly different states.
+> Those three are everything linear projection can ever yield, which is what
+> forces a fourth measurement rather than introducing one. Verified over a full
+> turn to 1e-12 in `tests/test_stokes.py`.
+>
+> **Convention, and an error caught while building this.** The quarter-wave
+> plate is `diag(1, −i)` in its fast-axis frame under `e^{+iωt}`. The first
+> version used `diag(1, +i)`, which is the `e^{−iωt}` convention, and it flipped
+> the sign of S3. It went unnoticed at first because the wrong plate is
+> *indistinguishable* from the right one on H, V, +45 and −45: every state with
+> S3 = 0, which is exactly what a quick check reaches for. This is the same
+> failure shape as the old `cos²Δ` visibility bug. Both plates are now compared
+> explicitly in `tests/test_stokes.py`.
+>
+> **Nothing on screen is typed in.** Every number is computed through
+> `shared.optics` from the state being drawn, including the traces, which are
+> re-evaluated from `transmitted_intensity` each frame rather than from a closed
+> form, so the curves cannot drift from the readings quoted beside them.
+>
+> **Why the second lap.** Pacing added a second full analyzer turn rather than
+> slowing the first: `run_time` was scaled with the target so the angular rate is
+> unchanged, and a flat line surviving a second lap is better evidence than the
+> same lap in slow motion.
+
+---
+
+## S5 — What Happens to Polarization With Matter?  ·  ~41 s
+**On screen:** one beam followed into a tissue slab, everything hung off
+**depth**. A marker walks through the scatterers; the polarization ellipse rides
+above it, deforming continuously and leaving faded ghosts; `P(z)` is plotted
+live underneath, falling smoothly from 1 to 0.06. **Bottom:** "Each scattering
+event nudges the state".
+
+> Polarization becomes a statistical object only when the state drifts. So
+> follow one beam into a piece of tissue. It goes in fully polarized, one sharp
+> ellipse. Then it starts scattering. Every grain it meets nudges the
+> relationship between the components, and the ellipse wanders: tilting,
+> opening, closing. Look at the trail it leaves behind. The deeper it goes, the
+> more the states spread, and the degree of polarization falls smoothly from one
+> toward zero. Fully polarized at the surface; unpolarized in the depths.
+
+> **Script note, the model.** At a given depth the light is a mixture over many
+> photon paths, so the scene simulates an *ensemble*: 1600 realizations launched
+> in the same pure state, each random-walking its Stokes direction. Because J is
+> linear in the Stokes vector, the DOP of the average is just the length of the
+> mean Stokes direction, `P(z) = |⟨n⟩|`, so P starts at exactly 1 and decays.
+> The drawn ellipse is one representative realization. P is now *defined* before
+> this scene rather than after it, which is one of the reasons for the reorder.
+>
+> On continuity: the ensemble-averaged `P(z)` is **smooth**, since propagation
+> obeys a linear transfer equation. A *single* realization is not: each
+> scattering event kicks the state discontinuously. Real discontinuities in P
+> come from interfaces and optical elements (a polarizer snaps P to 1), not from
+> propagation. P is also not always monotonic: Mie scattering's "polarization
+> memory" lets circular outlive linear, and some media repolarize light.
+>
+> Drifting only the ellipse's *orientation* cannot depolarize at all: rotating
+> an ellipse never changes its handedness, so that average is pinned at
+> `P = 2ab/(a²+b²)`. An earlier cut did exactly that and could not get below 0.72.
+
+---
+
 ## S8 — What Is the Poincaré Sphere?  ·  ~40 s
 **On screen:** sphere with S1/S2/S3 axes (labels on the negative S1/S2 ends, so
 they never collide with the plotted states), H, +45, circ and unpol plotted, then
@@ -192,13 +309,21 @@ one live point driven by phase, amplitude and P. It lands *exactly* on H and
 "Amplitude turns the angle: around the equator", "Depolarization means moving
 inward, toward P = 0".
 
-> Every one of these states is captured by three numbers, the Stokes parameters.
+> We measured four numbers. Divide out the total intensity, and three are left.
 > Plot them and something elegant appears: the Poincaré sphere. Linear states
 > live on the equator, circular states at the poles, and everything fully
 > polarized sits on the surface. Watch one state move. Turning the phase carries
 > it from the equator to the pole. Turning the amplitude carries it around the
 > equator. And depolarization pulls it inward: completely unpolarized light sits
 > dead at the centre. One point, one state of light.
+
+> **Opening line changed with the reorder.** It used to introduce the Stokes
+> parameters here ("captured by three numbers, the Stokes parameters"). S4b now
+> derives them two scenes earlier, and says there are *four*, so leaving that
+> line in would have both re-introduced a known object and contradicted the
+> count. The sphere's three coordinates are what is left after normalizing by
+> S₀, and the narration now says exactly that. Word count is unchanged, so the
+> scene's timing is untouched.
 
 ---
 
@@ -210,30 +335,48 @@ the heading "Next episode", landing on "What matter does to polarization".
 
 > Let us retrace the path. We began with a field too fast to ever watch. So we
 > made a choice, a basis, and asked not what the field is at an instant, but how
-> its parts correlate. Projecting and reading energy made those correlations
-> measurable. A definite correlation is a real, sharp polarization; and when
-> matter scrambles it, polarization becomes statistical. Phase set the shape,
-> amplitude set the angle, and every state became a single point on a sphere.
-> And underneath all of it, one object: the correlation between the two
-> components, which we can actually measure. Next time, what matter does to it.
+> its parts correlate. Projecting and reading energy made them measurable: four
+> numbers pin it down. A definite correlation is a real, sharp polarization; and
+> when matter scrambles it, polarization becomes statistical. Phase and
+> amplitude made an ellipse; every state became a point on a sphere. And
+> underneath all of it, one object: the correlation between the two components,
+> which we can actually measure. Next time, what matter does to it.
+
+> **Script note, the montage was left at eight icons.** Every icon still matches
+> a scene that exists, so no callback is stale. The two new scenes are recapped
+> in the narration instead of getting thumbnails: the grid is 4 columns wide and
+> going to 5 shrinks every caption by about a quarter, which drops `LABEL_SIZE`
+> below the type scale and trips the composition auditor's "shrunk to fit"
+> check. Whether they deserve their own thumbnails is an open call; see
+> `VISUAL-PLAN.md`.
 
 ---
 
 ## Timing summary
 
-| Scene | Content | Target | Actual |
-|------:|---------|-------:|-------:|
-| S1 | What is light? | 30 s | 30.1 |
-| S1b | Why do we measure polarization? | 26 s | 26.1 |
-| S2 | Why track E? | 55 s | 54.7 |
-| S3 | How do we model polarization? | 45 s | 44.1 |
-| S4 | How do we measure polarization? | 60 s | 60.1 |
-| S5 | What matter does to polarization | 41 s | 40.9 |
-| S6 | What the phase controls | 32 s | 32.5 |
-| S7 | What the amplitude controls | 25 s | 24.6 |
-| S8 | The Poincaré sphere | 40 s | 39.5 |
-| S11 | Recap, and the next episode | 52 s | 51.8 |
-| **Total** | | | **~6 min 45 s** |
+Play order, which is the order in `scripts/build_series.sh`.
 
-Two scenes are still to build for this episode (the polarization ellipse, and
-the Stokes parameters). See `SERIES-PLAN.md`. They will bring it to ~13 min.
+| # | Scene | Content | Target | Actual |
+|--:|------:|---------|-------:|-------:|
+| 1 | S1 | What is light? | 30 s | 30.1 |
+| 2 | S1b | Why do we measure polarization? | 26 s | 26.1 |
+| 3 | S2 | Why track E? | 55 s | 54.7 |
+| 4 | S3 | How do we model polarization? | 45 s | 44.1 |
+| 5 | S6 | What the phase controls | 32 s | 32.5 |
+| 6 | S7 | What the amplitude controls | 25 s | 24.6 |
+| 7 | **S7b** | **The polarization ellipse** | **64 s** | **64.2** |
+| 8 | S4 | How do we measure polarization? | 60 s | 60.1 |
+| 9 | **S4b** | **The Stokes parameters** | **96 s** | **96.7** |
+| 10 | S5 | What matter does to polarization | 41 s | 40.9 |
+| 11 | S8 | The Poincaré sphere | 40 s | 39.5 |
+| 12 | S11 | Recap, and the next episode | 52 s | 51.8 |
+| | **Total** | | | **9 min 25 s** |
+
+Every scene is within ~1 s of its target (S7b −0.3, S4b +0.4).
+
+**On the length.** `SERIES-PLAN.md` estimated these two scenes would bring
+Episode 1 to ~13 minutes. They bring it to ~9 min 25 s. The estimate was
+optimistic rather than the scenes being thin: both are paced from their own word
+counts, and padding either to hit a runtime would break the rule that length is
+set by the subject being finished. If the episode should be longer, it needs
+another *question*, not longer holds.

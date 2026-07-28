@@ -45,12 +45,13 @@ Brewster, not a framing device.
 
 ---
 
-## Ep 1 — What can we know about light? (~13 min)
+## Ep 1 — What can we know about light? (~9 min 25 s)
 
 *One idea: a polarization state is two phasors, and every representation is a
 way of writing that down.*
 
-Status: **built** (`projects/02_polarization/`), pending the restructure below.
+Status: **COMPLETE** (`projects/02_polarization/`). All 12 scenes built,
+audited, frame-checked and paced. The restructure is done.
 
 | # | Question | Scene |
 |---|---|---|
@@ -60,26 +61,36 @@ Status: **built** (`projects/02_polarization/`), pending the restructure below.
 | 4 | How do we model polarization? | `s3_phasors` |
 | 5 | What does the phase control? | `s6_phase` |
 | 6 | What does the amplitude control? | `s7_amplitude` |
-| 7 | *What shape does the field actually trace?* | **TO BUILD** — the ellipse |
+| 7 | What shape does the field actually trace? | `s7b_ellipse` ✅ |
 | 8 | How do we measure polarization? | `s4_energy` |
-| 9 | *How many numbers does it take to pin a state down?* | **TO BUILD** — Stokes |
+| 9 | How many numbers pin a state down? | `s4b_stokes` ✅ |
 | 10 | What happens to polarization with matter? | `s5_drift` |
 | 11 | What is the Poincaré sphere? | `s8_poincare` |
 | 12 | What did we learn? + teaser to Ep 2 | `s11_conclusion` |
 
-### The two scenes still to build
+Play order is that table, top to bottom, and is deliberately not numerical:
+scenes keep their build numbers so the cross-references in `SCRIPT.md`,
+`VISUAL-PLAN.md`, the `Makefile` and `scripts/build_series.sh` stay valid.
 
-**The polarization ellipse** (after amplitude/phase). Phase and amplitude are
-currently shown as separate knobs and never combined into the named object:
-azimuth, ellipticity, handedness. That is the standard description of a pure
-state and it is what the sphere's coordinates *are*. Without it the sphere
-arrives slightly unearned.
+### How the two new scenes were forced
 
-**The Stokes parameters.** `s4_energy` derives *one* cross term and stops.
-Completing it means S₀…S₃ and the intensity measurements that give them
-(total, horizontal, 45°, circular). This is what makes P and the sphere land.
-Question framing: *we can measure energies through filters — how many such
-numbers do we need before the state is completely pinned down?*
+**S7b, the ellipse**, is built on an impossibility rather than a definition.
+Two perpendicular sinusoids can trace the whole Lissajous zoo, but only at
+*different* frequencies; one wave means one frequency, and the conic's
+discriminant is then negative for every phase and amplitude. An ellipse is the
+only shape available. It ends on the one thing a frozen ellipse cannot show:
+which way round the field goes.
+
+**S4b, the Stokes parameters**, picks that up directly. Counting measurements
+hits a wall: a linear polarizer reads exactly S₀/2 from circular light *and*
+from unpolarized light at every angle, so S₀, S₁ and S₂ agree exactly on two
+plainly different states. A fourth measurement is forced, not introduced, and
+it is forced by precisely the quantity S7b left dangling. Only afterwards do
+the four readings become J and P.
+
+**On the runtime.** This plan estimated ~13 min for Episode 1; it came out at
+9:25. The estimate was optimistic, not the scenes thin: both are paced from
+their own word counts. Adding length means adding a *question*, not holds.
 
 ---
 
