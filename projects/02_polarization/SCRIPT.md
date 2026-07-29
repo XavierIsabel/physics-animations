@@ -98,7 +98,10 @@ the smooth sinusoid, which is the many-quanta limit rather than a different
 object. Then
 3D E (blue) and B (pink) running left to right, each curve labelled in its own
 colour; the wave then speeds up until it blurs. The title is pinned from the
-first frame, since a fifteen second beat now precedes the wave.
+first frame, since a fifteen second beat now precedes the wave. On the promise
+clause a **forward-reference card** slides into the bottom right corner for
+2.8 s and back out, over the still-travelling wave: a beamsplitter with one
+detector lit, "Never two clicks", "I·2 · Coherence".
 **Bottom:** "It is way too fast for any ordinary detector".
 
 > Light is an excitation of the electromagnetic field. Not a wave and a
@@ -109,6 +112,12 @@ first frame, since a fifteen second beat now precedes the wave.
 > faster than any ordinary detector can follow. So we never watch the field
 > itself. Everything we know about light, we infer from what survives that
 > blur.
+
+> **The narration is unchanged by the card**, deliberately. The card carries
+> the address ("I·2 · Coherence") that the words leave open, so no words were
+> added and S1 stays at 100 words and 48.87 s. That is the whole reason the
+> device is a visual one: a spoken "see episode two" would cost a re-pace of a
+> scene that has already been mis-paced three times.
 
 ---
 

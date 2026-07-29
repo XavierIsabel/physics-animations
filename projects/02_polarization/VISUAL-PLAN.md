@@ -286,11 +286,16 @@ perfectly and was caught only by looking.
 
 ---
 
-# Build brief: the forward-reference card (not yet built)
+# Build brief: the forward-reference card (BUILT in S1)
 
-**Status: specified, nothing built.** Written up because the session that
-designed it ran out of context. Self-contained; a fresh session should be able
-to work from this alone.
+**Status: built and verified in S1.** The helper is `shared/promise.py`, the
+geometry is pinned by `tests/test_promise.py`, and it is applied in
+`s1_wave.py` on the promise clause. S2 is still **not** built: the narration
+question below has not been answered.
+
+The design section below is unchanged, because it is the spec for every future
+card, not a record of this one. What the build settled is recorded in
+"As built" at the end.
 
 ## The problem
 
@@ -348,8 +353,10 @@ duration. Every rule below follows from that.
 
 1. `promise_card(thumbnail, label, destination)` in `shared/`: framed, fixed
    corner, slide in / hold / slide out, and it must never pause the scene.
-2. Apply in S1 on the promise clause.
-3. S2 only if the narration question above has been answered.
+   **Done** (`shared/promise.py`).
+2. Apply in S1 on the promise clause. **Done.**
+3. S2 only if the narration question above has been answered. **Not done**, and
+   it should not be until that decision is made.
 
 ## Two traps this episode has already sprung
 
@@ -374,3 +381,42 @@ S1 is at 100 words / 48.9 s target / 48.87 s rendered. It has been mis-paced
 three times, each time because words changed without the animation being
 re-checked, and once because the *target itself* was wrong. Any narration change
 here must be re-counted, and the scene re-rendered and re-stitched, not assumed.
+
+## As built
+
+What the build settled, over and above the design rules. Everything here is a
+property of the *device*, so a second card must match it rather than re-decide.
+
+- **Corner: bottom right**, card bottom edge at y = -2.85, right edge 0.32 in
+  from the frame edge. The three-band layout leaves only the two bottom corners
+  reliably quiet; right rather than left because the house layout puts a
+  scene's supporting visual on the left, and because a card pointing onward
+  reads better in the direction of reading. `BASE_Y` is set so the card clears
+  the top of a pinned takeaway, which `tests/test_promise.py` checks against
+  the real `conclusion()` helper and the longest takeaway in the series.
+- **Size 2.95 x 2.10**, about 5% of the frame's area. Neither number was
+  chosen: the **width** is set by the label, since three words at the
+  annotation size (22) run to ~2.6 units and the alternative to fitting them is
+  setting the card's only real line in type smaller than anything else in the
+  series; the **height** is set by the picture, because at the first size tried
+  the thumbnail read as a scatter of marks rather than as an experiment, which
+  defeats the point of showing a new image at all.
+- **2.8 s** (0.40 in, 2.00 held, 0.40 out), inside the 2.5 to 3 s window.
+- **S1's card**: a beamsplitter with one detector lit, "Never two clicks",
+  "I·2 · Coherence". The label is the *obstruction* rather than a fact, which
+  is the series' method, and it poses a question instead of answering one. The
+  destination drops the word "Episode" because the narration that triggers the
+  card has just said it; the card's job is only to say which.
+- **The narration did not change**, so S1 is still 100 words and still 48.87 s.
+
+### A third trap, found building this
+
+- **Splitting a beat into more `play()` calls makes it LONGER.** manim rounds
+  every `play()` up to a whole frame, so replacing S1's single 5.0 s travel with
+  five shorter plays added 0.13 s (2 frames at 15 fps) to a scene whose pacing
+  note records three previous mis-pacings. Every part of the card, and the lead
+  before it, is now a whole number of frames at 15 fps, which is also a whole
+  number at 60 fps. `tests/test_promise.py` pins this. **Any future card must
+  be inserted the same way**, taking its 2.8 s out of a beat that already
+  existed rather than adding to one, and the scene's duration re-measured
+  afterwards rather than assumed.
