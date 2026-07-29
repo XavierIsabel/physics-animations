@@ -58,7 +58,7 @@ Every episode carries two names:
 
 | Strand | The question it owns | Ep | Handle | Question title | Directory | Status |
 |---|---|---|---|---|---|---|
-| **I. The Signal** | What is the light carrying? | I·1 | **The State** | What can we know about light? | `02_polarization` | ✅ 9 min 32 s |
+| **I. The Signal** | What is the light carrying? | I·1 | **The State** | What can we know about light? | `02_polarization` | ✅ 9 min 51 s |
 | | | I·2 | **Coherence** | When does a wave remember itself? | `03_coherence` | 2 scenes built |
 | **II. The Encounter** | What does matter do to it? | II·1 | **The Mechanism** | What does matter actually do to light? | `04_matter` | ✅ 13 min 46 s |
 | | | II·2 | **Handedness** | When does matter tell left from right? | — | planned |
@@ -76,7 +76,7 @@ of the strand.
 
 *What is the light carrying, and how much of that can we get at?*
 
-## I·1 · The State — What can we know about light? (9 min 32 s)
+## I·1 · The State — What can we know about light? (9 min 51 s)
 
 *One idea: a polarization state is two phasors, and every representation is a
 way of writing that down.*
@@ -159,6 +159,17 @@ and is deliberately gapped, so nothing has to be renumbered later.
    This is the episode's closer, not an insert; item 7 becomes penultimate.
    It retroactively licenses the classical treatment used in I·1 and throughout
    this episode, which is currently assumed rather than earned.
+
+   Both halves of that claim are now verified numerically and pinned by
+   `tests/test_classicality.py`: |n=36⟩ has ⟨a⟩ = 0 exactly and
+   g2(0) = 0.9722 = 1 − 1/n, against 1 for a coherent state of the *same* mean
+   photon number and 2 for thermal light. Raising n moves g2 towards the
+   classical bound but never reaches it and never buys a field at all, which is
+   the sharpest way to say the count is not the criterion.
+
+   **I·1's S1 already forward-references this beat on screen**, with a
+   beamsplitter thumbnail and the words "Never two clicks". Building it is
+   therefore a promise the series has made to the viewer, not just a plan.
 
    **Placement was contested, and the alternative is III·1.** That episode's
    impossibility is "the count scatters as √N and it belongs to the light, not
@@ -342,15 +353,30 @@ would be planning against nothing.
 
 ---
 
-## Open: the forward-reference card
+## The forward-reference card (built)
 
 A device for mid-episode promises ("a later episode shows where it stops"): a
 small framed thumbnail that overlays the running scene, names its destination
-episode, and slides out without ever pausing the explanation. Specified but not
-built; the full brief, including the design reasoning and the two verification
-traps it must avoid, is at the end of
+episode, and slides out without ever pausing the explanation. **Built**:
+`shared/promise.py`, pinned by `tests/test_promise.py`, first used in I·1's S1.
+The design rules, the reasoning behind each, the verification traps and the
+as-built geometry are all at the end of
 `projects/02_polarization/VISUAL-PLAN.md`.
 
 It is a series-wide device, not an Ep 1 one. Any episode that defers something
 should use the same card, in the same corner, at the same size, since its whole
-economy depends on being recognised rather than re-read.
+economy depends on being recognised rather than re-read. Call
+`promise_card(...).over(scene, under)` rather than hand-rolling one, and take
+its 2.8 s out of a beat that already existed.
+
+**One card exists, and it creates a cross-reference debt.** I·1's S1 now points
+at I·2's closing beat with the words "Never two clicks" over a beamsplitter
+with one detector lit. That beat is only *planned* (item 8 below). If it is
+ever cut, renamed or moved to III·1 (see the placement note there), the card in
+S1 must change with it, and S1 must be re-rendered **and re-stitched**.
+
+Two of the three sanctioned slots are still free, and S1's is the only promise
+in I·1 that is currently on screen. I·1's S2 is a candidate and is deliberately
+**not** built: its debt is not in the narration, so a card there needs new
+words, which changes S2's word count and target. That is a story decision plus
+a re-pace, not a visual one.
