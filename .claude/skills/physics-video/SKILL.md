@@ -10,9 +10,16 @@ conventions here are settled and re-deriving them wastes a session.
 
 ## Where the plan lives
 
-`SERIES-PLAN.md` at the repo root holds the four-episode plan, the per-episode
-question chains and what is built vs still to build. Read it before starting
-any new episode.
+`SERIES-PLAN.md` at the repo root holds the plan, the per-episode question
+chains and what is built vs still to build. Read it before starting any new
+episode, and read it rather than trusting a summary of it, including this one.
+
+It is organised into **strands**, not episodes. Each strand owns one link in
+the chain every optical measurement follows: light is prepared (I) → it meets
+matter (II) → it is collected (III) → it becomes a claim (IV). Episodes are
+numbered inside their strand (I·1, I·2, II·1, ...), so "episode 3" is not a
+thing anyone should say. Directory numbers are creation order and nothing else,
+and are never renumbered; play order is a property of the strand.
 
 ## The three documents
 
