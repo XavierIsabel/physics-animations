@@ -339,3 +339,18 @@ would be planning against nothing.
   padding.
 - **Brewster is explained twice** from different directions (II·1 geometry, II·2
   dipole radiation), which is a feature.
+
+---
+
+## Open: the forward-reference card
+
+A device for mid-episode promises ("a later episode shows where it stops"): a
+small framed thumbnail that overlays the running scene, names its destination
+episode, and slides out without ever pausing the explanation. Specified but not
+built; the full brief, including the design reasoning and the two verification
+traps it must avoid, is at the end of
+`projects/02_polarization/VISUAL-PLAN.md`.
+
+It is a series-wide device, not an Ep 1 one. Any episode that defers something
+should use the same card, in the same corner, at the same size, since its whole
+economy depends on being recognised rather than re-read.

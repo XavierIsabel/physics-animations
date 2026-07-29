@@ -283,3 +283,94 @@ perfectly and was caught only by looking.
 - **Nothing on screen in either new scene is typed in.** Every number, trace
   and arc is computed through `shared.optics` from the state being drawn, so
   the picture and the numbers beside it cannot drift apart.
+
+---
+
+# Build brief: the forward-reference card (not yet built)
+
+**Status: specified, nothing built.** Written up because the session that
+designed it ran out of context. Self-contained; a fresh session should be able
+to work from this alone.
+
+## The problem
+
+Ep 1 makes promises it does not keep in-episode. Today there is exactly **one**
+in the narration: S1's *"Not every state does, and a later episode shows where
+it stops."* The viewer has no signal that this has a home, and a promise with no
+address does not reassure: it reads as hand-waving.
+
+S11's closing teaser already solves the *end-of-episode* case, and solves it
+well, by quoting a beat the viewer has already watched so it reads as "more of
+that". A mid-episode tease cannot do that, because it points forward at
+something not yet seen. It therefore needs a genuinely new image, which is
+exactly why it has to be small, framed and brief.
+
+## The design, and the reasoning behind each rule
+
+What pulls a viewer out of an explanation is **context switching**, not
+duration. Every rule below follows from that.
+
+1. **Overlay, never cut away.** The card slides into a corner while the main
+   animation keeps running underneath. Stop the scene and it reads as an ad
+   break; let it run and it reads as a margin note. This is the biggest lever
+   and the one not to compromise on.
+2. **Identical every time**: same corner, same size, same border treatment. A
+   recurring device costs attention *once, ever*: after the first the viewer
+   recognises the shape and may choose to look or not. This is why it must be
+   ONE helper in `shared/`, not hand-rolled per scene. An instance 10% larger or
+   in a different corner gets re-parsed as new information and the saving is
+   lost.
+3. **Give it an address.** "Later" does not reassure; "Episode 3" does. The
+   reassurance comes from the debt having a destination, not from admitting it
+   exists. Picture, about three words, and the episode.
+4. **Land it on the sentence boundary** where the promise is spoken. That is the
+   natural breath in the narration; placed mid-argument the card competes,
+   placed on the clause it costs nothing.
+5. **Frame it as marginal**: a visible border in `MUTED`, distinct from the
+   diagram's palette. The frame is what says "aside" without a word doing that
+   work.
+6. **Cap at two or three per episode.** Four and the device becomes noise, and
+   the reassurance inverts into "this series keeps deferring things".
+7. **~2.5 to 3 s.** Enough to read three words, short enough not to compete.
+
+## Where it applies
+
+- **S1, at "Not every state does"** points at I·2's closing beat (which is
+  itself only planned; see `SERIES-PLAN.md`). This is the one clear case.
+- **S2 is a candidate but is NOT a free change.** Its debt (we track E because
+  that is what instruments reach, not because B is uninformative; II·2's Faraday
+  pays it off) is **deliberately not on screen**, and the script note says so. A
+  card there needs narration to introduce it, which changes S2's word count,
+  which changes its target. That is a story decision plus a re-pace, not a
+  visual one. **Get a decision before building it.**
+
+## Build steps
+
+1. `promise_card(thumbnail, label, destination)` in `shared/`: framed, fixed
+   corner, slide in / hold / slide out, and it must never pause the scene.
+2. Apply in S1 on the promise clause.
+3. S2 only if the narration question above has been answered.
+
+## Two traps this episode has already sprung
+
+Both cost real time in the session that wrote this brief; do not rediscover
+them.
+
+- **`MANIM_AUDIT=1` is vacuous on S1.** It subclasses `Base3DScene`, which does
+  not mix in `Compose`, so the auditor never runs and zero output means nothing.
+  Check with `Compose in Base3DScene.__mro__`. 3-D scenes are verified by frame
+  sampling, as `references/verify.md` says.
+- **Re-render is not re-stitch.** `media/polarization.mp4` is built by
+  `scripts/build_series.sh` from already-rendered scenes. Re-rendering a scene
+  does NOT update it, and the stale file will play the old scene while the new
+  one sits correct on disk. Compare mtimes: stitch newer than every scene, scene
+  newer than its `.py`. Related: a render that ERRORS leaves the previous `.mp4`
+  in place, so `ffprobe` will happily report a duration for a render that
+  crashed. Grep the render output for `Error|Traceback` as well.
+
+## Pacing note
+
+S1 is at 100 words / 48.9 s target / 48.87 s rendered. It has been mis-paced
+three times, each time because words changed without the animation being
+re-checked, and once because the *target itself* was wrong. Any narration change
+here must be re-counted, and the scene re-rendered and re-stitched, not assumed.
