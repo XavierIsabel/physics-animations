@@ -47,11 +47,12 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     ThreeDAxes, Create, FadeIn, FadeOut, MathTex, ParametricFunction, PI,
-    UP, DOWN, VGroup, ValueTracker, always_redraw, rate_functions,
+    VGroup, ValueTracker, always_redraw, rate_functions,
 )
 
 from shared.scenes import Base3DScene
 from shared.em import EMWave
+from shared.promise import beamsplitter_thumbnail, promise_card
 from shared import theme
 
 AMP, K = 1.3, 2.0
@@ -222,10 +223,46 @@ class S1Wave(Base3DScene):
         self.play(FadeIn(e_lab), FadeIn(b_lab), run_time=0.9)
         self.wait(1.9)
 
+        def travel_anim(seconds, rate=rate_functions.linear):
+            """The wave's own motion for `seconds`, as an animation.
+
+            The phase target is derived from the duration through OMEGA, so a
+            pacing change cannot silently alter how fast the wave travels. The
+            rate_func is set on this animation rather than passed to play(),
+            because a play-level rate_func is applied to every animation in the
+            call and would ease the wave along with whatever rides on top.
+            """
+            return wave.phase.animate(rate_func=rate).set_value(
+                wave.phase.get_value() + OMEGA * seconds)
+
+        def travel(seconds, *extra):
+            self.play(travel_anim(seconds), *extra, run_time=seconds)
+
+        # This beat carries the narration's one unpaid promise: "not every
+        # state does, and a later episode shows where it stops". A promise with
+        # no address reads as hand-waving, so it gets a forward-reference card
+        # naming the episode that pays it off. See shared/promise.py for why
+        # the device looks the way it does.
+        #
+        # The card rides ON TOP of the travelling wave, which is the whole
+        # design: stop the scene for it and it reads as an ad break. The lead
+        # puts it on the sentence boundary where the promise is spoken, and the
+        # three parts still add to the 5.0 s this beat always cost, so S1's
+        # pacing is untouched. (It has been mis-paced three times already; do
+        # not let this be the fourth.)
+        #
+        # `lead` is quoted in frames because manim rounds every play() up to a
+        # whole frame: splitting this beat into five plays with 0.70 s of lead
+        # made the scene 0.13 s longer than the single play it replaced. 10 +
+        # 6 + 30 + 6 + 23 = 75 frames = exactly 5.0 s at 15 fps, and each part
+        # is a whole 60 fps frame too.
         run = 5.0
-        self.play(wave.phase.animate.set_value(
-            wave.phase.get_value() + OMEGA * run),
-            run_time=run, rate_func=rate_functions.linear)
+        lead = 10 / 15
+        card = promise_card(beamsplitter_thumbnail(),
+                            "Never two clicks", "I·2 · Coherence")
+        travel(lead)
+        card.over(self, lambda s: [travel_anim(s)])
+        travel(run - lead - card.TOTAL)
 
         # Ramp the frequency up until the wave blurs; the single line lands
         # with it. (Two earlier lines were cut: the blur makes the point.)
