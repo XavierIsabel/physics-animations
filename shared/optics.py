@@ -135,6 +135,10 @@ def transmitted_intensity(J, analyzer_angle=0.0, element=None) -> float:
 
 
 def coherence_to_stokes(J) -> np.ndarray:
+    """Stokes vector (S0, S1, S2, S3) of a coherence matrix.
+
+    S3 carries this module's sign convention (see the module docstring).
+    """
     J = np.asarray(J, dtype=complex)
     S0 = (J[0, 0] + J[1, 1]).real
     S1 = (J[0, 0] - J[1, 1]).real
@@ -144,6 +148,7 @@ def coherence_to_stokes(J) -> np.ndarray:
 
 
 def degree_of_polarization(J) -> float:
+    """P = sqrt(1 - 4 det J / (tr J)^2): 1 for a pure state, 0 for unpolarized."""
     J = np.asarray(J, dtype=complex)
     tr = (J[0, 0] + J[1, 1]).real
     if tr <= 0:
@@ -152,65 +157,58 @@ def degree_of_polarization(J) -> float:
     return float(np.sqrt(max(0.0, min(1.0, val))))
 
 
-def polarization_ellipse(J) -> dict:
-    """Ellipse traced by the (polarized part of the) real field.
+def _axis_angle(direction) -> float:
+    """Angle of a 2-D axis, folded into (-pi/2, pi/2]: an axis is a line, not a ray."""
+    angle = float(np.arctan2(direction[1], direction[0]))
+    if angle > np.pi / 2:
+        angle -= np.pi
+    elif angle <= -np.pi / 2:
+        angle += np.pi
+    return angle
 
-    Take the dominant eigenvector w (eigenvalue λ) of Hermitian J; the fully
-    polarized Jones vector is v = sqrt(λ)·w. The real field Re(v e^{-iωt})
-    traces θ -> a cos θ + b sin θ with a = Re v, b = Im v.
+
+def _real_field_covariance(J) -> np.ndarray:
+    """Covariance 0.5 Re(J) of the real transverse field, symmetrized against fp drift."""
+    C = 0.5 * np.asarray(J, dtype=complex).real
+    return 0.5 * (C + C.T)
+
+
+def _ellipse(a, b) -> dict:
+    """Semi-axes and tilt of the curve theta -> a cos(theta) + b sin(theta)."""
+    # The curve's second-moment matrix has eigenvalues semi_axis^2 / 2.
+    moments = 0.5 * (np.outer(a, a) + np.outer(b, b))
+    evals, evecs = np.linalg.eigh(moments)  # ascending
+    return {
+        "a": a,
+        "b": b,
+        "semi_major": float(np.sqrt(2.0 * max(evals[1], 0.0))),
+        "semi_minor": float(np.sqrt(2.0 * max(evals[0], 0.0))),
+        "tilt": _axis_angle(evecs[:, 1]),
+    }
+
+
+def polarization_ellipse(J) -> dict:
+    """Ellipse traced by the polarized part of the field.
+
+    Any J splits uniquely into a pure state plus unpolarized light:
+    J = (lam_max - lam_min) w w^dagger + lam_min * I, with w the dominant
+    eigenvector. The polarized part's Jones vector is v = sqrt(lam_max - lam_min) w,
+    so its intensity is P * S0. The real field Re(v e^{+i omega t}) =
+    a cos(omega t) - b sin(omega t), with a = Re v and b = Im v; the returned
+    curve theta -> a cos(theta) + b sin(theta) is the same ellipse traversed
+    backwards, so it gives the shape and tilt but NOT the sense of rotation.
     """
     J = np.asarray(J, dtype=complex)
     vals, vecs = np.linalg.eigh(J)  # ascending
-    v = np.sqrt(max(vals[-1].real, 0.0)) * vecs[:, -1]
-    a = v.real
-    b = v.imag
-    C = 0.5 * (np.outer(a, a) + np.outer(b, b))
-    evals, evecs = np.linalg.eigh(C)  # ascending, real symmetric
-    semi_minor = float(np.sqrt(2.0 * max(evals[0], 0.0)))
-    semi_major = float(np.sqrt(2.0 * max(evals[1], 0.0)))
-    major_axis = evecs[:, 1]
-    tilt = float(np.arctan2(major_axis[1], major_axis[0]))
-    # Normalize tilt into (-pi/2, pi/2] (axis is a line, not a ray).
-    if tilt > np.pi / 2:
-        tilt -= np.pi
-    elif tilt <= -np.pi / 2:
-        tilt += np.pi
-    return {"a": a, "b": b, "semi_major": semi_major, "semi_minor": semi_minor, "tilt": tilt}
-
-
-def covariance_ellipse(J) -> dict:
-    """Peak-amplitude ellipse (sqrt(2)*sigma) of the transverse field, from the
-    FULL covariance 0.5*Re(J). The sqrt(2*eval) semi-axis factor is intentional:
-    it scales the 1-sigma covariance ellipse up to match the pure-state field
-    trajectory (polarization_ellipse), not a plain 1-sigma ellipse. Unlike
-    polarization_ellipse (dominant/polarized part only), this always matches
-    the scatter cloud's orientation and aspect ratio: isotropic J -> circle,
-    linear -> degenerate line. Ellipse is theta -> a cos(theta) + b sin(theta);
-    a, b are the principal semi-axis vectors, so it drops into the same drawing
-    code as polarization_ellipse."""
-    J = np.asarray(J, dtype=complex)
-    C = 0.5 * J.real
-    C = 0.5 * (C + C.T)  # symmetrize against fp drift
-    evals, evecs = np.linalg.eigh(C)  # ascending, real symmetric
-    semi_minor = float(np.sqrt(2.0 * max(evals[0], 0.0)))
-    semi_major = float(np.sqrt(2.0 * max(evals[1], 0.0)))
-    a = semi_major * evecs[:, 1]
-    b = semi_minor * evecs[:, 0]
-    tilt = float(np.arctan2(evecs[1, 1], evecs[0, 1]))
-    if tilt > np.pi / 2:
-        tilt -= np.pi
-    elif tilt <= -np.pi / 2:
-        tilt += np.pi
-    return {"a": a, "b": b, "semi_major": semi_major, "semi_minor": semi_minor, "tilt": tilt}
+    polarized_intensity = max(vals[-1].real - vals[0].real, 0.0)
+    v = np.sqrt(polarized_intensity) * vecs[:, -1]
+    return _ellipse(v.real, v.imag)
 
 
 def sample_transverse_field(J, n, seed=SEED) -> np.ndarray:
     """Seeded real (n,2) samples with covariance 0.5*Re(J) (zero mean)."""
-    J = np.asarray(J, dtype=complex)
-    cov = 0.5 * J.real
-    cov = 0.5 * (cov + cov.T)  # symmetrize against fp drift
     rng = np.random.default_rng(seed)
-    return rng.multivariate_normal(mean=[0.0, 0.0], cov=cov, size=n)
+    return rng.multivariate_normal(mean=[0.0, 0.0], cov=_real_field_covariance(J), size=n)
 
 
 def temporal_g1(field_samples, tau) -> complex:

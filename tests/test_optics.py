@@ -55,29 +55,25 @@ def test_ellipse_linear_is_degenerate():
     assert e["tilt"] == pytest.approx(0.0, abs=1e-9)
 
 
+def test_ellipse_is_the_polarized_part_only():
+    """Semi-axes satisfy major^2 + minor^2 = |v|^2 = P * S0, the polarized intensity.
+
+    J = diag(0.75, 0.25) is half polarized: 0.5 of unpolarized light plus 0.5
+    of horizontal. The dominant eigenvalue alone (0.75) would also count the
+    unpolarized half's horizontal share.
+    """
+    J = np.diag([0.75, 0.25]).astype(complex)
+    e = optics.polarization_ellipse(J)
+    S0 = optics.coherence_to_stokes(J)[0]
+    polarized = optics.degree_of_polarization(J) * S0
+    assert e["semi_major"] ** 2 + e["semi_minor"] ** 2 == pytest.approx(polarized)
+    assert e["semi_major"] == pytest.approx(np.sqrt(0.5))
+
+
 def test_ellipse_45deg_tilt():
     v = np.array([1.0, 1.0], dtype=complex) / np.sqrt(2)
     e = optics.polarization_ellipse(optics.jones_to_coherence(v))
     assert e["tilt"] == pytest.approx(np.pi / 4, abs=1e-6)
-
-
-def test_covariance_ellipse_unpolarized_is_circle():
-    e = optics.covariance_ellipse(np.eye(2, dtype=complex))
-    assert e["semi_major"] == pytest.approx(e["semi_minor"], rel=1e-9)
-    assert e["semi_major"] == pytest.approx(1.0, rel=1e-9)  # sqrt(2*0.5)
-
-
-def test_covariance_ellipse_matches_polarization_for_pure_state():
-    J = optics.jones_to_coherence(np.array([1.1, 0.7j], dtype=complex))
-    ce = optics.covariance_ellipse(J)
-    pe = optics.polarization_ellipse(J)
-    assert ce["semi_major"] == pytest.approx(pe["semi_major"], rel=1e-6)
-    assert ce["semi_minor"] == pytest.approx(pe["semi_minor"], rel=1e-6)
-
-
-def test_covariance_ellipse_linear_is_thin():
-    e = optics.covariance_ellipse(optics.jones_to_coherence(np.array([1.0, 0.0], dtype=complex)))
-    assert e["semi_minor"] == pytest.approx(0.0, abs=1e-9)
 
 
 def test_sampling_reproducible_and_shaped():
