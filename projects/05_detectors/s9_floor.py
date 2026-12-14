@@ -35,8 +35,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
-    Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
+    DOWN, Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
     ValueTracker, always_redraw, rate_functions,
 )
 
@@ -138,8 +137,7 @@ class S9Floor(BaseScene):
                                color=theme.MUTED)
         rate.move_to([-3.55, 2.08, 0])
 
-        cap = self.caption("The source rate never changes")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("The source rate never changes", title)
 
         self.play(FadeIn(cap), FadeIn(source), FadeIn(src_lab), run_time=0.9)
         self.add(stream)
@@ -222,11 +220,8 @@ class S9Floor(BaseScene):
         gate.set_value(1.0)
 
         # ---- the rest of the run, then the spread --------------------------
-        cap2 = self.caption("Photons arrive independently")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Photons arrive independently", title, run_time=0.8)
 
         self.play(shown.animate.set_value(N_WINDOWS), run_time=5.0,
                   rate_func=rate_functions.ease_out_cubic)
@@ -250,11 +245,8 @@ class S9Floor(BaseScene):
         self.wait(9.2)
 
         # ---- change the detector -------------------------------------------
-        cap3 = self.caption("Same light, a different detector")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "Same light, a different detector", title, run_time=0.8)
 
         ghosts = VGroup()
         for j in (1, 2):

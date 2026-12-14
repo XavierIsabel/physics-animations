@@ -34,9 +34,8 @@ import sys
 
 import numpy as np
 from manim import (
-    Dot, FadeIn, FadeOut, Line, ParametricFunction,
+    Dot, FadeIn, Line, ParametricFunction,
     Rectangle, VGroup, ValueTracker, always_redraw, rate_functions,
-    DOWN, UP,
 )
 
 from shared.scenes import BaseScene
@@ -100,20 +99,14 @@ class S2Reflection(BaseScene):
                 t_range=[XL, min(front.get_value(), XR), 0.02],
                 color=theme.ACCENT_1, stroke_width=4)))
 
-        cap = self.caption(
-            "The same charges, still being driven"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("The same charges, still being driven", title)
         self.play(FadeIn(cap), FadeIn(slab), FadeIn(surface), run_time=1.1)
         self.add(charges, incident)
         sweep(X0)
 
         # ---- Beat 2: they radiate backwards as well --------------------------
-        cap2 = self.caption(
-            "and they radiate backwards as well as forwards"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "and they radiate backwards as well as forwards", title, run_time=0.9)
 
         def arcs(direction):
             """Wavelet arcs opening right (+1) or left (-1).
@@ -150,12 +143,8 @@ class S2Reflection(BaseScene):
         self.add(reflected)
         sweep(X_END)
 
-        cap3 = self.caption(
-            "Their backward sum is the reflected beam"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "Their backward sum is the reflected beam", title, run_time=0.9)
 
         lab = self.annotation("reflected: 4% of the energy",
                               color=theme.ACCENT_2)

@@ -22,9 +22,9 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Circle, DashedVMobject, Dot, DoubleArrow, FadeIn, FadeOut, Line,
+    Circle, DashedVMobject, Dot, DoubleArrow, FadeIn, Line,
     ParametricFunction, Rectangle, ValueTracker, always_redraw,
-    rate_functions, DOWN, LEFT, UP,
+    rate_functions, LEFT,
 )
 
 from shared.scenes import BaseScene
@@ -122,9 +122,7 @@ class S4Null(BaseScene):
             color=theme.ACCENT_2).move_to([VIEW_C[0], BAR_Y - 0.5, 0]))
 
         # ---- Beat 1: side on -------------------------------------------------
-        cap = self.caption(
-            "Side on, you see it move, and it is bright"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Side on, you see it move, and it is bright", title)
         self.play(FadeIn(cap), FadeIn(axis), FadeIn(shake), run_time=1.0)
         self.add(charge)
         self.play(FadeIn(charge), FadeIn(pattern), run_time=1.0)
@@ -134,12 +132,8 @@ class S4Null(BaseScene):
         run(9.0)
 
         # ---- Beat 2: swing toward the axis and watch it foreshorten ----------
-        cap2 = self.caption(
-            "Swing toward the line it shakes along"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Swing toward the line it shakes along", title, run_time=0.9)
         # Scene time keeps running through the swing, so the charge never stops
         # oscillating: it is the VIEW that changes, not the motion.
         self.play(th.animate.set_value(np.radians(38)),
@@ -148,12 +142,11 @@ class S4Null(BaseScene):
         run(5.0)
 
         # ---- Beat 3: end on, and it is exactly nothing -----------------------
-        cap3 = self.caption(
-            "End on, it is not moving across your view at all"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "End on, it is not moving across your view at all",
+            title,
+            run_time=0.9)
         # Lands on exactly 0, not near it: the null is exact and S7 spends it.
         self.play(th.animate.set_value(0.0),
                   t.animate.set_value(t.get_value() + 5.0),

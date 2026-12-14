@@ -21,8 +21,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
-    Arrow, Dot, FadeIn, FadeOut, Line, RoundedRectangle, VGroup,
+    Arrow, Dot, FadeIn, Line, RoundedRectangle, VGroup,
 )
 
 from shared import theme
@@ -49,8 +48,7 @@ class S3Options(BaseScene):
         title = self.pin_title("What Are Your Only Three Options?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("One electron, against a noise floor of thousands")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("One electron, against a noise floor of thousands", title)
 
         # ---- the problem, carried over from S2 ------------------------------
         prob_y = 2.05
@@ -65,11 +63,8 @@ class S3Options(BaseScene):
         self.wait(8.0)
 
         # ---- three branches --------------------------------------------------
-        cap2 = self.caption("Three places to attack it, and no others")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Three places to attack it, and no others", title, run_time=0.8)
 
         for i, (name, gi) in enumerate(ROUTES):
             x = CARD_X[i]
@@ -90,11 +85,11 @@ class S3Options(BaseScene):
             self.wait(6.2)
 
         # ---- and which one is right depends on the glass --------------------
-        cap3 = self.caption("Which one is right depends on how much light you have")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Which one is right depends on how much light you have",
+            title,
+            run_time=0.8)
 
         glasses = VGroup()
         names = VGroup()

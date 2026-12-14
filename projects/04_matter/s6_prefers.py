@@ -30,8 +30,8 @@ import sys
 
 import numpy as np
 from manim import (
-    FadeIn, FadeOut, Rectangle, ValueTracker, always_redraw,
-    rate_functions, DOWN, LEFT, UP,
+    FadeIn, Rectangle, ValueTracker, always_redraw,
+    rate_functions, LEFT,
 )
 
 from shared.scenes import BaseScene
@@ -60,21 +60,16 @@ class S6Prefers(BaseScene):
         s_dip = IF.s_dipoles()
         p_dip = always_redraw(lambda: IF.p_dipoles(th.get_value()))
 
-        cap = self.caption(
-            "Unpolarized light drives the charges every which way"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Unpolarized light drives the charges every which way", title)
         self.play(FadeIn(cap), FadeIn(surf), run_time=1.1)
         self.add(rays)
         self.play(FadeIn(rays), run_time=1.0)
         self.wait(6.0)
 
         # ---- the two families ------------------------------------------------
-        cap2 = self.caption(
-            "Split them: across the page, and in it"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Split them: across the page, and in it", title, run_time=0.9)
         self.add(p_dip)
         self.play(FadeIn(s_dip), FadeIn(p_dip), run_time=1.1)
         self.wait(5.0)
@@ -105,12 +100,8 @@ class S6Prefers(BaseScene):
             f"incidence {np.degrees(th.get_value()):.0f}°", color=theme.MUTED
         ).move_to([BAR_X + BAR_W / 2, -1.72, 0]))
 
-        cap3 = self.caption(
-            "Now look at each from where the reflection goes"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "Now look at each from where the reflection goes", title, run_time=0.9)
         self.add(s_fill, p_fill, dop, angle_lab)
         self.play(FadeIn(s_bg), FadeIn(s_lab), FadeIn(p_bg), FadeIn(p_lab),
                   FadeIn(dop), FadeIn(angle_lab), run_time=1.2)

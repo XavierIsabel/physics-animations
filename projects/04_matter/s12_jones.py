@@ -95,7 +95,7 @@ class S12Jones(Base3DScene):
         self.add_fixed_in_frame_mobjects(length)
 
         def beat(text, *anims, run_time=6.0, hold=3.0):
-            cap = self.caption(text).next_to(title, DOWN, buff=0.34)
+            cap = self.subtitle(text, title)
             self.add_fixed_in_frame_mobjects(cap)
             self.play(FadeIn(cap), run_time=0.8)
             if anims:

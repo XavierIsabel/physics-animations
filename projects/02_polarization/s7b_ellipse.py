@@ -91,9 +91,8 @@ class S7bEllipse(BaseScene):
         self.play(FadeIn(title), run_time=1.0)
 
         # ---- Beat 1: the zoo, as the foil -----------------------------------
-        cap = self.caption(
-            "Two perpendicular oscillations can trace all of these"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Two perpendicular oscillations can trace all of these", title)
 
         frames, curves, ratios = VGroup(), VGroup(), VGroup()
         for i, ((nx, ny, ph), label, _) in enumerate(ZOO):
@@ -109,12 +108,11 @@ class S7bEllipse(BaseScene):
         self.wait(4.4)
 
         # ---- Beat 2: same frequency rules the whole zoo out ------------------
-        cap2 = self.caption(
-            "But only if the two run at different frequencies"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25),
-                  FadeIn(cap2, shift=UP * 0.25), run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "But only if the two run at different frequencies",
+            title,
+            run_time=0.9)
         self.wait(3.6)
 
         # The collapse IS the argument: force the frequencies equal and every
@@ -130,9 +128,8 @@ class S7bEllipse(BaseScene):
         # The caption turns over WITH the collapse, not several seconds after
         # it: a premise still on screen while its consequence has already
         # played reads as the picture having moved on without the words.
-        cap3 = self.caption(
-            "One wave, so one frequency: the zoo is not available"
-        ).next_to(title, DOWN, buff=0.34)
+        cap3 = self.subtitle(
+            "One wave, so one frequency: the zoo is not available", title)
         self.play(
             *[Transform(c, t) for c, t in zip(curves, targets)],
             *[FadeOut(r) for r in ratios],
@@ -218,9 +215,8 @@ class S7bEllipse(BaseScene):
         self.remove(ellipse)
         self.add(pair)
 
-        cap4 = self.caption(
-            "Same ellipse, and the picture cannot tell them apart"
-        ).next_to(title, DOWN, buff=0.34)
+        cap4 = self.subtitle(
+            "Same ellipse, and the picture cannot tell them apart", title)
         self.play(FadeIn(cap4), run_time=0.9)
         self.wait(3.2)
 

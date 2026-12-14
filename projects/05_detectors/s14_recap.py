@@ -29,7 +29,7 @@ import pathlib
 import sys
 
 from manim import (
-    DOWN, UP,
+    UP,
     FadeIn, FadeOut, MathTex, RoundedRectangle, VGroup,
 )
 
@@ -54,8 +54,8 @@ class S14Recap(BaseScene):
         title = self.pin_title("What Did We Learn?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Photons in, electrons out, and one expression for it")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Photons in, electrons out, and one expression for it", title)
 
         eq = MathTex(
             r"\mathrm{SNR} \;=\; \frac{\eta N}{\sqrt{",
@@ -88,19 +88,21 @@ class S14Recap(BaseScene):
             self.wait(6.4)
 
         # ---- whichever is largest is the only one worth fixing ---------------
-        cap2 = self.caption("Whichever term is largest is the only one worth fixing")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  FadeOut(gloss), run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "Whichever term is largest is the only one worth fixing",
+            title,
+            FadeOut(gloss),
+            run_time=0.9)
         self.wait(5.2)
 
         # ---- back to where it started ----------------------------------------
-        cap3 = self.caption("But the sample fixed your budget before you arrived")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  eq.animate.scale(0.44).move_to([0, 1.72, 0]), run_time=1.1)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "But the sample fixed your budget before you arrived",
+            title,
+            eq.animate.scale(0.44).move_to([0, 1.72, 0]),
+            run_time=1.1)
 
         row = P.glass_row([0, -0.75, 0], gap=3.15, scale=1.20)
         names = VGroup(*[

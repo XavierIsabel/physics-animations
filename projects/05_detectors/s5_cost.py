@@ -26,7 +26,6 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
     DashedLine, Dot, FadeIn, FadeOut, Line, Rectangle, VGroup,
 )
 
@@ -57,8 +56,7 @@ class S5Cost(BaseScene):
         title = self.pin_title("What Does Multiplication Cost?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Every collision in the cascade is a coin flip")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Every collision in the cascade is a coin flip", title)
 
         mean_line = DashedLine([BAR_X[0] - 0.75, BAR_Y0 + BAR_UNIT, 0],
                                [BAR_X[-1] + 0.75, BAR_Y0 + BAR_UNIT, 0],
@@ -74,11 +72,7 @@ class S5Cost(BaseScene):
         self.wait(6.6)
 
         # ---- five identical photons, five different answers -----------------
-        cap2 = self.caption("Same photon in, every time")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(cap, "Same photon in, every time", title, run_time=0.8)
 
         phase_a = VGroup()
         for x, g in zip(BAR_X, FIVE):
@@ -98,11 +92,7 @@ class S5Cost(BaseScene):
         self.wait(2.4)
 
         # ---- and it is a distribution, not five accidents -------------------
-        cap3 = self.caption("Gain is never free")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(cap, "Gain is never free", title, run_time=0.8)
 
         counts, _ = np.histogram(MANY / MEAN, bins=BINS)
         norm = counts.max()
@@ -132,13 +122,14 @@ class S5Cost(BaseScene):
         self.wait(6.0)
 
         # ---- the fork the fuzz forces ---------------------------------------
-        cap4 = self.caption("Push it a little, or push it past breakdown")
-        cap4.next_to(title, DOWN, buff=0.34)
         old = VGroup(base, mean_line, mean_lab, haxis, hticks, hist, hlab,
                      phase_a)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap4, shift=UP * 0.25),
-                  FadeOut(old), run_time=1.0)
-        cap = cap4
+        cap = self.swap_subtitle(
+            cap,
+            "Push it a little, or push it past breakdown",
+            title,
+            FadeOut(old),
+            run_time=1.0)
 
         apd = self._pulse_train(1.10, proportional=True)
         apd_lab = self.annotation("below breakdown: still proportional, still fuzzy",

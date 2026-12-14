@@ -34,7 +34,6 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
     Dot, FadeIn, FadeOut, Line, VGroup, ValueTracker, always_redraw,
     rate_functions,
 )
@@ -94,8 +93,7 @@ class S1Lumps(BaseScene):
             for i in range(3)
         ])
 
-        cap = self.caption("One lamp, three fluorophores")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("One lamp, three fluorophores", title)
 
         self.play(FadeIn(cap), FadeIn(lamp), run_time=0.9)
         self.add(row)
@@ -132,25 +130,29 @@ class S1Lumps(BaseScene):
                               fill_opacity=1.0 - age / 0.34))
             return g
 
-        cap2 = self.caption("The glow stops being smooth")
-        cap2.next_to(title, DOWN, buff=0.34)
         flashes = always_redraw(flashes_now)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  bright.animate.set_value(0.0), run_time=1.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "The glow stops being smooth",
+            title,
+            bright.animate.set_value(0.0),
+            run_time=1.8)
         self.add(flashes)
         self.wait(12.4)
 
         # ---- and the detector never saw the wave anyway ---------------------
         # The other two glasses clear out: from here the episode is about one
         # detector looking at one sample, and the wave beat needs the room.
-        cap3 = self.caption("Nothing follows a field this fast")
-        cap3.next_to(title, DOWN, buff=0.34)
         keep = VGroup(*[m for i, m in enumerate(labels) if i == 0])
         drop = VGroup(*[m for i, m in enumerate(labels) if i != 0])
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  FadeOut(drop), FadeOut(lamp), FadeOut(rate), run_time=1.0)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Nothing follows a field this fast",
+            title,
+            FadeOut(drop),
+            FadeOut(lamp),
+            FadeOut(rate),
+            run_time=1.0)
         rate.clear_updaters()
         row.clear_updaters()
         self.remove(row)

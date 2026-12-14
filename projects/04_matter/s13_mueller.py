@@ -84,7 +84,7 @@ class S13Mueller(Base3DScene):
             live = new
 
         def caption_beat(text):
-            cap = self.caption(text).next_to(title, DOWN, buff=0.34)
+            cap = self.subtitle(text, title)
             self.add_fixed_in_frame_mobjects(cap)
             self.play(FadeIn(cap), run_time=0.8)
             return cap

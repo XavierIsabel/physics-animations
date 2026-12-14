@@ -25,8 +25,7 @@ import pathlib
 import sys
 
 from manim import (
-    DOWN, UP,
-    Arrow, Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
+    DOWN, Arrow, Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
     rate_functions,
 )
 
@@ -49,8 +48,7 @@ class S8Photodiode(BaseScene):
         title = self.pin_title("What If You Have Plenty of Light?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("A photon in, an electron out, and nothing else")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("A photon in, an electron out, and nothing else", title)
 
         glass = P.glass(0, [-6.20, JY, 0]).scale(0.92)
         glass_lab = self.annotation("tonic water", color=theme.MUTED)
@@ -92,11 +90,11 @@ class S8Photodiode(BaseScene):
         self.wait(16.0)
 
         # ---- plenty of light: the photodiode wins --------------------------
-        cap2 = self.caption("Given plenty of photons, the diode wins outright")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "Given plenty of photons, the diode wins outright",
+            title,
+            run_time=0.8)
 
         axis = Line([B_X[0] - 1.30, BX0, 0], [B_X[1] + 1.30, BX0, 0],
                     color=theme.MUTED, stroke_width=2)
@@ -121,13 +119,14 @@ class S8Photodiode(BaseScene):
         self.wait(15.0)
 
         # ---- one photon: the photodiode loses completely -------------------
-        cap3 = self.caption("Now give each of them exactly one photon")
-        cap3.next_to(title, DOWN, buff=0.34)
         old = VGroup(glass, glass_lab, bulk, depletion, field, si_lab,
                      electron, hole, axis, bars, qe_lab)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  FadeOut(old), run_time=1.0)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Now give each of them exactly one photon",
+            title,
+            FadeOut(old),
+            run_time=1.0)
 
         panels = VGroup()
         for x, name, colour in ((-3.55, "photodiode", theme.ACCENT_2),

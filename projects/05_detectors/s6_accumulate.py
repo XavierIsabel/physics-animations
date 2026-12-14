@@ -23,7 +23,6 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
     FadeIn, FadeOut, Line, Rectangle, VGroup, ValueTracker,
     always_redraw, rate_functions,
 )
@@ -48,8 +47,7 @@ class S6Accumulate(BaseScene):
         title = self.pin_title("Can You Just Wait Instead?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Same photons, two ways of reading them")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Same photons, two ways of reading them", title)
 
         exposure = ValueTracker(0.0)
 
@@ -97,11 +95,8 @@ class S6Accumulate(BaseScene):
         self.wait(8.0)
 
         # ---- what that does to the arithmetic --------------------------------
-        cap2 = self.caption("Doubling the exposure doubles only one of them")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Doubling the exposure doubles only one of them", title, run_time=0.8)
 
         axis = Line([SIG_X - 1.25, BAR_Y0, 0], [RN_X + 1.25, BAR_Y0, 0],
                     color=theme.MUTED, stroke_width=2)
@@ -132,11 +127,8 @@ class S6Accumulate(BaseScene):
         self.wait(9.0)
 
         # ---- a million of them side by side ----------------------------------
-        cap3 = self.caption("A million of these, side by side")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "A million of these, side by side", title, run_time=0.8)
 
         rng = np.random.default_rng(17)
         grid = VGroup()

@@ -25,8 +25,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Dot, DoubleArrow, FadeIn, FadeOut, Line, VGroup, ValueTracker,
-    always_redraw, rate_functions, DOWN, UP,
+    Dot, DoubleArrow, FadeIn, Line, VGroup, ValueTracker,
+    always_redraw, rate_functions,
 )
 
 from shared.scenes import BaseScene
@@ -100,9 +100,7 @@ class S9Polarizer(BaseScene):
             color=theme.HIGHLIGHT).move_to(OUT_C + np.array([0, -1.35, 0])))
 
         # ---- Beat 1: write the guess down ------------------------------------
-        cap = self.caption(
-            "Almost everyone pictures a picket fence"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Almost everyone pictures a picket fence", title)
         guess = self.annotation(
             "the guess: it passes when it lines up with the gaps",
             color=theme.MUTED)
@@ -116,22 +114,17 @@ class S9Polarizer(BaseScene):
         run(7.4)
 
         # ---- Beat 2: run it, along the wires ---------------------------------
-        cap2 = self.caption(
-            "Along the wires, the charges run free and it is absorbed"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "Along the wires, the charges run free and it is absorbed",
+            title,
+            run_time=0.9)
         self.play(FadeIn(charges), run_time=0.8)
         run(10.6)
 
         # ---- Beat 3: and across them -----------------------------------------
-        cap3 = self.caption(
-            "Across them the charges have nowhere to go"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "Across them the charges have nowhere to go", title, run_time=0.9)
         self.play(phi.animate.set_value(0.0),
                   t.animate.set_value(t.get_value() + 8.0),
                   run_time=8.0, rate_func=rate_functions.ease_in_out_sine)
@@ -141,12 +134,8 @@ class S9Polarizer(BaseScene):
         strike = Line(guess.get_left() + np.array([-0.12, 0, 0]),
                       guess.get_right() + np.array([0.12, 0, 0]),
                       color=theme.NEGATIVE, stroke_width=4)
-        cap4 = self.caption(
-            "It passes across the wires, not along them"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap4, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap4
+        cap = self.swap_subtitle(
+            cap, "It passes across the wires, not along them", title, run_time=0.9)
         self.play(FadeIn(strike), guess.animate.set_opacity(0.4), run_time=1.0)
         run(7.4)
 

@@ -59,6 +59,8 @@ MATH_DISPLAY_SIZE = 72        # the one hero equation a scene lands on
 # --- Layout ------------------------------------------------------------------
 TITLE_TO_EDGE = 0.5           # buffer for titles pinned to the top edge
 CONCLUSION_TO_EDGE = 0.45     # buffer for takeaways pinned to the bottom edge
+SUBTITLE_TO_TITLE = 0.34      # gap between the title and the caption under it
+SUBTITLE_SHIFT = 0.25         # how far a subtitle slides as it is swapped
 
 
 def glow(mobject, color=None, layers=4, width=8, base_opacity=0.35):

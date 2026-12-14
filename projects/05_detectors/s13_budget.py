@@ -29,7 +29,6 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
     Arrow, FadeIn, FadeOut, Line, Rectangle, VGroup, ValueTracker,
     always_redraw, rate_functions,
 )
@@ -65,8 +64,7 @@ class S13Budget(BaseScene):
         title = self.pin_title("How Many Photons Does the Sample Owe You?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Riboflavin does not survive being looked at")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Riboflavin does not survive being looked at", title)
 
         t = ValueTracker(0.0)
 
@@ -94,11 +92,8 @@ class S13Budget(BaseScene):
         self.wait(17.0)
 
         # ---- the race --------------------------------------------------------
-        cap2 = self.caption("A brighter lamp does not buy more photons")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "A brighter lamp does not buy more photons", title, run_time=0.8)
 
         axis = Line([LEFT_X - 1.9, BAR_Y0, 0], [RIGHT_X + 1.9, BAR_Y0, 0],
                     color=theme.MUTED, stroke_width=2)
@@ -130,12 +125,13 @@ class S13Budget(BaseScene):
         self.wait(12.0)
 
         # ---- and it is shared four ways --------------------------------------
-        cap3 = self.caption("And one budget has to cover four things at once")
-        cap3.next_to(title, DOWN, buff=0.34)
         old = VGroup(lamps, heads, axis, ceiling, ceil_lab)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  FadeOut(old), run_time=1.0)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "And one budget has to cover four things at once",
+            title,
+            FadeOut(old),
+            run_time=1.0)
         for m in (glasses, bars, totals):
             m.clear_updaters()
         self.play(FadeOut(glasses), FadeOut(bars), FadeOut(totals),

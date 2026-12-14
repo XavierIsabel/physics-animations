@@ -29,7 +29,7 @@ import sys
 import numpy as np
 from manim import (
     Angle, Circle, FadeIn, FadeOut, Line, ValueTracker,
-    always_redraw, rate_functions, DOWN, UP,
+    always_redraw, rate_functions,
 )
 
 from shared.scenes import BaseScene
@@ -71,9 +71,8 @@ class S7Brewster(BaseScene):
             f"incidence {np.degrees(th.get_value()):.1f}°", color=theme.MUTED
         ).move_to([2.55, 0.35, 0]))
 
-        cap = self.caption(
-            "How far is the in-page axis from the reflected ray?"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "How far is the in-page axis from the reflected ray?", title)
         self.play(FadeIn(cap), FadeIn(surf), run_time=1.1)
         self.add(rays, p_dip, gap, bright, ang_lab)
         self.play(FadeIn(rays), FadeIn(p_dip), run_time=1.0)
@@ -81,12 +80,11 @@ class S7Brewster(BaseScene):
         self.wait(7.6)
 
         # ---- close it -------------------------------------------------------
-        cap2 = self.caption(
-            "Swing until the reflected and transmitted rays are square"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "Swing until the reflected and transmitted rays are square",
+            title,
+            run_time=0.9)
         # Lands on Brewster exactly, so the readout reads 0.0000 rather than
         # something small: the whole point is that this is a zero, not a dip.
         self.play(th.animate.set_value(BREWSTER), run_time=8.5,
@@ -101,12 +99,11 @@ class S7Brewster(BaseScene):
         self.wait(8.4)
 
         # ---- so the reflected beam is one polarization only ------------------
-        cap3 = self.caption(
-            "Nothing is emitted that way, so the reflection goes out"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Nothing is emitted that way, so the reflection goes out",
+            title,
+            run_time=0.9)
 
         ring = Circle(radius=DISC_R, color=theme.MUTED, stroke_width=2,
                       stroke_opacity=0.4).move_to(DISC_C)

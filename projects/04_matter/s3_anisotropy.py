@@ -33,9 +33,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Angle, Arrow, Circle, DashedVMobject, Dot, Ellipse, FadeIn, FadeOut, Line,
+    Angle, Arrow, Circle, DashedVMobject, Dot, Ellipse, FadeIn, Line,
     ValueTracker, VGroup, always_redraw, rate_functions,
-    DOWN, UP,
 )
 
 from shared.scenes import BaseScene
@@ -132,9 +131,7 @@ class S3Anisotropy(BaseScene):
         out_lab.move_to(OUT_C + np.array([1.35, -0.95, 0]))
 
         # ---- Beat 1: the puzzle, in the isotropic case -----------------------
-        cap = self.caption(
-            "Push a free charge and it moves along the push"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Push a free charge and it moves along the push", title)
         self.play(FadeIn(cap), FadeIn(wells), FadeIn(nucleus), run_time=1.2)
         self.play(FadeIn(push), FadeIn(push_lab), run_time=0.9)
         self.add(resp, resp_lab, gap)
@@ -145,12 +142,11 @@ class S3Anisotropy(BaseScene):
         self.wait(8.0)
 
         # ---- Beat 2: but a bound charge sits in a structure -------------------
-        cap2 = self.caption(
-            "But a bound charge gives more easily one way than another"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "But a bound charge gives more easily one way than another",
+            title,
+            run_time=0.9)
         self.wait(5.0)
 
         # The whole demonstration: soften one axis and watch the response leave
@@ -161,12 +157,8 @@ class S3Anisotropy(BaseScene):
         self.wait(7.2)
 
         # ---- Beat 3: so the light that leaves is differently polarized -------
-        cap3 = self.caption(
-            "so it radiates along the way it moved"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "so it radiates along the way it moved", title, run_time=0.9)
 
         angle_mark = always_redraw(lambda: Angle(
             Line(WELL_C, WELL_C + np.array(

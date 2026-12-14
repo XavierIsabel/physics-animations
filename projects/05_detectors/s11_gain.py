@@ -30,7 +30,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
+    UP,
     DashedLine, Dot, FadeIn, FadeOut, Line, VGroup, ValueTracker,
     always_redraw, rate_functions,
 )
@@ -61,8 +61,7 @@ class S11Gain(BaseScene):
         title = self.pin_title("When Does Gain Start Hurting?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("The same crossing, with a number on it")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("The same crossing, with a number on it", title)
 
         axes = P.noise_axes()
         read, shot, total = P.noise_curves(P.SIGMA_R)
@@ -105,22 +104,20 @@ class S11Gain(BaseScene):
             self._readout_text(op.get_value(), gain_on.get_value()),
             color=theme.FG).scale(0.95).move_to([READ_X, READ_Y, 0]))
 
-        cap2 = self.caption("Below the crossing, gain is free money")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Below the crossing, gain is free money", title, run_time=0.8)
         self.add(marker, readout)
         self.wait(2.2)
         self.play(gain_on.animate.set_value(1.0), run_time=1.0)
         self.wait(8.8)
 
         # ---- and above it, the same switch costs you --------------------------
-        cap3 = self.caption("Above it, the same switch costs you")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  gain_on.animate.set_value(0.0), run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Above it, the same switch costs you",
+            title,
+            gain_on.animate.set_value(0.0),
+            run_time=0.9)
         self.play(op.animate.set_value(N_HIGH), run_time=2.0,
                   rate_func=rate_functions.ease_in_out_sine)
         self.wait(3.0)
@@ -128,11 +125,12 @@ class S11Gain(BaseScene):
         self.wait(11.2)
 
         # ---- and you can walk yourself across the line -----------------------
-        cap4 = self.caption("And the crossing is not a property of your sample")
-        cap4.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap4, shift=UP * 0.25),
-                  gain_on.animate.set_value(0.0), run_time=0.9)
-        cap = cap4
+        cap = self.swap_subtitle(
+            cap,
+            "And the crossing is not a property of your sample",
+            title,
+            gain_on.animate.set_value(0.0),
+            run_time=0.9)
         self.play(op.animate.set_value(N_LOW), run_time=1.4)
         self.wait(3.0)
 

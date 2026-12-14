@@ -28,8 +28,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
-    DashedLine, Dot, FadeIn, FadeOut, Line, VGroup,
+    DashedLine, Dot, FadeIn, Line, VGroup,
 )
 
 from shared import theme
@@ -47,8 +46,8 @@ class S10Winning(BaseScene):
         title = self.pin_title("So What Does Winning Look Like?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Not less noise: the detector's noise below the light's")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Not less noise: the detector's noise below the light's", title)
 
         axes = P.noise_axes()
         xlab = self.annotation("photons detected →", color=theme.MUTED)
@@ -85,11 +84,8 @@ class S10Winning(BaseScene):
         self.wait(5.4)
 
         # ---- what you actually measure ---------------------------------------
-        cap2 = self.caption("What you measure is whichever of them is larger")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "What you measure is whichever of them is larger", title, run_time=0.8)
 
         self.play(FadeIn(total), run_time=1.4)
 
@@ -116,11 +112,8 @@ class S10Winning(BaseScene):
         self.wait(9.4)
 
         # ---- and only now does it get a name ---------------------------------
-        cap3 = self.caption("And only then does collecting more photons help")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "And only then does collecting more photons help", title, run_time=0.8)
 
         named = self.annotation("shot-noise limited", color=theme.HIGHLIGHT)
         named.move_to([cross_x + 3.35, P.NP_Y0 + 2.55, 0])

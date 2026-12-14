@@ -26,8 +26,7 @@ import pathlib
 import sys
 
 from manim import (
-    DOWN, UP,
-    Arrow, Dot, FadeIn, FadeOut, Line, Polygon, Rectangle, ValueTracker, always_redraw, rate_functions,
+    Arrow, Dot, FadeIn, Line, Polygon, Rectangle, ValueTracker, always_redraw, rate_functions,
 )
 
 from shared import theme
@@ -54,8 +53,7 @@ class S2Electron(BaseScene):
         title = self.pin_title("How Do You Weigh One Electron?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("One photon frees exactly one electron")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("One photon frees exactly one electron", title)
 
         # ---- photon in, electron out ---------------------------------------
         slab = Rectangle(width=0.55, height=1.25, stroke_color=theme.MUTED,
@@ -75,11 +73,8 @@ class S2Electron(BaseScene):
         self.wait(9.4)
 
         # ---- a wire and an amplifier, because you have to -------------------
-        cap2 = self.caption("Something has to turn it into a number")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Something has to turn it into a number", title, run_time=0.8)
 
         wire = Line([SLAB_X + 0.30, BEAM_Y, 0], [AMP_X - 0.42, BEAM_Y, 0],
                     color=theme.MUTED, stroke_width=3)
@@ -98,11 +93,8 @@ class S2Electron(BaseScene):
         self.wait(8.8)
 
         # ---- the hiss it brings with it -------------------------------------
-        cap3 = self.caption("Every amplifier has its own hiss")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "Every amplifier has its own hiss", title, run_time=0.8)
 
         # Amplitude 0.15, not 0.40: at 0.40 the trace spiked into the caption
         # band and swamped the bar comparison, which is the actual content.
@@ -115,11 +107,8 @@ class S2Electron(BaseScene):
         self.wait(5.8)
 
         # ---- now draw both to the same scale --------------------------------
-        cap4 = self.caption("Now draw both to the same scale")
-        cap4.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap4, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap4
+        cap = self.swap_subtitle(
+            cap, "Now draw both to the same scale", title, run_time=0.8)
 
         top = ValueTracker(AXIS_START)     # electrons at the top of the axis
         show_hiss = ValueTracker(0.0)

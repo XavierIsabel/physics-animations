@@ -44,7 +44,7 @@ from manim import (
     NumberPlane, ParametricFunction, Rectangle, SurroundingRectangle,
     VGroup, ValueTracker,
     Write, always_redraw, rate_functions,
-    DOWN, LEFT, RIGHT, UP,
+    DOWN, LEFT, RIGHT,
 )
 
 from shared.scenes import BaseScene
@@ -79,9 +79,7 @@ class S4bStokes(BaseScene):
         S = optics.coherence_to_stokes(J)
 
         # ---- Beat 1: start counting -----------------------------------------
-        cap = self.caption(
-            "One filter, one reading: start counting"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("One filter, one reading: start counting", title)
 
         plane = NumberPlane(
             x_range=[-2.4, 2.4], y_range=[-2.4, 2.4],
@@ -139,9 +137,7 @@ class S4bStokes(BaseScene):
                   FadeOut(readout), FadeOut(lines), FadeOut(values),
                   FadeOut(cap), run_time=1.0)
 
-        cap = self.caption(
-            "Three numbers. Now spin the analyzer on these two"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Three numbers. Now spin the analyzer on these two", title)
         self.play(FadeIn(cap), run_time=0.8)
 
         J_circ = optics.jones_to_coherence(CIRC)
@@ -226,12 +222,12 @@ class S4bStokes(BaseScene):
         self.wait(7.2)
 
         # ---- Beat 3: so measure something that cares about rotation ----------
-        cap2 = self.caption(
-            "So add a quarter wave delay ahead of it"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  FadeOut(verdict), run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "So add a quarter wave delay ahead of it",
+            title,
+            FadeOut(verdict),
+            run_time=0.9)
 
         plates = VGroup(*[self._plate(cx, BADGE_Y, PH) for cx in (-PX, PX)])
         self.play(FadeIn(plates), run_time=0.9)
@@ -281,9 +277,8 @@ class S4bStokes(BaseScene):
         self.play(FadeIn(box), run_time=0.6)
         self.wait(4.2)
 
-        cap = self.caption(
-            "Four is not a coincidence: it is all of the correlation matrix"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Four is not a coincidence: it is all of the correlation matrix", title)
         recon = MathTex(
             r"J \;=\; \tfrac{1}{2}\begin{pmatrix}"
             r"S_0 + S_1 & S_2 + iS_3\\ S_2 - iS_3 & S_0 - S_1"

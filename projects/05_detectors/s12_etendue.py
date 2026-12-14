@@ -30,8 +30,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
-    Ellipse, FadeIn, FadeOut, Line, Polygon, Rectangle, VGroup, ValueTracker,
+    Ellipse, FadeIn, Line, Polygon, Rectangle, VGroup, ValueTracker,
     always_redraw, rate_functions,
 )
 
@@ -57,8 +56,8 @@ class S12Etendue(BaseScene):
         title = self.pin_title("Then Why Does an Old Tube Still Win?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Milk emits from its whole volume, in every direction")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Milk emits from its whole volume, in every direction", title)
 
         milk = P.glass(2, [SRC_X, SRC_Y, 0]).scale(1.15)
         milk_lab = self.annotation("milk", color=theme.MUTED)
@@ -82,11 +81,8 @@ class S12Etendue(BaseScene):
         self.wait(11.0)
 
         # ---- the spectrometer's acceptance ----------------------------------
-        cap2 = self.caption("The slit accepts one cone, and only that cone")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "The slit accepts one cone, and only that cone", title, run_time=0.8)
 
         slit = VGroup(
             Rectangle(width=0.22, height=1.35, stroke_width=0,
@@ -160,11 +156,8 @@ class S12Etendue(BaseScene):
         self.wait(9.6)
 
         # ---- grow the lens: nothing happens ---------------------------------
-        cap3 = self.caption("A bigger lens does not widen it")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "A bigger lens does not widen it", title, run_time=0.8)
 
         collected = always_redraw(lambda: self.annotation(
             f"reaching the detector: {self._through(dist.get_value()):.2f} ×",
@@ -176,22 +169,16 @@ class S12Etendue(BaseScene):
         self.wait(12.4)
 
         # ---- get closer: it quadruples --------------------------------------
-        cap4 = self.caption("Halve the working distance, and it quadruples")
-        cap4.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap4, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap4
+        cap = self.swap_subtitle(
+            cap, "Halve the working distance, and it quadruples", title, run_time=0.8)
         self.play(lens_r.animate.set_value(ACCEPT_AT_LENS), run_time=1.0)
         self.play(dist.animate.set_value(0.5), run_time=2.6,
                   rate_func=rate_functions.ease_in_out_sine)
         self.wait(12.8)
 
         # ---- and the arithmetic that follows ---------------------------------
-        cap5 = self.caption("Efficiency is capped. Collection is not")
-        cap5.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap5, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap5
+        cap = self.swap_subtitle(
+            cap, "Efficiency is capped. Collection is not", title, run_time=0.8)
 
         self.wait(7.9)
 

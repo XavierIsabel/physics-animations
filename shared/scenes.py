@@ -124,6 +124,11 @@ class Typography:
             mob.next_to(above, UP, buff=buff)
         return self._in_column(mob, column) if column else self._fit(mob)
 
+    def subtitle(self, text: str, title, color=None):
+        """A caption sitting just under the scene's title."""
+        return self.caption(text, color=color).next_to(
+            title, DOWN, buff=theme.SUBTITLE_TO_TITLE)
+
     def definition(self, term: str, body, term_color=None):
         """A centred, dictionary-style definition card.
 
@@ -226,6 +231,18 @@ class BaseScene(Compose, Scene, Typography):
             self.play(FadeIn(group[1], shift=UP * 0.2))
         self.wait(hold)
         self.play(*[FadeOut(m) for m in group])
+
+    def swap_subtitle(self, old, text: str, title, *also, color=None,
+                      **play_kwargs):
+        """Slide the subtitle up and out, the next one up and in; return the new one.
+
+        `also` are animations played at the same time.
+        """
+        new = self.subtitle(text, title, color=color)
+        shift = UP * theme.SUBTITLE_SHIFT
+        self.play(FadeOut(old, shift=shift), FadeIn(new, shift=shift), *also,
+                  **play_kwargs)
+        return new
 
     def grid_position(self, i, n_cols, row_y):
         """Centre of cell `i` in a grid read left to right, then top to bottom.

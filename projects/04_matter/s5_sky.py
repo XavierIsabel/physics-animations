@@ -28,9 +28,9 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Arrow, Circle, DashedVMobject, Dot, DoubleArrow, FadeIn, FadeOut, Line,
+    Arrow, Circle, DashedVMobject, Dot, DoubleArrow, FadeIn, Line,
     VGroup, ValueTracker, always_redraw, rate_functions,
-    DOWN, LEFT, UP,
+    LEFT, UP,
 )
 
 from shared.scenes import BaseScene
@@ -76,9 +76,7 @@ class S5Sky(BaseScene):
             Line(MOL + np.array([0.42, -0.42, 0]), MOL + np.array([0.42, 0.0, 0]),
                  color=theme.MUTED, stroke_width=2))
 
-        cap = self.caption(
-            "Sunlight drives it both ways across the beam"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Sunlight drives it both ways across the beam", title)
         self.play(FadeIn(cap), FadeIn(sun), FadeIn(sun_lab), FadeIn(beam),
                   FadeIn(mol), FadeIn(mol_lab), run_time=1.3)
         self.play(FadeIn(eye), FadeIn(eye_lab), FadeIn(sight),
@@ -105,12 +103,8 @@ class S5Sky(BaseScene):
         z_lab = self.annotation("across your view", color=theme.ACCENT_2)
         z_lab.move_to(MOL + np.array([1.95, -0.98, 0]))
 
-        cap2 = self.caption(
-            "One of the two points straight at you"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "One of the two points straight at you", title, run_time=0.9)
         self.play(FadeIn(drive_y), FadeIn(y_lab), run_time=1.0)
         self.wait(4.4)
         self.play(FadeIn(drive_z), FadeIn(z_lab), run_time=1.0)
@@ -126,12 +120,8 @@ class S5Sky(BaseScene):
         self.wait(6.1)
 
         # ---- what arrives, through a rotating analyser -----------------------
-        cap3 = self.caption(
-            "so what arrives is polarized, one way only"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "so what arrives is polarized, one way only", title, run_time=0.9)
 
         ring = Circle(radius=VIEW_R, color=theme.MUTED, stroke_width=2,
                       stroke_opacity=0.4).move_to(VIEW_C)

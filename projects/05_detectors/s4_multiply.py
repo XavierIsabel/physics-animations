@@ -25,7 +25,6 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
     Dot, FadeIn, FadeOut, Line, RoundedRectangle, VGroup,
     ValueTracker, always_redraw, rate_functions,
 )
@@ -54,8 +53,7 @@ class S4Multiply(BaseScene):
         title = self.pin_title("How Do You Turn One Electron Into a Million?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Knock the electron clean out, into vacuum")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Knock the electron clean out, into vacuum", title)
 
         tube = RoundedRectangle(
             width=TUBE_R - TUBE_L, height=2.15, corner_radius=0.20,
@@ -80,11 +78,8 @@ class S4Multiply(BaseScene):
         self.wait(13.2)
 
         # ---- the cascade ----------------------------------------------------
-        cap2 = self.caption("Each plate splashes three or four more loose")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "Each plate splashes three or four more loose", title, run_time=0.8)
         self.remove(first)
 
         xs = np.linspace(CATHODE_X + 0.85, TUBE_R - 0.55, 6)
@@ -117,11 +112,8 @@ class S4Multiply(BaseScene):
         self.wait(6.2)
 
         # ---- the same panel S2 left behind ----------------------------------
-        cap3 = self.caption("The hiss has not changed at all")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "The hiss has not changed at all", title, run_time=0.8)
 
         top = ValueTracker(P.S2_AXIS_TOP)      # exactly where S2 finished
         show_gain = ValueTracker(0.0)

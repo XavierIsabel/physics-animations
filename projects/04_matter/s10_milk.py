@@ -27,8 +27,8 @@ import sys
 
 import numpy as np
 from manim import (
-    Arrow, Dot, FadeIn, FadeOut, Rectangle, VGroup,
-    ValueTracker, always_redraw, rate_functions, DOWN, UP,
+    Arrow, Dot, FadeIn, Rectangle, VGroup,
+    ValueTracker, always_redraw, rate_functions,
 )
 
 from shared.scenes import BaseScene
@@ -103,20 +103,14 @@ class S10Milk(BaseScene):
                                 stroke_width=2.5, stroke_opacity=0.65,
                                 max_tip_length_to_length_ratio=0.12))
 
-        cap = self.caption(
-            "Both are charges being driven and re-radiating"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Both are charges being driven and re-radiating", title)
         self.play(FadeIn(cap), FadeIn(glass), FadeIn(milk),
                   FadeIn(glass_lab), FadeIn(milk_lab), run_time=1.2)
         self.play(FadeIn(aligned), FadeIn(grains), run_time=1.2)
         self.wait(6.6)
 
-        cap2 = self.caption(
-            "In glass they all share one geometry"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "In glass they all share one geometry", title, run_time=0.9)
         self.play(FadeIn(straight), run_time=1.0)
 
         one = ENS.ellipse(np.array([0.62, 0.55, -0.56]), np.array([GLASS_C[0], OUT_Y, 0]),
@@ -126,12 +120,8 @@ class S10Milk(BaseScene):
         self.play(FadeIn(one), FadeIn(p_glass), run_time=1.1)
         self.wait(7.6)
 
-        cap3 = self.caption(
-            "In milk each photon gets its own"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap, "In milk each photon gets its own", title, run_time=0.9)
         self.play(FadeIn(paths), run_time=1.4)
 
         # A FAN of sharp ellipses. Each one is a definite state; it is only the

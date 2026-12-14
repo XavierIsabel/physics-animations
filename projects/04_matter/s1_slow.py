@@ -50,7 +50,7 @@ import numpy as np
 from manim import (
     Arrow, DashedVMobject, Dot, FadeIn, FadeOut, Line, ParametricFunction,
     Rectangle, VGroup, ValueTracker, always_redraw, rate_functions,
-    DOWN, UP,
+    UP,
 )
 
 from shared.scenes import BaseScene
@@ -133,9 +133,7 @@ class S1Slow(BaseScene):
                 charges.add(Dot([cx, cy, 0], radius=0.075,
                                 color=theme.ACCENT_1))
 
-        cap = self.caption(
-            "Glass is a few charges, and vacuum in between"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Glass is a few charges, and vacuum in between", title)
         # The lattice is sparse on purpose: the whole question is how a beam
         # crossing mostly-vacuum can come out late. An explicit "vacuum" callout
         # was cut, because it only restated what the drawing already shows.
@@ -216,16 +214,17 @@ class S1Slow(BaseScene):
 
         guide = always_redraw(front_line)
 
-        cap2 = self.caption(
-            "Each charge is driven, and radiates"
-        ).next_to(title, DOWN, buff=0.34)
         # The band marking the slab's x-extent in the plot arrives WITH the
         # wave. Shown from the start it was an empty rectangle floating under
         # an empty axis for nine seconds, marking a depth range for a field
         # that did not exist yet.
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  FadeOut(charges), FadeIn(band), run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "Each charge is driven, and radiates",
+            title,
+            FadeOut(charges),
+            FadeIn(band),
+            run_time=0.9)
         self.add(movers, incident, ripples, guide)
 
         # Crossed at exactly speed c, in two legs with a STILL between them.
@@ -245,12 +244,13 @@ class S1Slow(BaseScene):
         run(3.4)
 
         # ---- Beat 3: add them back, and the sum is late ----------------------
-        cap3 = self.caption(
-            "Add them back: same frequency, and late"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  FadeOut(ripples), FadeOut(guide), run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Add them back: same frequency, and late",
+            title,
+            FadeOut(ripples),
+            FadeOut(guide),
+            run_time=0.9)
 
         # The summed field stays ACCENT_1: it is the same physical object the
         # incident wave was, and recolouring it mid-scene reads as a different

@@ -28,7 +28,7 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     Axes, Circle, DashedVMobject, Dot, FadeIn, FadeOut, ParametricFunction,
-    ValueTracker, always_redraw, rate_functions, DOWN, UP,
+    ValueTracker, always_redraw, rate_functions,
 )
 
 from shared.scenes import BaseScene
@@ -110,9 +110,8 @@ class S8Waveplate(BaseScene):
         out_lab = self.annotation("out", color=theme.ACCENT_5)
         out_lab.move_to(DISC_C + np.array([1.92, -1.12, 0]))
 
-        cap = self.caption(
-            "Softer does not only mean further: it also means sooner"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle(
+            "Softer does not only mean further: it also means sooner", title)
         self.play(FadeIn(cap), FadeIn(axes), run_time=1.1)
         self.add(fast, slow, ret)
         self.play(FadeIn(fast), FadeIn(fast_lab), FadeIn(slow),
@@ -123,12 +122,8 @@ class S8Waveplate(BaseScene):
         run(9.0)
 
         # ---- open the delay --------------------------------------------------
-        cap2 = self.caption(
-            "The two come out the same size, and out of step"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap, "The two come out the same size, and out of step", title, run_time=0.9)
         # A quarter wave is a landmark, not the end of the story, so the sweep
         # pauses there and then carries on to a half wave.
         self.play(d.animate.set_value(np.pi / 2),
@@ -140,12 +135,12 @@ class S8Waveplate(BaseScene):
         self.play(FadeIn(qw), run_time=0.8)
         run(8.0)
 
-        cap3 = self.caption(
-            "Nothing was dimmed. Only the timing changed"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  FadeOut(qw), run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Nothing was dimmed. Only the timing changed",
+            title,
+            FadeOut(qw),
+            run_time=0.9)
         self.play(d.animate.set_value(np.pi),
                   t.animate.set_value(t.get_value() + 8.0),
                   run_time=8.0, rate_func=rate_functions.ease_in_out_sine)

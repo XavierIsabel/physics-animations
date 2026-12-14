@@ -26,8 +26,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, UP,
-    Dot, FadeIn, FadeOut, Line, Rectangle, VGroup, ValueTracker,
+    DOWN, Dot, FadeIn, Line, Rectangle, VGroup, ValueTracker,
     always_redraw, rate_functions,
 )
 
@@ -64,8 +63,7 @@ class S7Dark(BaseScene):
         title = self.pin_title("What Fills the Bucket in the Dark?")
         self.play(FadeIn(title), run_time=0.9)
 
-        cap = self.caption("Put the lid on, and they still fill")
-        cap.next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Put the lid on, and they still fill", title)
 
         wells = VGroup(*[P.well([x, WELL_Y, 0], w=WELL_W, h=WELL_H)
                          for x in WELL_X])
@@ -104,11 +102,11 @@ class S7Dark(BaseScene):
         self.wait(4.6)
 
         # ---- when does it start to matter? -----------------------------------
-        cap2 = self.caption("Which of the two is winning depends on how long you stare")
-        cap2.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "Which of the two is winning depends on how long you stare",
+            title,
+            run_time=0.8)
 
         axis = VGroup(
             Line([PX0, PY0, 0], [PX0 + PW, PY0, 0],
@@ -154,11 +152,7 @@ class S7Dark(BaseScene):
         self.wait(8.4)
 
         # ---- and the bucket has a rim ----------------------------------------
-        cap3 = self.caption("And the bucket has a rim")
-        cap3.next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.8)
-        cap = cap3
+        cap = self.swap_subtitle(cap, "And the bucket has a rim", title, run_time=0.8)
 
         self.play(heat.animate.set_value(1.0), run_time=1.6,
                   rate_func=rate_functions.linear)

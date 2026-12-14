@@ -25,7 +25,7 @@ import sys
 import numpy as np
 from manim import (
     Dot, FadeIn, FadeOut, VGroup, ValueTracker,
-    always_redraw, rate_functions, DOWN, UP,
+    always_redraw, rate_functions,
 )
 
 from shared.scenes import BaseScene
@@ -79,9 +79,7 @@ class S11Damaged(BaseScene):
                                 color=theme.HIGHLIGHT)
         fan_p.move_to(FAN_C + np.array([0, -1.95, 0]))
 
-        cap = self.caption(
-            "Follow one path: it arrives in a definite state"
-        ).next_to(title, DOWN, buff=0.34)
+        cap = self.subtitle("Follow one path: it arrives in a definite state", title)
         self.play(FadeIn(cap), FadeIn(fan_lab), run_time=1.0)
         self.add(fan)
         self.play(FadeIn(fan), run_time=1.1)
@@ -101,12 +99,11 @@ class S11Damaged(BaseScene):
         self.wait(6.0)
 
         # ---- only the AVERAGE is soft ---------------------------------------
-        cap2 = self.caption(
-            "It is only the average over them that has no shape"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap2, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap2
+        cap = self.swap_subtitle(
+            cap,
+            "It is only the average over them that has no shape",
+            title,
+            run_time=0.9)
 
         # An unpolarized average has no ellipse at all, so it is drawn the way
         # Episode 1 drew it: a round cloud of sampled field tips.
@@ -126,12 +123,11 @@ class S11Damaged(BaseScene):
         self.wait(8.4)
 
         # ---- and it can be gathered back ------------------------------------
-        cap3 = self.caption(
-            "Keep only the paths that agree, and it comes back"
-        ).next_to(title, DOWN, buff=0.34)
-        self.play(FadeOut(cap, shift=UP * 0.25), FadeIn(cap3, shift=UP * 0.25),
-                  run_time=0.9)
-        cap = cap3
+        cap = self.swap_subtitle(
+            cap,
+            "Keep only the paths that agree, and it comes back",
+            title,
+            run_time=0.9)
 
         keep = VGroup(*[ENS.ellipse(SHOWN[i], FAN_C, E_SCALE, theme.ACCENT_2, width=5)
                         for i in _SHOWN_KEEP])
