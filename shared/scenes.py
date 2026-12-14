@@ -22,6 +22,7 @@ from manim import (
     ThreeDScene,
     VGroup,
     Write,
+    rate_functions,
 )
 
 from . import theme
@@ -231,6 +232,15 @@ class BaseScene(Compose, Scene, Typography):
             self.play(FadeIn(group[1], shift=UP * 0.2))
         self.wait(hold)
         self.play(*[FadeOut(m) for m in group])
+
+    def run_clock(self, clock, seconds, *also, rate=rate_functions.linear):
+        """Play `seconds` of animation while `clock` advances by `seconds`.
+
+        Tying the clock to run_time means a pacing change can never silently
+        change how fast a wave moves: angular frequencies stay in rad/s.
+        """
+        self.play(clock.animate.set_value(clock.get_value() + seconds), *also,
+                  run_time=seconds, rate_func=rate)
 
     def swap_subtitle(self, old, text: str, title, *also, color=None,
                       **play_kwargs):

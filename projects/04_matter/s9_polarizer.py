@@ -49,10 +49,6 @@ class S9Polarizer(BaseScene):
         t = ValueTracker(0.0)
         phi = ValueTracker(np.pi / 2)      # 90 deg = along the wires
 
-        def run(seconds, *extra, rate=rate_functions.linear):
-            self.play(t.animate.set_value(t.get_value() + seconds), *extra,
-                      run_time=seconds, rate_func=rate)
-
         wires = VGroup(*[
             Line([x, CENTRE_Y - GRID_Y, 0], [x, CENTRE_Y + GRID_Y, 0],
                  color=theme.MUTED, stroke_width=4, stroke_opacity=0.8)
@@ -111,7 +107,7 @@ class S9Polarizer(BaseScene):
         self.add(in_arrow, charges, out_arrow, readout)
         self.play(FadeIn(in_arrow), FadeIn(in_lab), FadeIn(out_lab),
                   FadeIn(readout), run_time=1.0)
-        run(7.4)
+        self.run_clock(t, 7.4)
 
         # ---- Beat 2: run it, along the wires ---------------------------------
         cap = self.swap_subtitle(
@@ -120,15 +116,14 @@ class S9Polarizer(BaseScene):
             title,
             run_time=0.9)
         self.play(FadeIn(charges), run_time=0.8)
-        run(10.6)
+        self.run_clock(t, 10.6)
 
         # ---- Beat 3: and across them -----------------------------------------
         cap = self.swap_subtitle(
             cap, "Across them the charges have nowhere to go", title, run_time=0.9)
-        self.play(phi.animate.set_value(0.0),
-                  t.animate.set_value(t.get_value() + 8.0),
-                  run_time=8.0, rate_func=rate_functions.ease_in_out_sine)
-        run(7.9)
+        self.run_clock(t, 8.0, phi.animate.set_value(0.0),
+                       rate=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 7.9)
 
         # ---- Beat 4: so the guess was backwards ------------------------------
         strike = Line(guess.get_left() + np.array([-0.12, 0, 0]),
@@ -137,7 +132,7 @@ class S9Polarizer(BaseScene):
         cap = self.swap_subtitle(
             cap, "It passes across the wires, not along them", title, run_time=0.9)
         self.play(FadeIn(strike), guess.animate.set_opacity(0.4), run_time=1.0)
-        run(7.4)
+        self.run_clock(t, 7.4)
 
         axis_mark = DoubleArrow(
             [-1.55, CENTRE_Y, 0], [1.55, CENTRE_Y, 0], buff=0,
@@ -146,14 +141,13 @@ class S9Polarizer(BaseScene):
         axis_lab = self.annotation("what it transmits", color=theme.ACCENT_2)
         axis_lab.move_to([0.0, CENTRE_Y + GRID_Y + 0.42, 0])
         self.play(FadeIn(axis_mark), FadeIn(axis_lab), run_time=1.0)
-        run(4.4)
+        self.run_clock(t, 4.4)
 
         takeaway = self.conclusion(
             "It transmits the axis its charges cannot move along")
         self.play(FadeIn(takeaway), run_time=0.9)
         # Back to along-the-wires, so the contrast reads as a property of the
         # grid rather than as the animation having simply stopped.
-        self.play(phi.animate.set_value(np.pi / 2),
-                  t.animate.set_value(t.get_value() + 6.0),
-                  run_time=6.0, rate_func=rate_functions.ease_in_out_sine)
-        run(3.6)
+        self.run_clock(t, 6.0, phi.animate.set_value(np.pi / 2),
+                       rate=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 3.6)

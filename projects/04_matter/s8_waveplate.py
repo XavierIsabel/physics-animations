@@ -50,10 +50,6 @@ class S8Waveplate(BaseScene):
         t = ValueTracker(0.0)
         d = ValueTracker(0.0)            # retardance
 
-        def run(seconds, *extra, rate=rate_functions.linear):
-            self.play(t.animate.set_value(t.get_value() + seconds), *extra,
-                      run_time=seconds, rate_func=rate)
-
         # ---- left: the two responses, same size, different timing -----------
         axes = Axes(x_range=[0, T_SPAN, T_SPAN / 4], y_range=[-1.4, 1.4, 1],
                     x_length=4.6, y_length=2.9,
@@ -119,21 +115,20 @@ class S8Waveplate(BaseScene):
         self.play(FadeIn(ring), FadeIn(ghost), FadeIn(in_lab), run_time=0.9)
         self.add(shape, rider)
         self.play(FadeIn(shape), FadeIn(out_lab), run_time=0.9)
-        run(9.0)
+        self.run_clock(t, 9.0)
 
         # ---- open the delay --------------------------------------------------
         cap = self.swap_subtitle(
             cap, "The two come out the same size, and out of step", title, run_time=0.9)
         # A quarter wave is a landmark, not the end of the story, so the sweep
         # pauses there and then carries on to a half wave.
-        self.play(d.animate.set_value(np.pi / 2),
-                  t.animate.set_value(t.get_value() + 9.0),
-                  run_time=9.0, rate_func=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 9.0, d.animate.set_value(np.pi / 2),
+                       rate=rate_functions.ease_in_out_sine)
 
         qw = self.annotation("a quarter wave: circular", color=theme.HIGHLIGHT)
         qw.move_to(DISC_C + np.array([0, -2.1, 0]))
         self.play(FadeIn(qw), run_time=0.8)
-        run(8.0)
+        self.run_clock(t, 8.0)
 
         cap = self.swap_subtitle(
             cap,
@@ -141,15 +136,13 @@ class S8Waveplate(BaseScene):
             title,
             FadeOut(qw),
             run_time=0.9)
-        self.play(d.animate.set_value(np.pi),
-                  t.animate.set_value(t.get_value() + 8.0),
-                  run_time=8.0, rate_func=rate_functions.ease_in_out_sine)
-        run(7.0)
+        self.run_clock(t, 8.0, d.animate.set_value(np.pi),
+                       rate=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 7.0)
 
         takeaway = self.conclusion(
             "Same sizes, different relative phase: a new ellipse")
         self.play(FadeIn(takeaway), run_time=0.9)
-        self.play(d.animate.set_value(np.pi / 2),
-                  t.animate.set_value(t.get_value() + 6.0),
-                  run_time=6.0, rate_func=rate_functions.ease_in_out_sine)
-        run(5.3)
+        self.run_clock(t, 6.0, d.animate.set_value(np.pi / 2),
+                       rate=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 5.3)

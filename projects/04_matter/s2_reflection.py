@@ -35,7 +35,7 @@ import sys
 import numpy as np
 from manim import (
     Dot, FadeIn, Line, ParametricFunction,
-    Rectangle, VGroup, ValueTracker, always_redraw, rate_functions,
+    Rectangle, VGroup, ValueTracker, always_redraw,
 )
 
 from shared.scenes import BaseScene
@@ -67,16 +67,10 @@ class S2Reflection(BaseScene):
         t = ValueTracker(0.0)
         front = ValueTracker(XL)
 
-        def run(seconds, *extra, rate=rate_functions.linear):
-            self.play(t.animate.set_value(t.get_value() + seconds), *extra,
-                      run_time=seconds, rate_func=rate)
-
         def sweep(to):
             """Advance the front at exactly c, with scene time in step."""
             secs = (to - front.get_value()) / C
-            self.play(front.animate.set_value(to),
-                      t.animate.set_value(t.get_value() + secs),
-                      run_time=secs, rate_func=rate_functions.linear)
+            self.run_clock(t, secs, front.animate.set_value(to))
 
         slab = Rectangle(width=(XR + 0.4) - X0, height=SLAB_HI - SLAB_LO,
                          stroke_color=theme.MUTED, stroke_width=2,
@@ -150,10 +144,10 @@ class S2Reflection(BaseScene):
                               color=theme.ACCENT_2)
         lab.move_to([-3.9, BASE_Y - AMP_Y - 0.55, 0])
         self.play(FadeIn(lab), run_time=0.8)
-        run(13.0)
+        self.run_clock(t, 13.0)
 
         takeaway = self.conclusion(
             "Reflected light is new light, made by the surface")
         self.play(FadeIn(takeaway), run_time=0.9)
-        run(12.1)
+        self.run_clock(t, 12.1)
         self.wait(1.8)

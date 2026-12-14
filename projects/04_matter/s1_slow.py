@@ -49,8 +49,7 @@ import sys
 import numpy as np
 from manim import (
     Arrow, DashedVMobject, Dot, FadeIn, FadeOut, Line, ParametricFunction,
-    Rectangle, VGroup, ValueTracker, always_redraw, rate_functions,
-    UP,
+    Rectangle, VGroup, ValueTracker, always_redraw, UP,
 )
 
 from shared.scenes import BaseScene
@@ -106,15 +105,6 @@ class S1Slow(BaseScene):
         self.play(FadeIn(title), run_time=1.0)
 
         t = ValueTracker(0.0)
-
-        def run(seconds, *extra, rate=rate_functions.linear):
-            """Advance scene time in step with wall time.
-
-            Targets are derived from run_time so a pacing change can never
-            silently halve the wave's speed: OMEGA stays literally rad/s.
-            """
-            self.play(t.animate.set_value(t.get_value() + seconds), *extra,
-                      run_time=seconds, rate_func=rate)
 
         # ---- Beat 1: glass is mostly the gap ---------------------------------
         slab = Rectangle(width=X1 - X0, height=SLAB_HI - SLAB_LO,
@@ -233,15 +223,11 @@ class S1Slow(BaseScene):
         # a frozen frame claims nothing about how fast anything moves, whereas
         # dragging the front would undercut the very thing being shown.
         leg1 = (X_PAUSE - XL) / C
-        self.play(front.animate.set_value(X_PAUSE),
-                  t.animate.set_value(t.get_value() + leg1),
-                  run_time=leg1, rate_func=rate_functions.linear)
+        self.run_clock(t, leg1, front.animate.set_value(X_PAUSE))
         self.wait(7.0)
         leg2 = (XR - X_PAUSE) / C
-        self.play(front.animate.set_value(XR),
-                  t.animate.set_value(t.get_value() + leg2),
-                  run_time=leg2, rate_func=rate_functions.linear)
-        run(3.4)
+        self.run_clock(t, leg2, front.animate.set_value(XR))
+        self.run_clock(t, 3.4)
 
         # ---- Beat 3: add them back, and the sum is late ----------------------
         cap = self.swap_subtitle(
@@ -267,7 +253,7 @@ class S1Slow(BaseScene):
                                     color=theme.MUTED)
         ghost_lab.move_to([4.15, BASE_Y - AMP_Y - 0.52, 0])
         self.play(FadeIn(ghost_lab), run_time=0.9)
-        run(11.0)
+        self.run_clock(t, 11.0)
 
         # ---- Beat 4: measure the lag ----------------------------------------
         # Freeze on a crest pair well past the slab and measure across. The
@@ -297,5 +283,5 @@ class S1Slow(BaseScene):
         takeaway = self.conclusion(
             "Nothing travelled slower: the delay accumulates")
         self.play(FadeIn(takeaway), run_time=0.9)
-        run(8.6)
+        self.run_clock(t, 8.6)
         self.wait(2.2)

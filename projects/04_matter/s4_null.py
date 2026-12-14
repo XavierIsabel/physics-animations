@@ -57,10 +57,6 @@ class S4Null(BaseScene):
         t = ValueTracker(0.0)
         th = ValueTracker(np.pi / 2)          # start side on
 
-        def run(seconds, *extra, rate=rate_functions.linear):
-            self.play(t.animate.set_value(t.get_value() + seconds), *extra,
-                      run_time=seconds, rate_func=rate)
-
         def disp():
             return AMP * np.cos(OMEGA * t.get_value())
 
@@ -129,17 +125,15 @@ class S4Null(BaseScene):
         self.add(observer, sight, seen, seen_track, bar, bar_lab)
         self.play(FadeIn(observer), FadeIn(sight), FadeIn(view_ring),
                   FadeIn(view_lab), FadeIn(bar_bg), run_time=1.0)
-        run(9.0)
+        self.run_clock(t, 9.0)
 
         # ---- Beat 2: swing toward the axis and watch it foreshorten ----------
         cap = self.swap_subtitle(
             cap, "Swing toward the line it shakes along", title, run_time=0.9)
         # Scene time keeps running through the swing, so the charge never stops
         # oscillating: it is the VIEW that changes, not the motion.
-        self.play(th.animate.set_value(np.radians(38)),
-                  t.animate.set_value(t.get_value() + 7.0),
-                  run_time=7.0, rate_func=rate_functions.linear)
-        run(5.0)
+        self.run_clock(t, 7.0, th.animate.set_value(np.radians(38)))
+        self.run_clock(t, 5.0)
 
         # ---- Beat 3: end on, and it is exactly nothing -----------------------
         cap = self.swap_subtitle(
@@ -148,18 +142,16 @@ class S4Null(BaseScene):
             title,
             run_time=0.9)
         # Lands on exactly 0, not near it: the null is exact and S7 spends it.
-        self.play(th.animate.set_value(0.0),
-                  t.animate.set_value(t.get_value() + 5.0),
-                  run_time=5.0, rate_func=rate_functions.ease_in_out_sine)
-        run(9.0)
+        self.run_clock(t, 5.0, th.animate.set_value(0.0),
+                       rate=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 9.0)
 
         takeaway = self.conclusion("A dipole radiates nothing along its own axis")
         self.play(FadeIn(takeaway), run_time=0.9)
-        run(6.6)
+        self.run_clock(t, 6.6)
 
         # Back out to the equator, so the null reads as a property of direction
         # rather than as the animation having simply ended.
-        self.play(th.animate.set_value(np.pi / 2),
-                  t.animate.set_value(t.get_value() + 4.4),
-                  run_time=4.4, rate_func=rate_functions.ease_in_out_sine)
-        run(2.2)
+        self.run_clock(t, 4.4, th.animate.set_value(np.pi / 2),
+                       rate=rate_functions.ease_in_out_sine)
+        self.run_clock(t, 2.2)
