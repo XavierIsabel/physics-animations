@@ -1,9 +1,10 @@
 [project]
-name = "manimations"
+name = "physics-animations"
 version = "0.1.0"
-description = "A home for many Manim animation projects with shared scenes and mobjects."
+description = "Manim animations that explain how light carries information about matter."
 readme = "README.md"
 requires-python = ">=3.13"
+license = "MIT"
 dependencies = [
     "manim>=0.19.1",
     "numpy>=1.26",
