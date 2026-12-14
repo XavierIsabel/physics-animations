@@ -16,6 +16,18 @@ from . import theme
 from . import optics
 
 
+def ellipse_curve(a, b, centre, scale=1.0, step=0.02, **style):
+    """The closed curve theta -> centre + scale * (a cos theta + b sin theta).
+
+    `a` and `b` are 2-D vectors, as returned by optics.polarization_ellipse.
+    """
+    a3 = np.array([a[0], a[1], 0.0])
+    b3 = np.array([b[0], b[1], 0.0])
+    return ParametricFunction(
+        lambda th: centre + scale * (a3 * np.cos(th) + b3 * np.sin(th)),
+        t_range=[0, 2 * np.pi, step], **style)
+
+
 class EMWave(VGroup):
     def __init__(self, axes, k=2.0, amplitude=1.5, arrow_count=16,
                  e_color=theme.ACCENT_1, b_color=theme.ACCENT_3, prop_span=(-4, 4), **kw):

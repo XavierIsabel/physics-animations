@@ -17,18 +17,21 @@ from __future__ import annotations
 import numpy as np
 
 from shared import optics
+from shared.em import ellipse_curve
 
 SEED = 20260728
+
+# S10 and S11 draw the same milk: the same number of scattering events, the
+# same few realizations in the fan, the same large ensemble behind P.
+N_EVENTS = 14
+N_SHOWN = 7
+SHOWN_SEED = 99
+N_ENSEMBLE = 2400
 
 
 def walk(n_paths, n_events, step=0.45, seed=SEED, start=(1.0, 0.0, 0.0)):
     """Unit Stokes directions after n_events random kicks each."""
-    rng = np.random.default_rng(seed)
-    d = np.tile(np.asarray(start, dtype=float), (n_paths, 1))
-    for _ in range(n_events):
-        d = d + rng.normal(size=d.shape) * step
-        d /= np.linalg.norm(d, axis=1, keepdims=True)
-    return d
+    return walk_history(n_paths, n_events, step, seed, start)[-1]
 
 
 def walk_history(n_paths, n_events, step=0.45, seed=SEED, start=(1.0, 0.0, 0.0)):
@@ -66,7 +69,8 @@ def coherence(direction):
                            [s2 - 1j * s3, 1 - s1]], dtype=complex)
 
 
-def ellipse_axes(direction):
-    """(a, b) semi-axis vectors: the curve is theta -> a cos(theta) + b sin(theta)."""
+def ellipse(direction, centre, scale, colour, width, opacity=1.0):
+    """The sharp ellipse of the pure state with this Stokes direction."""
     g = optics.polarization_ellipse(coherence(direction))
-    return g["a"], g["b"]
+    return ellipse_curve(g["a"], g["b"], centre, scale, color=colour,
+                         stroke_width=width, stroke_opacity=opacity)

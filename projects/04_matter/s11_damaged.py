@@ -40,11 +40,8 @@ E_SCALE = 1.25
 # Panel headings sit here, not higher: at +1.95 both ran into the caption
 # band, which the auditor caught. Third scene in this episode to hit it.
 LAB_UP = 1.62
-N_SHOWN = 7
-EVENTS = 14
-
-SHOWN = ENS.walk(N_SHOWN, EVENTS, seed=99)
-FULL = ENS.walk(2400, EVENTS)
+SHOWN = ENS.walk(ENS.N_SHOWN, ENS.N_EVENTS, seed=ENS.SHOWN_SEED)
+FULL = ENS.walk(ENS.N_ENSEMBLE, ENS.N_EVENTS)
 P_AVG = ENS.dop(FULL)
 
 # The selected sub-ensemble: the members that agree best with the mean. Their
@@ -54,16 +51,6 @@ _MEAN /= np.linalg.norm(_MEAN)
 _KEEP = np.argsort(-(FULL @ _MEAN))[: len(FULL) // 6]
 P_SEL = ENS.dop(FULL[_KEEP])
 _SHOWN_KEEP = np.argsort(-(SHOWN @ _MEAN))[:3]
-
-
-def ellipse(direction, centre, colour, width=3.0, opacity=1.0, scale=E_SCALE):
-    a, b = ENS.ellipse_axes(direction)
-    return ParametricFunction(
-        lambda th: centre + scale * np.array(
-            [a[0] * np.cos(th) + b[0] * np.sin(th),
-             a[1] * np.cos(th) + b[1] * np.sin(th), 0.0]),
-        t_range=[0, 2 * np.pi, 0.02], color=colour, stroke_width=width,
-        stroke_opacity=opacity)
 
 
 class S11Damaged(BaseScene):
@@ -78,10 +65,10 @@ class S11Damaged(BaseScene):
             g = VGroup()
             for i, d in enumerate(SHOWN):
                 hot = (i == k)
-                g.add(ellipse(d, FAN_C,
-                              theme.HIGHLIGHT if hot else theme.ACCENT_1,
-                              width=5 if hot else 2.5,
-                              opacity=1.0 if hot else 0.45))
+                g.add(ENS.ellipse(d, FAN_C, E_SCALE,
+                                  theme.HIGHLIGHT if hot else theme.ACCENT_1,
+                                  width=5 if hot else 2.5,
+                                  opacity=1.0 if hot else 0.45))
             return g
 
         fan = always_redraw(fan_now)
@@ -100,7 +87,7 @@ class S11Damaged(BaseScene):
         self.play(FadeIn(fan), run_time=1.1)
 
         # Walk the highlight along the fan: each is sharp, every time.
-        for i in range(N_SHOWN):
+        for i in range(ENS.N_SHOWN):
             self.play(pick.animate.set_value(float(i)), run_time=0.85,
                       rate_func=rate_functions.linear)
         self.play(FadeIn(fan_p), run_time=0.8)
@@ -146,7 +133,7 @@ class S11Damaged(BaseScene):
                   run_time=0.9)
         cap = cap3
 
-        keep = VGroup(*[ellipse(SHOWN[i], FAN_C, theme.ACCENT_2, width=5)
+        keep = VGroup(*[ENS.ellipse(SHOWN[i], FAN_C, E_SCALE, theme.ACCENT_2, width=5)
                         for i in _SHOWN_KEEP])
         sel_p = self.annotation(f"this sixth of them: P = {P_SEL:.2f}",
                                 color=theme.ACCENT_2)

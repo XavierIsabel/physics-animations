@@ -44,26 +44,14 @@ MILK_C = np.array([3.45, 0.85, 0.0])
 SLAB_W, SLAB_H = 3.3, 1.6
 OUT_Y = -1.25
 E_SCALE = 0.92
-N_SHOWN = 7
-EVENTS = 14
 
 RNG = np.random.default_rng(4242)
 # One walk, recorded at every step, so the fan spreads continuously out of a
 # single state rather than being re-randomized at each event count.
-SHOWN_HIST = ENS.walk_history(N_SHOWN, EVENTS, seed=99)
-FULL_HIST = ENS.walk_history(2400, EVENTS)
+SHOWN_HIST = ENS.walk_history(ENS.N_SHOWN, ENS.N_EVENTS, seed=ENS.SHOWN_SEED)
+FULL_HIST = ENS.walk_history(ENS.N_ENSEMBLE, ENS.N_EVENTS)
 P_HIST = [ENS.dop(d) for d in FULL_HIST]
 P_MILK = P_HIST[-1]
-
-
-def ellipse(direction, centre, colour, width=3.5, opacity=1.0):
-    a, b = ENS.ellipse_axes(direction)
-    return ParametricFunction(
-        lambda th: centre + E_SCALE * np.array(
-            [a[0] * np.cos(th) + b[0] * np.sin(th),
-             a[1] * np.cos(th) + b[1] * np.sin(th), 0.0]),
-        t_range=[0, 2 * np.pi, 0.02], color=colour, stroke_width=width,
-        stroke_opacity=opacity)
 
 
 class S10Milk(BaseScene):
@@ -131,8 +119,8 @@ class S10Milk(BaseScene):
         cap = cap2
         self.play(FadeIn(straight), run_time=1.0)
 
-        one = ellipse(np.array([0.62, 0.55, -0.56]), GLASS_C + np.array([0, OUT_Y - GLASS_C[1], 0]),
-                      theme.ACCENT_1, width=5)
+        one = ENS.ellipse(np.array([0.62, 0.55, -0.56]), np.array([GLASS_C[0], OUT_Y, 0]),
+                          E_SCALE, theme.ACCENT_1, width=5)
         p_glass = self.annotation("P = 1.00", color=theme.HIGHLIGHT)
         p_glass.move_to([GLASS_C[0], OUT_Y - 1.45, 0])
         self.play(FadeIn(one), FadeIn(p_glass), run_time=1.1)
@@ -153,28 +141,24 @@ class S10Milk(BaseScene):
         # a static picture for the seconds this beat needs would have made the
         # scene feel dead as well as asserted.
         ev = ValueTracker(0.0)
-        out_c = MILK_C + np.array([0, OUT_Y - MILK_C[1], 0])
+        out_c = np.array([MILK_C[0], OUT_Y, 0])
 
-        def fan_now():
-            k = int(round(min(max(ev.get_value(), 0), EVENTS)))
-            return VGroup(*[
-                ellipse(d, out_c, theme.ACCENT_1, width=3, opacity=0.75)
-                for d in SHOWN_HIST[k]])
+        def events_so_far():
+            return int(round(min(max(ev.get_value(), 0), ENS.N_EVENTS)))
 
-        fan = always_redraw(fan_now)
+        fan = always_redraw(lambda: VGroup(*[
+            ENS.ellipse(d, out_c, E_SCALE, theme.ACCENT_1, width=3, opacity=0.75)
+            for d in SHOWN_HIST[events_so_far()]]))
         # P and the event count share ONE line. On two lines the counter sat at
         # y = -3.25 and ran into the takeaway, which the auditor caught.
-        def _k():
-            return int(round(min(max(ev.get_value(), 0), EVENTS)))
-
         p_milk = always_redraw(lambda: self.annotation(
-            f"P = {P_HIST[_k()]:.2f} after {_k()} events",
+            f"P = {P_HIST[events_so_far()]:.2f} after {events_so_far()} events",
             color=theme.HIGHLIGHT).move_to([MILK_C[0], OUT_Y - 1.45, 0]))
 
         self.add(fan, p_milk)
         self.play(FadeIn(fan), FadeIn(p_milk), run_time=1.0)
         self.wait(5.6)
-        self.play(ev.animate.set_value(EVENTS), run_time=13.0,
+        self.play(ev.animate.set_value(ENS.N_EVENTS), run_time=13.0,
                   rate_func=rate_functions.linear)
         self.wait(9.4)
 
