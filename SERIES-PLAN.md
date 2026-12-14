@@ -3,9 +3,7 @@
 A series about how light carries information about matter, and how you get it
 out. Molecular sensing, spectroscopy, imaging.
 
-> **Read `.claude/skills/physics-video/SKILL.md` before building any of this.**
-> It holds the house style, the verification gate, the Manim traps and the
-> physics-rigor checklist. This file holds only the *content* plan.
+This file holds the *content* plan: what each episode asks and in what order.
 
 ---
 

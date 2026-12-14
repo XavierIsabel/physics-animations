@@ -19,7 +19,7 @@ untouched:
 Only 2-D scenes are audited. In a ThreeDScene the world coordinates of a
 3-D mobject and the screen coordinates of a fixed-in-frame label are not
 comparable, so bounding-box overlap there would be noise; verify those by
-sampling frames instead (see the skill's verify reference).
+sampling frames instead.
 """
 
 from __future__ import annotations

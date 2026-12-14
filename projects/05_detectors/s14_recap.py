@@ -14,7 +14,7 @@ introduced. That is the same placement Episode II.1 gave Jones and Mueller.
 
 The equation is built from separate MathTex arguments rather than one string,
 so the three terms are addressable submobjects. Splitting a single MathTex and
-indexing glyphs is the trap recorded in the skill's gotchas: TeX emits glyphs
+indexing glyphs is a known trap: TeX emits glyphs
 out of source order, so index-based colouring lands on the wrong character.
 
 The teaser points at interferometry, per SERIES-PLAN.md. It does NOT point at
