@@ -166,30 +166,26 @@ class S1Slow(BaseScene):
 
         movers = always_redraw(bobbing)
 
-        def wavelets():
-            """Forward arcs, each of radius (front - source).
-
-            A charge starts radiating when the front reaches it, so its wavelet
-            has radius x_front - x_s and its leading edge sits at exactly
-            x_front no matter where the charge is. Every arc is therefore
-            tangent to the same advancing line, which is what "each wavelet
-            also travels at c" looks like. The tangency is not drawn on: it
-            falls out of the geometry.
-
-            EVERY charge radiates, not a chosen few. Charges in one column are
-            at one depth, so they start together, their arcs have equal radii,
-            and their common tangent is the vertical front: that is the
-            textbook Huygens construction, and it is only legible with a whole
-            column drawn. Radiating three isolated charges gave three lonely
-            arcs with nothing to be tangent to.
-
-            Forward half only, and clipped at R_MAX: full circles at this
-            radius reach past the caption, and the backward half is S2's
-            reveal.
-            """
-            return wavelet_arcs(front.get_value(), COLS)
-
-        ripples = always_redraw(wavelets)
+        # Forward arcs, each of radius (front - source).
+        #
+        # A charge starts radiating when the front reaches it, so its wavelet
+        # has radius x_front - x_s and its leading edge sits at exactly
+        # x_front no matter where the charge is. Every arc is therefore
+        # tangent to the same advancing line, which is what "each wavelet
+        # also travels at c" looks like. The tangency is not drawn on: it
+        # falls out of the geometry.
+        #
+        # EVERY charge radiates, not a chosen few. Charges in one column are
+        # at one depth, so they start together, their arcs have equal radii,
+        # and their common tangent is the vertical front: that is the
+        # textbook Huygens construction, and it is only legible with a whole
+        # column drawn. Radiating three isolated charges gave three lonely
+        # arcs with nothing to be tangent to.
+        #
+        # Forward half only, and clipped at R_MAX: full circles at this
+        # radius reach past the caption, and the backward half is S2's
+        # reveal.
+        ripples = always_redraw(lambda: wavelet_arcs(front.get_value(), COLS))
 
         # The line every wavelet is tangent to. It is not a decoration: the
         # tangency is what "each wavelet also travels at c" means.

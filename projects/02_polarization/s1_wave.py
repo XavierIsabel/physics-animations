@@ -80,12 +80,8 @@ READOUT_LEFT, READOUT_Y = -1.55, -2.78
 OMEGA = 6 * PI / 4.05
 
 
-def _draws():
-    """Fixed draws from the vacuum blob, so the bundle is the same every render."""
-    return np.random.default_rng(1729).normal(size=(N_REALIZATIONS, 2))
-
-
-XI = _draws()
+#: Fixed draws from the vacuum blob, so the bundle is the same every render.
+XI = np.random.default_rng(1729).normal(size=(N_REALIZATIONS, 2))
 
 
 class S1Wave(Base3DScene):
