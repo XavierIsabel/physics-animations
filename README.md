@@ -1,94 +1,85 @@
-# manimations
+# Reading Matter with Light
 
-A single home for many [Manim](https://www.manim.community/) animation
-projects, with a **shared** library of scenes, mobjects, and a common visual
-theme so everything looks consistent.
+![A light wave builds up from single quanta, then splits into its electric and magnetic fields](docs/media/light-wave.gif)
 
-## Layout
+Animated explainers about light, and what it can tell you about matter.
+Each episode starts from a physical question and builds the answer one step at a time.
+Polarization, how matter changes it, and how a detector turns light into a number.
 
-```
-manimations/
-├── shared/                  # importable package used by every project
-│   ├── theme.py             # colors, fonts, layout constants (re-skin here)
-│   ├── mobjects.py          # reusable custom mobjects (LabeledDot, Card, ...)
-│   └── scenes.py            # base Scene classes (BaseScene, title helpers)
-├── projects/
-│   ├── 01_intro_vectors/    # one folder per animation
-│   │   └── scene.py
-│   ├── 02_polarization/     # "Reading Matter with Light" ep I.1
-│   ├── 03_coherence/        # ep I.2 (two scenes so far)
-│   ├── 04_matter/           # ep II.1
-│   └── 05_detectors/        # ep III.1
-├── media/                   # rendered output (gitignored)
-├── manim.cfg                # repo-wide render defaults
-├── Makefile                 # render/preview/gif shortcuts
-└── pyproject.toml           # deps + makes `shared` importable
-```
+Built with [Manim Community](https://www.manim.community/), the open-source version of the animation library made by 3Blue1Brown.
 
-## Making a physics explainer video
+## A look inside
 
-Conventions, workflow and traps live in the `physics-video` skill at
-`.claude/skills/physics-video/`. Start with `SKILL.md`, then:
+| | |
+|---|---|
+| ![The Poincaré sphere with a polarization state moving on it](docs/media/poincare-sphere.gif) | ![Light reflecting off glass at Brewster's angle](docs/media/brewster-angle.gif) |
+| **The Poincaré sphere.** Every polarization state is one point. Depolarized light sinks toward the centre. | **Brewster's angle.** At one angle the reflected light carries only one polarization. The scene shows why. |
+| ![Two ellipses that look identical but rotate in opposite directions](docs/media/ellipse.png) | ![Photon counts from a source, with a histogram whose spread is the square root of the mean](docs/media/shot-noise.png) |
+| **The polarization ellipse.** Size, tilt and shape are visible. The sense of rotation is not, and that forces a fourth measurement. | **Shot noise.** Photons arrive at random. The count scatters by √N, whatever the detector. |
 
-- `references/verify.md` - the verification gate (composition checklist +
-  the automated auditor). A scene is not done when it renders.
-- `references/style.md` - typography, layout and text budget
-- `references/gotchas.md` - Manim traps, each of which cost a debugging cycle
-- `references/physics.md` - rigor checklist and errors already found
-- `references/process.md` - pacing, docs and commit conventions
+## Who it is for
 
-Composition audit for any 2-D scene (zero output means it passes):
+Students and engineers who have met waves and some linear algebra.
+No optics course is needed.
+The series aims at understanding, so equations appear late, once the idea is already clear.
 
-```bash
-MANIM_AUDIT=1 uv run manim render projects/<proj>/<file>.py <Class> -ql 2>&1 | grep '\[audit\]'
-```
+## The episodes
 
-## Setup
+The series follows one chain.
+Light is prepared, it meets matter, it is collected, and it becomes a number.
 
-```bash
-uv sync            # creates .venv and installs manim + the shared package
-```
+| Episode | Question | Folder | Status |
+|---|---|---|---|
+| I.1 The State | What can we know about light? | `projects/02_polarization` | Done, 12 scenes, 9 min 32 s |
+| I.2 Coherence | When does a wave remember itself? | `projects/03_coherence` | 2 scenes built, the rest planned |
+| II.1 The Mechanism | What does matter actually do to light? | `projects/04_matter` | Done, 14 scenes, 13 min 46 s |
+| II.2 Handedness | When does matter tell left from right? | none yet | Planned |
+| III.1 Counting Photons | How little light can you see? | `projects/05_detectors` | Done, 14 scenes, 13 min 59 s |
 
-Rendering also needs `ffmpeg` and a LaTeX toolchain (`latex`, `dvisvgm`) for
-`Tex`/`MathTex` — both already present on this machine.
+Folder numbers follow the order the episodes were built, not the order they play.
+The full plan is in [SERIES-PLAN.md](SERIES-PLAN.md).
+Each finished episode has a `SCRIPT.md` with the narration and a `VISUAL-PLAN.md` with the design of every scene.
+The repo holds the animations only. There is no recorded voiceover.
 
-## Rendering
+`projects/01_intro_vectors` is a small example scene that shows how a project uses the shared library.
 
-From the repo root:
+## Render one scene
+
+You need Python 3.13, [uv](https://docs.astral.sh/uv/), `ffmpeg` and a LaTeX install (for the equations).
 
 ```bash
-# Fast preview (low quality), then open the result:
-uv run manim render projects/01_intro_vectors/scene.py IntroVectors -pql
-
-# Or via the Makefile:
-make preview SCENE=projects/01_intro_vectors/scene.py CLASS=IntroVectors
-make render  SCENE=projects/01_intro_vectors/scene.py CLASS=IntroVectors Q=h
-make gif     SCENE=projects/01_intro_vectors/scene.py CLASS=IntroVectors
+uv sync
+uv run manim render projects/02_polarization/s8_poincare.py S8Poincare -ql
 ```
 
-Quality flags: `-ql` (480p) · `-qm` (720p) · `-qh` (1080p) · `-qk` (4K).
+The video lands in `media/videos/`.
+Use `-qh` for 1080p.
+To render a whole episode and join its scenes into one file, run `make series`, `make matter` or `make detectors`.
 
-## Starting a new animation
+## How the shared theme works
 
-1. Make a folder: `projects/NN_my_topic/` and add `scene.py`.
-2. Import the shared building blocks:
+Every scene imports from the `shared` package, so all episodes look the same.
 
-   ```python
-   from shared.scenes import BaseScene
-   from shared import theme
-   from shared.mobjects import LabeledDot, Card
+- `shared/theme.py` holds the colours, font sizes and layout constants. Change a value there and every scene follows on the next render.
+- `shared/scenes.py` has the base scene classes, with the background, titles and captions already set.
+- `shared/mobjects.py` and `shared/em.py` hold reusable drawings, such as the travelling wave, the Poincaré sphere and the coherence matrix.
+- `shared/optics.py` and `shared/detect.py` hold the physics. `shared/compose.py` checks each layout for overlaps.
 
-   class MyScene(BaseScene):        # dark background applied automatically
-       def construct(self):
-           self.title_card("My Topic", "a one-line subtitle")
-           dot = LabeledDot("hello", color=theme.accent(1))
-           self.play(*[...])
-   ```
+The physics layer has unit tests.
 
-3. Render it. Because `shared` is installed into the venv, the import works
-   no matter which directory you invoke `manim` from.
+```bash
+uv run pytest -q
+```
 
-## Re-skinning everything at once
+## Background notes
 
-Change a value in `shared/theme.py` (e.g. `BG`, the accent ramp, or `FONT`)
-and every project that uses the shared helpers updates on the next render.
+[understanding-light-detectors.md](understanding-light-detectors.md) is a long written explainer on light detectors.
+Episode III.1 was built from it.
+
+## How it was made
+
+Made in 2026 with AI coding agents (Claude Code).
+
+## License
+
+The code is under the MIT license. See [LICENSE](LICENSE).
