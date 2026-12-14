@@ -40,6 +40,7 @@ from manim import (
 )
 
 from shared import theme
+from shared.detect import photon_rate
 from shared.scenes import BaseScene
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -58,11 +59,22 @@ FLASH_PERIOD = 5.0
 FLASH_T = np.sort(FLASH_RNG.uniform(0.0, FLASH_PERIOD, N_FLASH))
 FLASH_XY = FLASH_RNG.uniform(-1.0, 1.0, (N_FLASH, 2))
 
-RATE_TEXT = (
-    "2.8 × 10¹⁵ photons per second",
-    "2.8 × 10⁹ photons per second",
-    "2.8 × 10³ photons per second",
-)
+# The lamp's three settings: a milliwatt, a nanowatt, a femtowatt of green
+# light. The photon rates on screen are computed from them, not typed in.
+LAMP_POWERS_W = (1e-3, 1e-9, 1e-15)
+GREEN_M = 550e-9
+TALLY_RATE = 9.4               # flashes per second the counter adds up
+
+
+def _times_ten_to(x):
+    """'2.8 × 10¹⁵' for 2.77e15."""
+    exponent = int(np.floor(np.log10(x)))
+    digits = str(exponent).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+    return f"{x / 10 ** exponent:.1f} × 10{digits}"
+
+
+RATE_TEXT = tuple(f"{_times_ten_to(photon_rate(p, GREEN_M))} photons per second"
+                  for p in LAMP_POWERS_W)
 
 
 class S1Lumps(BaseScene):
@@ -174,7 +186,7 @@ class S1Lumps(BaseScene):
 
         t0 = clock.get_value()
         tally = always_redraw(lambda: self.annotation(
-            f"counted: {int((clock.get_value() - t0) * 9.4):,}",
+            f"counted: {int((clock.get_value() - t0) * TALLY_RATE):,}",
             color=theme.HIGHLIGHT).move_to([(wx0 + wx1) / 2, wy - 1.45, 0]))
         self.add(tally)
         self.wait(7.0)
