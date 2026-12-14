@@ -22,18 +22,13 @@ from manim import (
     Write, always_redraw, rate_functions, DOWN, ORIGIN, RIGHT, UP,
 )
 
-from shared.scenes import BaseScene
+from shared.scenes import BaseScene, MontagePacing
 from shared import theme
 
 N_COLS = 4
 ROW_Y = [1.5, -1.15]
-LABEL_DROP = 1.02
-
-
-def grid_pos(i):
-    from shared.scenes import Typography
-    x, _ = Typography.column(i % N_COLS, N_COLS)
-    return np.array([x, ROW_Y[i // N_COLS], 0])
+LABEL_DROP = 1.02         # caption centre below its icon's centre
+PACING = MontagePacing(reveal=0.55, beat=1.7, still=1.8, settle=0.4)
 
 
 def icon_slow(c):
@@ -178,8 +173,8 @@ def teaser_thumb():
         t_range=[0, 5.0, 0.02], color=theme.ACCENT_5, stroke_width=3)
     before = Line(np.array([-2.05, -0.5, 0]), np.array([-2.05, 0.5, 0]),
                   color=theme.ACCENT_1, stroke_width=4)
-    after = Line(np.array([1.75, -0.35, 0]) + np.array([-0.35, 0.35, 0]) * 0,
-                 np.array([1.75, 0.35, 0]), color=theme.ACCENT_1, stroke_width=4)
+    after = Line(np.array([1.75, -0.35, 0]), np.array([1.75, 0.35, 0]),
+                 color=theme.ACCENT_1, stroke_width=4)
     after.rotate(np.radians(55))
     return VGroup(frame, helix, before, after)
 
@@ -189,23 +184,7 @@ class S14Recap(BaseScene):
         title = self.pin_title("What Did We Learn?")
         self.play(FadeIn(title))
 
-        labels = [self.caption(cap, size=theme.LABEL_SIZE) for _, cap in ICONS]
-        self.fit_columns(labels, [(i % N_COLS, N_COLS) for i in range(len(ICONS))])
-        for i, lab in enumerate(labels):
-            lab.set_y(grid_pos(i)[1] - LABEL_DROP)
-
-        built = []
-        for i, (builder, _) in enumerate(ICONS):
-            group, beats = builder(grid_pos(i))
-            lab = labels[i]
-            self.play(FadeIn(group), FadeIn(lab), run_time=0.55)
-            if beats:
-                self.play(*[tr.animate(rate_func=rf).set_value(target)
-                            for tr, target, rf in beats], run_time=1.7)
-            else:
-                self.wait(1.8)
-            self.wait(0.4)
-            built.append(VGroup(group, lab))
+        built = self.play_recap_montage(ICONS, N_COLS, ROW_Y, LABEL_DROP, PACING)
 
         self.wait(2.5)
 

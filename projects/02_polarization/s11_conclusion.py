@@ -28,16 +28,14 @@ from manim import (
     DEGREES, DOWN, RIGHT, UP, ORIGIN,
 )
 
-from shared.scenes import BaseScene
+from shared.scenes import BaseScene, MontagePacing
 from shared import theme, optics
 
 
-# A 4x2 grid, read left-to-right and top-to-bottom in scene order. A ring
+# A 5x2 grid, read left-to-right and top-to-bottom in scene order. A ring
 # reads prettier but crowds: the diagonal cells sit close enough that each
 # caption lands on top of its neighbour's icon.
 #
-# Columns come from the shared grid so the captions, which are fitted to the
-# same columns, line up with the icons they belong to.
 # Five columns, not four: ten thumbnails. Captions are two lines each so they
 # still fit the narrower column -- at one line the shared fit factor came out
 # at 0.77, under the composition auditor's 0.80 "shrunk to fit" threshold. With
@@ -50,15 +48,10 @@ ICON_R = 0.62             # nominal icon half-size
 # as tall as the old one-line ones, and at the previous 0.95 the top row's
 # caption reached into the bottom of its own icon.
 LABEL_DROP = 1.10
+PACING = MontagePacing(reveal=0.58, beat=2.07, still=2.18, settle=0.48)
 
 
-def grid_pos(i):
-    from shared.scenes import Typography
-    x, _ = Typography.column(i % N_COLS, N_COLS)
-    return np.array([x, ROW_Y[i // N_COLS], 0])
-
-
-# --- The eight thumbnails. Each returns (group, beat) where `beat` is a list
+# --- The ten thumbnails. Each returns (group, beats) where `beats` is a list
 # --- of animations (possibly empty) replaying that scene's iconic moment.
 
 def icon_wave(c):
@@ -270,27 +263,7 @@ class S11Conclusion(BaseScene):
         title = self.pin_title("What Did We Learn?")
         self.play(FadeIn(title))
 
-        # Build every caption first so they can be fitted to their columns at
-        # one shared size, then revealed with their icons.
-        labels = [self.caption(cap, size=theme.LABEL_SIZE) for _, cap in ICONS]
-        self.fit_columns(labels, [(i % N_COLS, N_COLS) for i in range(len(ICONS))])
-        for i, lab in enumerate(labels):
-            lab.set_y(grid_pos(i)[1] - LABEL_DROP)
-
-        built = []
-        for i, (builder, caption) in enumerate(ICONS):
-            c = grid_pos(i)
-            group, beats = builder(c)
-            lab = labels[i]
-            self.play(FadeIn(group), FadeIn(lab), run_time=0.58)
-            if beats:
-                self.play(*[tr.animate(rate_func=rf).set_value(target)
-                            for tr, target, rf in beats], run_time=2.07)
-            else:
-                self.wait(2.18)
-            self.wait(0.48)
-            built.append(VGroup(group, lab))
-
+        built = self.play_recap_montage(ICONS, N_COLS, ROW_Y, LABEL_DROP, PACING)
         self.wait(1.69)
 
         # --- It was one object all along --------------------------------------

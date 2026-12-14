@@ -6,6 +6,9 @@ and common helpers (titled intros, consistent transitions, etc.).
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
+import numpy as np
 from manim import (
     DEGREES,
     DOWN,
@@ -184,6 +187,16 @@ class Typography:
         return mobs
 
 
+@dataclass(frozen=True)
+class MontagePacing:
+    """Seconds spent on each thumbnail of a recap montage."""
+
+    reveal: float   # thumbnail and caption fade in
+    beat: float     # the thumbnail replays its scene's moment
+    still: float    # held instead, for a thumbnail with no moment to replay
+    settle: float   # pause before the next thumbnail
+
+
 class BaseScene(Compose, Scene, Typography):
     """Scene with the shared background applied automatically."""
 
@@ -213,6 +226,44 @@ class BaseScene(Compose, Scene, Typography):
             self.play(FadeIn(group[1], shift=UP * 0.2))
         self.wait(hold)
         self.play(*[FadeOut(m) for m in group])
+
+    def grid_position(self, i, n_cols, row_y):
+        """Centre of cell `i` in a grid read left to right, then top to bottom.
+
+        Columns come from the caption grid, so a caption fitted to column
+        `i % n_cols` lines up with the thumbnail above it.
+        """
+        x, _ = self.column(i % n_cols, n_cols)
+        return np.array([x, row_y[i // n_cols], 0])
+
+    def play_recap_montage(self, thumbnails, n_cols, row_y, caption_drop, pacing):
+        """Reveal a grid of thumbnails in order, each replaying its scene's moment.
+
+        `thumbnails` is a list of (builder, caption). `builder(centre)` returns
+        (group, beats), where each beat is (ValueTracker, target, rate_func)
+        and all of a thumbnail's beats play together. Captions sit
+        `caption_drop` below their thumbnail, all at one shared size. Returns
+        each thumbnail grouped with its caption, updaters still attached.
+        """
+        captions = [self.caption(text, size=theme.LABEL_SIZE)
+                    for _, text in thumbnails]
+        self.fit_columns(captions, [(i % n_cols, n_cols)
+                                    for i in range(len(thumbnails))])
+        shown = []
+        for i, ((builder, _), caption) in enumerate(zip(thumbnails, captions)):
+            centre = self.grid_position(i, n_cols, row_y)
+            caption.set_y(centre[1] - caption_drop)
+            group, beats = builder(centre)
+            self.play(FadeIn(group), FadeIn(caption), run_time=pacing.reveal)
+            if beats:
+                self.play(*[tracker.animate(rate_func=rate).set_value(target)
+                            for tracker, target, rate in beats],
+                          run_time=pacing.beat)
+            else:
+                self.wait(pacing.still)
+            self.wait(pacing.settle)
+            shown.append(VGroup(group, caption))
+        return shown
 
 
 class Base3DScene(ThreeDScene, Typography):
