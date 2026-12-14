@@ -51,12 +51,13 @@ BAR_W = 1.15
 
 
 def survivors(t, power):
+    """Fraction of molecules not yet bleached: first-order decay at rate K * power."""
     return float(np.exp(-K * power * t))
 
 
 def emitted(t, power):
     """Cumulative photons emitted, as a fraction of the whole budget."""
-    return float(1.0 - np.exp(-K * power * t))
+    return 1.0 - survivors(t, power)
 
 
 class S13Budget(BaseScene):
