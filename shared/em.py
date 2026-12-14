@@ -1,13 +1,15 @@
-"""EM/polarization mobjects for the polarization series. Consume shared.optics
-for all quantities; consume shared.theme for color. See design spec."""
+"""Mobjects for electromagnetic fields and polarization states.
+
+Every physical quantity comes from shared.optics and every colour from
+shared.theme, so a drawing cannot disagree with the numbers it illustrates.
+"""
 
 from __future__ import annotations
 
 import numpy as np
 from manim import (
-    VGroup, ParametricFunction, always_redraw, ValueTracker,
-    Dot, TracedPath, Arrow, Line, Sphere, Dot3D, Line3D, Text,
-    Rectangle, MathTex, Matrix, RIGHT, UP,
+    RIGHT, UP, Arrow, Dot3D, Line, Line3D, ParametricFunction, Rectangle,
+    Sphere, Text, TracedPath, ValueTracker, VGroup, always_redraw,
 )
 
 from . import theme
@@ -93,33 +95,6 @@ class TransverseField(VGroup):
     def _vector(self):
         return Arrow(self.plane.c2p(0, 0), self.tip(), buff=0,
                      color=self.e_color)
-
-
-class CovarianceCloud(VGroup):
-    """A scatter of sampled transverse-field tips plus the polarization ellipse."""
-
-    def __init__(self, scatter, ellipse, **kw):
-        super().__init__(**kw)
-        self.scatter = scatter
-        self.ellipse = ellipse
-        self.add(scatter, ellipse)
-
-    @classmethod
-    def from_coherence(cls, plane, J, n=400, seed=optics.SEED,
-                        dot_color=theme.MUTED, ellipse_color=theme.HIGHLIGHT):
-        pts = optics.sample_transverse_field(J, n, seed=seed)
-        scatter = VGroup(*[
-            Dot(plane.c2p(x, y), radius=0.02, color=dot_color, fill_opacity=0.5)
-            for x, y in pts
-        ])
-        e = optics.covariance_ellipse(J)
-        a, b = e["a"], e["b"]
-        ellipse = ParametricFunction(
-            lambda th: plane.c2p(a[0] * np.cos(th) + b[0] * np.sin(th),
-                                 a[1] * np.cos(th) + b[1] * np.sin(th)),
-            t_range=[0, 2 * np.pi, 0.02], color=ellipse_color, stroke_width=4,
-        )
-        return cls(scatter, ellipse)
 
 
 class PoincareSphere(VGroup):
@@ -220,41 +195,3 @@ class TwoBeamInterference(VGroup):
             g.add(Arrow(-d, d, buff=0, color=col))
         g.arrange(RIGHT, buff=1.0).next_to(self.fringes, UP, buff=0.5)
         return g
-
-
-class CorrelationSlices(VGroup):
-    """Three labeled boxes illustrating which coherence slice is varied:
-    component (i, j), time (τ), or space (r1, r2)."""
-
-    def __init__(self, **kw):
-        super().__init__(**kw)
-        self.slices = {}
-        specs = [("component", "vary i, j", theme.ACCENT_1),
-                 ("time", "vary τ", theme.ACCENT_2),
-                 ("space", "vary r₁, r₂", theme.ACCENT_3)]
-        row = VGroup()
-        for key, label, col in specs:
-            box = Rectangle(width=2.2, height=1.6, stroke_color=col, stroke_width=2)
-            txt = Text(label, font=theme.FONT, font_size=theme.LABEL_SIZE, color=col)
-            txt.move_to(box.get_center())
-            item = VGroup(box, txt)
-            self.slices[key] = item
-            row.add(item)
-        row.arrange(RIGHT, buff=0.6)
-        self.add(row)
-
-
-class MatrixField(VGroup):
-    """2x2 Matrix display of the coherence-matrix entries."""
-
-    def __init__(self, entries_tex=None, **kw):
-        super().__init__(**kw)
-        # Convention (single source of truth = optics.py): J[i,j] = <E_i E_j*>.
-        entries_tex = entries_tex or [[r"\langle E_x E_x^*\rangle", r"\langle E_x E_y^*\rangle"],
-                                      [r"\langle E_y E_x^*\rangle", r"\langle E_y E_y^*\rangle"]]
-        self.matrix = Matrix(entries_tex, h_buff=2.6)
-        self.matrix.set_color(theme.FG)
-        self.add(self.matrix)
-
-    def collapse_label(self):
-        return MathTex(r"J(\mathbf{r}) = W(\mathbf{r},\mathbf{r},\omega)").set_color(theme.HIGHLIGHT)

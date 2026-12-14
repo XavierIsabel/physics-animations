@@ -62,7 +62,7 @@ Every scene imports from the `shared` package, so all episodes look the same.
 
 - `shared/theme.py` holds the colours, font sizes and layout constants. Change a value there and every scene follows on the next render.
 - `shared/scenes.py` has the base scene classes, with the background, titles and captions already set.
-- `shared/mobjects.py` and `shared/em.py` hold reusable drawings, such as the travelling wave, the Poincaré sphere and the coherence matrix.
+- `shared/mobjects.py` and `shared/em.py` hold reusable drawings, such as the travelling wave, the Poincaré sphere and the two-beam fringes.
 - `shared/optics.py` and `shared/detect.py` hold the physics. `shared/compose.py` checks each layout for overlaps.
 
 The physics layer has unit tests.

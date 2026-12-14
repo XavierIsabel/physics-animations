@@ -61,13 +61,6 @@ TITLE_TO_EDGE = 0.5           # buffer for titles pinned to the top edge
 CONCLUSION_TO_EDGE = 0.45     # buffer for takeaways pinned to the bottom edge
 
 
-def depth_opacity(z, z_near=-3.0, z_far=3.0, lo=0.25, hi=1.0) -> float:
-    """Linear depth cue: nearer (larger z) -> more opaque. Clamped to [lo, hi]."""
-    t = (z - z_near) / (z_far - z_near)
-    t = max(0.0, min(1.0, t))
-    return lo + (hi - lo) * t
-
-
 def glow(mobject, color=None, layers=4, width=8, base_opacity=0.35):
     """Wrap `mobject` in faint wider stroke copies behind it for a glow look."""
     color = color or mobject.get_color()
