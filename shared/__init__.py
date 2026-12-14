@@ -4,7 +4,7 @@ Usage from any project scene:
 
     from shared.scenes import BaseScene
     from shared import theme
-    from shared.mobjects import LabeledDot, Card
+    from shared.mobjects import LabeledDot
 
 Everything is styled with `shared.theme`, so changing colors/fonts there
 re-skins every animation at once.
