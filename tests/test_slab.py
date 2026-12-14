@@ -13,27 +13,30 @@ that reads the scene's own constants.
 
 from __future__ import annotations
 
+import importlib.util
 import pathlib
+import sys
 
 import numpy as np
 import pytest
-
-import importlib.util
 
 # The scene lives in projects/04_matter/, whose name is not a valid Python
 # identifier, so it cannot be imported normally. Loading it by path keeps these
 # tests reading the scene's OWN constants: copying them here would let the
 # drawing and its test drift apart silently, which is exactly the failure this
 # file exists to prevent.
-_SPEC = importlib.util.spec_from_file_location(
-    "ep2_s1_slow",
-    pathlib.Path(__file__).resolve().parents[1] / "projects" / "04_matter" / "s1_slow.py")
+_MATTER = pathlib.Path(__file__).resolve().parents[1] / "projects" / "04_matter"
+sys.path.insert(0, str(_MATTER))   # so the scene can import _slab, as under manim
+_SPEC = importlib.util.spec_from_file_location("ep2_s1_slow", _MATTER / "s1_slow.py")
 s1 = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(s1)
 
-AMP, ARC_HALF, C, COLS = s1.AMP, s1.ARC_HALF, s1.C, s1.COLS
-K, LAG, N_GLASS, R_MAX = s1.K, s1.LAG, s1.N_GLASS, s1.R_MAX
+import _slab  # noqa: E402  (the wave and wavelet geometry S1 shares with S2)
+
+AMP, COLS, LAG = s1.AMP, s1.COLS, s1.LAG
 X0, X1, XS, amp_at = s1.X0, s1.X1, s1.XS, s1.amp_at
+ARC_HALF, C, K = _slab.ARC_HALF, _slab.C, _slab.K
+N_GLASS, R_MAX = _slab.N_GLASS, _slab.R_MAX
 
 
 def test_total_lag_is_the_quoted_135_degrees():

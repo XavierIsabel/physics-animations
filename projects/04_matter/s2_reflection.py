@@ -29,6 +29,9 @@ Render:  uv run manim render projects/04_matter/s2_reflection.py S2Reflection -p
 
 from __future__ import annotations
 
+import pathlib
+import sys
+
 import numpy as np
 from manim import (
     Arc, DashedVMobject, Dot, FadeIn, FadeOut, Line, ParametricFunction,
@@ -39,21 +42,16 @@ from manim import (
 from shared.scenes import BaseScene
 from shared import theme
 
-LAM = 4.0
-K = 2 * np.pi / LAM
-OMEGA = 2.2
-C = OMEGA / K
-N_GLASS = 1.5
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _slab import (                                               # noqa: E402
+    AMP_Y, BASE_Y, C, K, N_GLASS, OMEGA, ROWS, SLAB_HI, SLAB_LO, XL, XR,
+    wavelet_arcs,
+)
+
 R_FRESNEL = (1.0 - N_GLASS) / (1.0 + N_GLASS)      # -0.2: 4% of the energy
 
-XL, XR = -6.6, 6.6
 X0 = -0.5                      # front surface; the slab runs off frame right
-SLAB_LO, SLAB_HI = 0.45, 1.95
-BASE_Y, AMP_Y = -1.5, 0.85
 COLS = np.arange(-0.3, 5.9, 0.4)
-ROWS = np.array([0.85, 1.20, 1.55])
-R_MAX = 1.15
-ARC_HALF = 60 * np.pi / 180
 BACK_COLS = COLS[:4]           # only the surface layers get a drawn wavelet
 # Far enough OFF FRAME that every arc is culled on the way out. Stopping the
 # front inside the frame left a fan of wavelets frozen at the right edge for
@@ -129,23 +127,9 @@ class S2Reflection(BaseScene):
             2k times the depth and drawing them all turns the surface into a
             thicket.
             """
-            def build():
-                g = VGroup()
-                xf = front.get_value()
-                cols = BACK_COLS if direction < 0 else COLS
-                start = np.pi - ARC_HALF if direction < 0 else -ARC_HALF
-                for sx in cols:
-                    r = xf - sx
-                    if r <= 0.04 or r > R_MAX:
-                        continue
-                    for sy in ROWS:
-                        g.add(Arc(radius=r, start_angle=start,
-                                  angle=2 * ARC_HALF, arc_center=[sx, sy, 0],
-                                  color=theme.ACCENT_2, stroke_width=4.0,
-                                  stroke_opacity=max(0.25,
-                                                     0.95 * (1 - r / R_MAX))))
-                return g
-            return always_redraw(build)
+            cols = BACK_COLS if direction < 0 else COLS
+            return always_redraw(
+                lambda: wavelet_arcs(front.get_value(), cols, direction))
 
         forward, backward = arcs(+1), arcs(-1)
         self.add(forward, backward)

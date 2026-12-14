@@ -43,6 +43,9 @@ Render:  uv run manim render projects/04_matter/s1_slow.py S1Slow -pql
 
 from __future__ import annotations
 
+import pathlib
+import sys
+
 import numpy as np
 from manim import (
     Arc, Arrow, DashedVMobject, Dot, FadeIn, FadeOut, Line, ParametricFunction,
@@ -53,33 +56,20 @@ from manim import (
 from shared.scenes import BaseScene
 from shared import theme
 
-LAM = 4.0                     # wavelength, screen units
-K = 2 * np.pi / LAM
-OMEGA = 2.2                   # rad/s on screen -> crests move at OMEGA/K
-C = OMEGA / K                 # 1.910 units/s
-N_GLASS = 1.5
-X0, X1 = -1.0, 2.0            # slab, in the same x as the plot below it
-XL, XR = -6.6, 6.6            # drawn extent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _slab import (                                               # noqa: E402
+    AMP_Y, BASE_Y, C, K, N_GLASS, OMEGA, ROWS, SLAB_HI, SLAB_LO, XL, XR,
+    wavelet_arcs,
+)
 
+X0, X1 = -1.0, 2.0            # slab, in the same x as the plot below it
 LAG = (N_GLASS - 1) * K * (X1 - X0)          # 2.3562 rad = 135 deg
 
-# Physical strip (mechanism) sits above the field plot (consequence), sharing
-# one x axis, so depth into the slab reads straight down onto the lag it causes.
-SLAB_LO, SLAB_HI = 0.45, 1.95
-BASE_Y, AMP_Y = -1.5, 0.85
 # Columns are spaced so that, with wavelets culled at R_MAX, two or three are
 # alive at once: a single arc cannot show a tangency, and the tangency is the
 # whole argument. Every column radiates -- picking three left the screen empty
 # of wavelets for most of the sweep.
 COLS = np.arange(-0.85, 1.95, 0.4)
-ROWS = np.array([0.85, 1.20, 1.55])
-# A wavelet has to LOOK like a spreading circle. At +-40 deg an arc is nearly
-# straight and the whole family read as vertical dashes hugging the front line,
-# which is the one thing this beat must not look like. +-60 deg curves visibly;
-# the radius and the row/column spacing are then set so three columns are alive
-# at the pause and the tallest arc still clears the caption.
-R_MAX = 1.15
-ARC_HALF = 60 * np.pi / 180   # forward arc only; S2 adds the backward half
 X_PAUSE = 2.3                 # the still where the tangency is read off
 
 
@@ -209,18 +199,7 @@ class S1Slow(BaseScene):
             radius reach past the caption, and the backward half is S2's
             reveal.
             """
-            g = VGroup()
-            xf = front.get_value()
-            for sx in COLS:
-                r = xf - sx
-                if r <= 0.04 or r > R_MAX:
-                    continue
-                for sy in ROWS:
-                    g.add(Arc(radius=r, start_angle=-ARC_HALF,
-                              angle=2 * ARC_HALF, arc_center=[sx, sy, 0],
-                              color=theme.ACCENT_2, stroke_width=4.0,
-                              stroke_opacity=max(0.25, 0.95 * (1 - r / R_MAX))))
-            return g
+            return wavelet_arcs(front.get_value(), COLS)
 
         ripples = always_redraw(wavelets)
 
