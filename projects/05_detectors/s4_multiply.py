@@ -47,7 +47,6 @@ CATHODE_X = TUBE_L + 0.45
 PY0, PH = -2.45, 2.35
 E_X, H_X, G_X = 0.30, 2.90, 5.50
 BAR_W = 1.05
-HISS_E = 3000.0
 
 
 class S4Multiply(BaseScene):
@@ -124,22 +123,17 @@ class S4Multiply(BaseScene):
                   run_time=0.8)
         cap = cap3
 
-        top = ValueTracker(3500.0)      # exactly where S2 finished
+        top = ValueTracker(P.S2_AXIS_TOP)      # exactly where S2 finished
         show_gain = ValueTracker(0.0)
 
         axis = Line([E_X - 1.35, PY0, 0], [G_X + 1.35, PY0, 0],
                     color=theme.MUTED, stroke_width=2)
 
         def bar(value, x, colour):
-            h = float(np.clip(value / top.get_value(), 0.0, 1.0)) * PH
-            if h <= 0:
-                return VGroup()
-            return Rectangle(width=BAR_W, height=h, stroke_width=0,
-                             fill_color=colour, fill_opacity=0.85
-                             ).move_to([x, PY0 + h / 2, 0])
+            return P.electron_bar(value, top.get_value(), x, PY0, PH, BAR_W, colour)
 
         e_bar = always_redraw(lambda: bar(1.0, E_X, theme.ACCENT_2))
-        h_bar = always_redraw(lambda: bar(HISS_E, H_X, theme.NEGATIVE))
+        h_bar = always_redraw(lambda: bar(P.HISS_E, H_X, theme.NEGATIVE))
         g_bar = always_redraw(
             lambda: bar(FINAL * show_gain.get_value(), G_X, theme.HIGHLIGHT))
 

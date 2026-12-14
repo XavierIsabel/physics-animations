@@ -108,6 +108,23 @@ def uv_lamp(centre, width=5.2, reach=1.6):
     return VGroup(cone, body)
 
 
+# --- one electron against the amplifier --------------------------------------
+# S2 stands a single electron beside the amplifier's hiss on a linear axis; S4
+# picks the chart up exactly where S2 left it, so the hiss and the axis are
+# shared rather than restated.
+HISS_E = 3000.0              # amplifier noise, electrons rms
+S2_AXIS_TOP = 3500.0         # electrons at the top of the axis when S2 ends
+
+
+def electron_bar(count, axis_top, x, base_y, full_height, width, colour):
+    """A bar for `count` electrons on a linear axis reading `axis_top` at full height."""
+    h = float(np.clip(count / axis_top, 0.0, 1.0)) * full_height
+    if h <= 0:
+        return VGroup()
+    return Rectangle(width=width, height=h, stroke_width=0, fill_color=colour,
+                     fill_opacity=0.85).move_to([x, base_y + h / 2, 0])
+
+
 # --- the amplifier's hiss ---------------------------------------------------
 # ONE trace, generated once at module import, so every scene that shows it shows
 # the same noise. S2 introduces it and S4 must reuse it unchanged.
@@ -139,7 +156,7 @@ def detector_icon(kind, centre, colour=None):
 
     A relabelled empty box is not a detector swap: without contents the viewer
     has no reason to believe anything was swapped, and the scene ends up
-    captioning its conclusion. Used by S9's swap and S14's recap.
+    captioning its conclusion. Used by S9's swap.
     """
     colour = colour or theme.ACCENT_5
     c = np.asarray(centre, dtype=float)
@@ -177,6 +194,7 @@ def detector_body(centre, w=1.15, h=1.80):
 # drew. If these two scenes disagreed by even a little, the reversal S11 is
 # built on would be arguing against a different picture from the one the viewer
 # was just shown.
+SIGMA_R = 1.5                      # read noise, electrons rms (S7, S10, S11)
 NP_X0, NP_W = -4.30, 8.85          # left edge and width of the plot area
 NP_Y0, NP_H = -2.45, 4.30          # baseline and height
 NP_LOGN = (-1.0, 5.0)              # decades of detected signal, log10 electrons
@@ -213,7 +231,7 @@ def noise_axes():
     )
 
 
-def noise_curves(sigma_r=1.5, F=1.0):
+def noise_curves(sigma_r=SIGMA_R, F=1.0):
     """(read, shot, total) drawn on the shared axes.
 
     read  = sigma_r, flat: the same whether one photon arrives or a million.

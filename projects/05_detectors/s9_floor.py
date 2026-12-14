@@ -30,6 +30,9 @@ Render:  uv run manim render projects/05_detectors/s9_floor.py S9Floor -pql
 
 from __future__ import annotations
 
+import pathlib
+import sys
+
 import numpy as np
 from manim import (
     DOWN, LEFT, RIGHT, UP,
@@ -40,6 +43,9 @@ from manim import (
 from shared import theme
 from shared.detect import poisson_counts
 from shared.scenes import BaseScene
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import _parts as P                                                # noqa: E402
 
 # --- the data ---------------------------------------------------------------
 MEAN = 100
@@ -71,40 +77,6 @@ GATE_U = (GATE_X - SRC_X) / (FACE_X - SRC_X)
 
 def x_of(count):
     return HX0 + (count - BIN_LO) / (BIN_HI - BIN_LO) * HW
-
-
-def detector_icon(kind, centre):
-    """A distinguishable innards for each detector.
-
-    The scene's late claim is that *changing the detector* changes nothing about
-    the scatter. If the swap were only a word changing under an empty box, the
-    viewer would have no reason to believe a detector had been swapped at all,
-    and the scene would be captioning its conclusion rather than showing it.
-    """
-    c = np.asarray(centre, dtype=float)
-    g = VGroup()
-    if kind == "photomultiplier":
-        # a dynode chain: short plates alternating across the tube
-        for i in range(5):
-            y = 0.62 - i * 0.31
-            x = -0.26 if i % 2 == 0 else 0.26
-            g.add(Line(c + [x - 0.16, y - 0.05, 0], c + [x + 0.16, y + 0.05, 0],
-                       color=theme.ACCENT_5, stroke_width=3.5))
-    elif kind == "camera":
-        # a pixel array
-        for i in range(3):
-            for j in range(3):
-                g.add(Rectangle(width=0.24, height=0.24, stroke_width=2,
-                                stroke_color=theme.ACCENT_5, fill_opacity=0.0)
-                      .move_to(c + [(j - 1) * 0.29, 0.34 - i * 0.29, 0]))
-    else:
-        # a diode symbol: triangle into a bar
-        g.add(Polygon(c + [-0.26, 0.30, 0], c + [-0.26, -0.30, 0],
-                      c + [0.22, 0.0, 0], stroke_width=2.5,
-                      color=theme.ACCENT_5, fill_opacity=0.0))
-        g.add(Line(c + [0.22, 0.34, 0], c + [0.22, -0.34, 0],
-                   color=theme.ACCENT_5, stroke_width=3.5))
-    return g
 
 
 class S9Floor(BaseScene):
@@ -160,7 +132,7 @@ class S9Floor(BaseScene):
                                 stroke_color=theme.MUTED, stroke_width=2.5,
                                 fill_color=theme.MUTED, fill_opacity=0.05)
         body.move_to([FACE_X + 0.72, BEAM_Y, 0])
-        icon = detector_icon(DETECTORS[0], body.get_center())
+        icon = P.detector_icon(DETECTORS[0], body.get_center())
 
         rate = self.annotation("100 photons per window, on average",
                                color=theme.MUTED)
@@ -297,7 +269,7 @@ class S9Floor(BaseScene):
 
             new_name = self.annotation(DETECTORS[j], color=theme.ACCENT_5)
             new_name.move_to(det_name.get_center())
-            new_icon = detector_icon(DETECTORS[j], body.get_center())
+            new_icon = P.detector_icon(DETECTORS[j], body.get_center())
             self.play(
                 FadeOut(det_name, shift=DOWN * 0.2),
                 FadeIn(new_name, shift=DOWN * 0.2),

@@ -42,9 +42,8 @@ from shared.scenes import BaseScene
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _parts as P                                                # noqa: E402
 
-SIGMA_R = 1.5
 F_GAIN = 2.0                       # a well-developed avalanche, variance sense
-N_CROSS = crossover_flux(SIGMA_R)  # 2.25 e-/pixel/frame
+N_CROSS = crossover_flux(P.SIGMA_R)  # 2.25 e-/pixel/frame
 N_LOW, N_HIGH = 0.3, 100.0
 
 READ_X = P.NP_X0 + 1.70            # the readout lives in the plot's empty
@@ -53,7 +52,7 @@ READ_Y = P.NP_Y0 + 3.30            # upper-left corner
 
 def snr_pair(n):
     """(without gain, with gain) at n detected electrons per pixel per frame."""
-    return (snr(n, F=1.0, sigma_r=SIGMA_R),
+    return (snr(n, F=1.0, sigma_r=P.SIGMA_R),
             snr(n, F=F_GAIN, sigma_r=0.0))
 
 
@@ -66,7 +65,7 @@ class S11Gain(BaseScene):
         cap.next_to(title, DOWN, buff=0.34)
 
         axes = P.noise_axes()
-        read, shot, total = P.noise_curves(SIGMA_R)
+        read, shot, total = P.noise_curves(P.SIGMA_R)
         ticks = VGroup()
         for n, s in ((1, "1"), (100, "100"), (10_000, "10,000")):
             x = float(P.np_x(n))
@@ -84,7 +83,7 @@ class S11Gain(BaseScene):
                        color=theme.MUTED, stroke_width=2, dash_length=0.12),
         )
         cross_lab = self.annotation(
-            f"read noise {SIGMA_R} e⁻\nso they cross at {N_CROSS:.2f} e⁻",
+            f"read noise {P.SIGMA_R} e⁻\nso they cross at {N_CROSS:.2f} e⁻",
             color=theme.FG).scale(0.92)
         cross_lab.move_to([P.NP_X0 + P.NP_W - 1.85, P.NP_Y0 + P.NP_H - 0.45, 0])
 
@@ -99,7 +98,7 @@ class S11Gain(BaseScene):
 
         marker = always_redraw(lambda: Dot(
             [float(P.np_x(op.get_value())),
-             float(P.np_y(np.sqrt(op.get_value() + SIGMA_R ** 2))), 0],
+             float(P.np_y(np.sqrt(op.get_value() + P.SIGMA_R ** 2))), 0],
             radius=0.11, color=theme.ACCENT_1))
 
         readout = always_redraw(lambda: self.annotation(

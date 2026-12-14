@@ -37,9 +37,8 @@ from shared.scenes import BaseScene
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _parts as P                                                # noqa: E402
 
-SIGMA_R = 1.5          # electrons rms
 DARK_RATE = 2.0        # electrons per second per pixel
-T_CROSS = SIGMA_R ** 2 / DARK_RATE          # 1.125 s
+T_CROSS = P.SIGMA_R ** 2 / DARK_RATE          # 1.125 s
 
 WELL_X = (-5.55, -4.05, -2.55)
 WELL_Y = 0.95
@@ -126,7 +125,7 @@ class S7Dark(BaseScene):
 
         ts = np.geomspace(T_LO, T_HI, 160)
         read_line = VGroup(*[
-            Line([x_of_t(a), y_of_n(SIGMA_R), 0], [x_of_t(b), y_of_n(SIGMA_R), 0],
+            Line([x_of_t(a), y_of_n(P.SIGMA_R), 0], [x_of_t(b), y_of_n(P.SIGMA_R), 0],
                  color=theme.NEGATIVE, stroke_width=3.5)
             for a, b in zip(ts[:-1], ts[1:])])
         dark_line = VGroup(*[
@@ -135,8 +134,8 @@ class S7Dark(BaseScene):
                  color=theme.ACCENT_5, stroke_width=3.5)
             for a, b in zip(ts[:-1], ts[1:])])
 
-        read_lab = self.annotation(f"readout, {SIGMA_R} e⁻", color=theme.NEGATIVE)
-        read_lab.scale(0.9).move_to([x_of_t(0.13), y_of_n(SIGMA_R) + 0.42, 0])
+        read_lab = self.annotation(f"readout, {P.SIGMA_R} e⁻", color=theme.NEGATIVE)
+        read_lab.scale(0.9).move_to([x_of_t(0.13), y_of_n(P.SIGMA_R) + 0.42, 0])
         dark_lab = self.annotation(f"heat, {DARK_RATE:.0f} e⁻ per second",
                                    color=theme.ACCENT_5)
         dark_lab.scale(0.9).move_to([x_of_t(9.0), y_of_n(np.sqrt(DARK_RATE * 9)) + 0.45, 0])
@@ -146,7 +145,7 @@ class S7Dark(BaseScene):
         self.play(FadeIn(dark_line), FadeIn(dark_lab), run_time=1.1)
         self.wait(3.4)
 
-        cross = Dot([x_of_t(T_CROSS), y_of_n(SIGMA_R), 0], radius=0.09,
+        cross = Dot([x_of_t(T_CROSS), y_of_n(P.SIGMA_R), 0], radius=0.09,
                     color=theme.HIGHLIGHT)
         cross_lab = self.annotation(f"they cross at {T_CROSS:.2f} s",
                                     color=theme.HIGHLIGHT)

@@ -39,8 +39,7 @@ from shared.scenes import BaseScene
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import _parts as P                                                # noqa: E402
 
-SIGMA_R = 1.5
-N_CROSS = crossover_flux(SIGMA_R)      # 2.25 electrons
+N_CROSS = crossover_flux(P.SIGMA_R)      # 2.25 electrons
 
 
 class S10Winning(BaseScene):
@@ -69,12 +68,12 @@ class S10Winning(BaseScene):
                   FadeIn(ticks), run_time=1.0)
         self.wait(6.4)
 
-        read, shot, total = P.noise_curves(SIGMA_R)
+        read, shot, total = P.noise_curves(P.SIGMA_R)
 
-        read_lab = self.annotation(f"the detector's own noise, {SIGMA_R} e⁻",
+        read_lab = self.annotation(f"the detector's own noise, {P.SIGMA_R} e⁻",
                                    color=theme.NEGATIVE)
         read_lab.scale(0.9).move_to(
-            [float(P.np_x(0.7)), float(P.np_y(SIGMA_R)) - 0.52, 0])
+            [float(P.np_x(0.7)), float(P.np_y(P.SIGMA_R)) - 0.52, 0])
         self.play(FadeIn(read), FadeIn(read_lab), run_time=1.0)
         self.wait(6.6)
 
@@ -99,7 +98,7 @@ class S10Winning(BaseScene):
             DashedLine([cross_x, P.NP_Y0, 0],
                        [cross_x, P.NP_Y0 + P.NP_H - 0.30, 0],
                        color=theme.MUTED, stroke_width=2, dash_length=0.12),
-            Dot([cross_x, float(P.np_y(SIGMA_R)), 0], radius=0.09,
+            Dot([cross_x, float(P.np_y(P.SIGMA_R)), 0], radius=0.09,
                 color=theme.FG),
         )
         self.play(FadeIn(crossing), run_time=0.7)

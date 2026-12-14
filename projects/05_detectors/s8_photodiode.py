@@ -39,7 +39,6 @@ import _parts as P                                                # noqa: E402
 
 QE_DIODE, QE_PMT = 0.90, 0.30
 GAIN_PMT = 1.0e6
-HISS_E = 3000.0
 
 JX, JY = -3.05, 1.15                  # the junction diagram
 BX0, BH = -0.30, 2.05                 # QE bars: baseline and full height

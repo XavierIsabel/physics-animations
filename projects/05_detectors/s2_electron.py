@@ -48,8 +48,7 @@ HISS_Y = -0.45                # the trace sits well clear of the caption band
 PY0, PH = -2.40, 3.05         # baseline and full height of the electron axis
 E_X, H_X = 2.45, 5.15         # bar centres
 BAR_W = 1.10
-HISS_E = 3000.0               # electrons rms of amplifier noise
-AXIS_START, AXIS_END = 2.0, 3500.0
+AXIS_START = 2.0             # electrons at the top of the axis to begin
 
 
 class S2Electron(BaseScene):
@@ -131,16 +130,11 @@ class S2Electron(BaseScene):
                     color=theme.MUTED, stroke_width=2)
 
         def bar(value, x, colour):
-            h = float(np.clip(value / top.get_value(), 0.0, 1.0)) * PH
-            if h <= 0:
-                return VGroup()
-            return Rectangle(width=BAR_W, height=h, stroke_width=0,
-                             fill_color=colour, fill_opacity=0.85
-                             ).move_to([x, PY0 + h / 2, 0])
+            return P.electron_bar(value, top.get_value(), x, PY0, PH, BAR_W, colour)
 
         e_bar = always_redraw(lambda: bar(1.0, E_X, theme.ACCENT_2))
         h_bar = always_redraw(
-            lambda: bar(HISS_E * show_hiss.get_value(), H_X, theme.NEGATIVE))
+            lambda: bar(P.HISS_E * show_hiss.get_value(), H_X, theme.NEGATIVE))
 
         # The ruler, stated large and on its own: the electron shrinks because
         # THIS changed, not because the electron did.
@@ -159,7 +153,7 @@ class S2Electron(BaseScene):
 
         # The rescale IS the argument. Nothing is redrawn by hand.
         self.play(FadeIn(h_tag), show_hiss.animate.set_value(1.0),
-                  top.animate.set_value(AXIS_END),
+                  top.animate.set_value(P.S2_AXIS_TOP),
                   run_time=3.6, rate_func=rate_functions.ease_in_out_sine)
         self.wait(3.2)
 
