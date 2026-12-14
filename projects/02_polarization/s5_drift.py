@@ -48,6 +48,7 @@ from manim import (
 
 from shared.scenes import BaseScene
 from shared import theme, optics
+from shared.em import ellipse_curve
 
 
 # --- Slab geometry -----------------------------------------------------------
@@ -163,13 +164,9 @@ class S5Drift(BaseScene):
             # down the trail is shape and tilt -- the polarization -- and not
             # apparent brightness. (a and b are Re v / Im v, which are not the
             # semi-axes in general, so normalize by semi_major explicitly.)
-            s = ELL_R / max(e["semi_major"], 1e-6)
-            return ParametricFunction(
-                lambda th: np.array([x, ELL_Y, 0]) + np.array([
-                    (a[0] * np.cos(th) + b[0] * np.sin(th)) * s,
-                    (a[1] * np.cos(th) + b[1] * np.sin(th)) * s, 0]),
-                t_range=[0, 2 * np.pi, 0.06], color=color,
-                stroke_width=width, stroke_opacity=opacity)
+            return ellipse_curve(
+                a, b, np.array([x, ELL_Y, 0]), ELL_R / max(e["semi_major"], 1e-6),
+                step=0.06, color=color, stroke_width=width, stroke_opacity=opacity)
 
         marker = always_redraw(lambda: Dot(np.array([x_of_z(), 0, 0]),
                                            radius=0.11, color=theme.HIGHLIGHT))
