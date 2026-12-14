@@ -38,6 +38,7 @@ OMEGA = 2.0
 PLOT_C = np.array([-3.35, 0.25, 0.0])
 DISC_C = np.array([3.15, 0.25, 0.0])
 DISC_R = 1.55
+SHAPE_R = 0.86 * DISC_R               # the traced shape stays inside its ring
 T_SPAN = 4.0 * np.pi / OMEGA          # two full cycles on screen
 
 
@@ -89,16 +90,15 @@ class S8Waveplate(BaseScene):
         ring = Circle(radius=DISC_R, color=theme.MUTED, stroke_width=2,
                       stroke_opacity=0.35).move_to(DISC_C)
         ghost = DashedVMobject(ParametricFunction(
-            lambda a: DISC_C + DISC_R * 0.86 * np.array(
-                [np.cos(a) / np.sqrt(2), np.cos(a) / np.sqrt(2), 0]) * np.sqrt(2),
+            lambda a: DISC_C + SHAPE_R * np.array([np.cos(a), np.cos(a), 0]),
             t_range=[0, 2 * np.pi, 0.02], color=theme.MUTED, stroke_width=3),
             num_dashes=26)
         shape = always_redraw(lambda: ParametricFunction(
-            lambda a: DISC_C + DISC_R * 0.86 * np.array(
+            lambda a: DISC_C + SHAPE_R * np.array(
                 [np.cos(a), np.cos(a - d.get_value()), 0]),
             t_range=[0, 2 * np.pi, 0.01], color=theme.ACCENT_5, stroke_width=5))
         rider = always_redraw(lambda: Dot(
-            DISC_C + DISC_R * 0.86 * np.array(
+            DISC_C + SHAPE_R * np.array(
                 [np.cos(OMEGA * t.get_value()),
                  np.cos(OMEGA * t.get_value() - d.get_value()), 0]),
             radius=0.085, color=theme.HIGHLIGHT))

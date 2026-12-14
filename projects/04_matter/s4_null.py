@@ -41,6 +41,7 @@ R_PAT = 2.0                    # radius of the sin^2 pattern at its widest
 R_OBS = 2.35                   # where the observer rides
 VIEW_C = np.array([3.3, 0.35, 0.0])
 VIEW_R = 1.15
+SEEN_SWING = 0.62 * VIEW_R     # the side-on swing as drawn inside the view ring
 
 
 def obs_pos(theta):
@@ -98,11 +99,11 @@ class S4Null(BaseScene):
                            stroke_opacity=0.4).move_to(VIEW_C)
         seen = always_redraw(lambda: Dot(
             VIEW_C + np.array(
-                [0, disp() * np.sin(th.get_value()) * (VIEW_R / AMP) * 0.62, 0]),
+                [0, disp() / AMP * SEEN_SWING * np.sin(th.get_value()), 0]),
             radius=0.11, color=theme.ACCENT_1))
         seen_track = always_redraw(lambda: Line(
-            VIEW_C + np.array([0, -AMP * np.sin(th.get_value()) * (VIEW_R / AMP) * 0.62, 0]),
-            VIEW_C + np.array([0, AMP * np.sin(th.get_value()) * (VIEW_R / AMP) * 0.62, 0]),
+            VIEW_C + np.array([0, -SEEN_SWING * np.sin(th.get_value()), 0]),
+            VIEW_C + np.array([0, SEEN_SWING * np.sin(th.get_value()), 0]),
             color=theme.ACCENT_1, stroke_width=3, stroke_opacity=0.45))
         view_lab = self.annotation("what the observer sees", color=theme.MUTED)
         view_lab.move_to(VIEW_C + np.array([0, VIEW_R + 0.42, 0]))
