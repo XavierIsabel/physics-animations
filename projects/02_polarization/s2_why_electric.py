@@ -25,10 +25,10 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Dot, Circle, Line, Arrow, DashedLine, Tex, MathTex, VGroup,
-    Create, FadeIn, FadeOut, Indicate, always_redraw, ValueTracker,
+    Dot, Circle, Line, Arrow, DashedLine, MathTex, VGroup,
+    Create, FadeIn, Indicate, always_redraw, ValueTracker,
     rate_functions,
-    UP, DOWN, LEFT, RIGHT,
+    DOWN, LEFT,
 )
 
 from shared.scenes import BaseScene

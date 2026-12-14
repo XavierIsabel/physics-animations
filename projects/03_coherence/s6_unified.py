@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Create, FadeIn, FadeOut, Transform, Tex, MathTex, Matrix,
+    Create, FadeIn, FadeOut, Transform, MathTex, Matrix,
     Dot, Circle, Rectangle, Line, ArcBetweenPoints, DecimalNumber,
     always_redraw, ValueTracker, rate_functions,
     UP, DOWN, LEFT, RIGHT,

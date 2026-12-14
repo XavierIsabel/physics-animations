@@ -27,8 +27,8 @@ import sys
 
 import numpy as np
 from manim import (
-    Arrow, Dot, FadeIn, FadeOut, ParametricFunction, Rectangle, VGroup,
-    ValueTracker, always_redraw, rate_functions, DOWN, LEFT, RIGHT, UP,
+    Arrow, Dot, FadeIn, FadeOut, Rectangle, VGroup,
+    ValueTracker, always_redraw, rate_functions, DOWN, UP,
 )
 
 from shared.scenes import BaseScene

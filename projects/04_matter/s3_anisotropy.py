@@ -35,7 +35,7 @@ import numpy as np
 from manim import (
     Angle, Arrow, Circle, DashedVMobject, Dot, Ellipse, FadeIn, FadeOut, Line,
     ValueTracker, VGroup, always_redraw, rate_functions,
-    DOWN, LEFT, RIGHT, UP,
+    DOWN, UP,
 )
 
 from shared.scenes import BaseScene

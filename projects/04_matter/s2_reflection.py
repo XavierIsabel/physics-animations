@@ -34,7 +34,7 @@ import sys
 
 import numpy as np
 from manim import (
-    Arc, DashedVMobject, Dot, FadeIn, FadeOut, Line, ParametricFunction,
+    Dot, FadeIn, FadeOut, Line, ParametricFunction,
     Rectangle, VGroup, ValueTracker, always_redraw, rate_functions,
     DOWN, UP,
 )

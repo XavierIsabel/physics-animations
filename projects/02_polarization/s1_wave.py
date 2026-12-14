@@ -47,7 +47,7 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     ThreeDAxes, Create, FadeIn, FadeOut, MathTex, ParametricFunction, PI,
-    UP, DOWN, VGroup, ValueTracker, always_redraw, rate_functions,
+    VGroup, ValueTracker, always_redraw, rate_functions,
 )
 
 from shared.scenes import Base3DScene

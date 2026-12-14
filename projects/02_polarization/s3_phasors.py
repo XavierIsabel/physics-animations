@@ -20,8 +20,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    NumberPlane, Arrow, Circle, Line, Dot, DashedLine, Tex, MathTex, VGroup,
-    Create, FadeIn, FadeOut, always_redraw, ValueTracker, rate_functions,
+    NumberPlane, Arrow, Circle, Line, Dot, DashedLine, MathTex, VGroup,
+    Create, FadeIn, always_redraw, ValueTracker, rate_functions,
     RIGHT, UP, DOWN, LEFT,
 )
 

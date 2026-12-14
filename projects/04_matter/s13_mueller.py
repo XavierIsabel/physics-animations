@@ -24,7 +24,7 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     DEGREES, Dot3D, FadeIn, FadeOut, MathTex, TracedPath, ValueTracker,
-    rate_functions, DOWN, UP,
+    rate_functions, DOWN,
 )
 
 from shared.scenes import Base3DScene

@@ -22,7 +22,7 @@ import sys
 import numpy as np
 from manim import (
     DOWN, UP,
-    Arrow, Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
+    Arrow, Dot, FadeIn, FadeOut, Line, RoundedRectangle, VGroup,
 )
 
 from shared import theme

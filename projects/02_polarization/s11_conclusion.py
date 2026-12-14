@@ -20,10 +20,9 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Text, Tex, MathTex, VGroup, Circle, Ellipse, Rectangle, RoundedRectangle,
+    MathTex, VGroup, Circle, Ellipse, Rectangle, RoundedRectangle,
     Line, DashedLine, Arrow, Dot, ParametricFunction, FadeIn, FadeOut,
-    Write, Create,
-    Transform,
+    Write, Transform,
     always_redraw, ValueTracker, rate_functions,
     DEGREES, DOWN, RIGHT, UP, ORIGIN,
 )

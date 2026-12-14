@@ -34,7 +34,7 @@ import sys
 
 import numpy as np
 from manim import (
-    DOWN, LEFT, UP,
+    DOWN, UP,
     Dot, FadeIn, FadeOut, Line, VGroup, ValueTracker, always_redraw,
     rate_functions,
 )

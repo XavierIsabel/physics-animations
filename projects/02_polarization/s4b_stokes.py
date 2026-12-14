@@ -44,7 +44,7 @@ from manim import (
     NumberPlane, ParametricFunction, Rectangle, SurroundingRectangle,
     VGroup, ValueTracker,
     Write, always_redraw, rate_functions,
-    DEGREES, DOWN, LEFT, RIGHT, UP,
+    DOWN, LEFT, RIGHT, UP,
 )
 
 from shared.scenes import BaseScene

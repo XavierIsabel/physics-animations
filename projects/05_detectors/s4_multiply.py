@@ -26,7 +26,7 @@ import sys
 import numpy as np
 from manim import (
     DOWN, UP,
-    Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
+    Dot, FadeIn, FadeOut, Line, RoundedRectangle, VGroup,
     ValueTracker, always_redraw, rate_functions,
 )
 

@@ -28,8 +28,8 @@ import sys
 
 import numpy as np
 from manim import (
-    Angle, Circle, FadeIn, FadeOut, Line, Rectangle, VGroup, ValueTracker,
-    always_redraw, rate_functions, DOWN, LEFT, UP,
+    Angle, Circle, FadeIn, FadeOut, Line, ValueTracker,
+    always_redraw, rate_functions, DOWN, UP,
 )
 
 from shared.scenes import BaseScene

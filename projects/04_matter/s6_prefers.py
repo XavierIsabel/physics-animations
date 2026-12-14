@@ -30,7 +30,7 @@ import sys
 
 import numpy as np
 from manim import (
-    FadeIn, FadeOut, Rectangle, VGroup, ValueTracker, always_redraw,
+    FadeIn, FadeOut, Rectangle, ValueTracker, always_redraw,
     rate_functions, DOWN, LEFT, UP,
 )
 

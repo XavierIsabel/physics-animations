@@ -36,9 +36,9 @@ Render with (from the repo root):
 from __future__ import annotations
 
 from manim import (
-    NumberPlane, Arrow, Tex, MathTex, VGroup, SurroundingRectangle,
+    NumberPlane, Arrow, MathTex, VGroup, SurroundingRectangle,
     Create, FadeIn, FadeOut, Write, Indicate,
-    UP, DOWN, LEFT, RIGHT,
+    UP, DOWN, LEFT,
 )
 
 from shared.scenes import BaseScene
@@ -84,11 +84,9 @@ class S4Energy(BaseScene):
         l3 = MathTex(r"\big\langle |\mathbf{E}|^2 \big\rangle \;=\; I_x + I_y",
                      font_size=theme.MATH_SIZE, color=theme.FG)
 
-        block = VGroup(l1, l2, l3).arrange(
+        # Lay the three lines out as one left-aligned block.
+        VGroup(l1, l2, l3).arrange(
             DOWN, buff=0.6, aligned_edge=LEFT).set_x(1.7).set_y(0.35)
-        # Anchored to the whole block, whose centre is the screen centre, so
-        # the caption is genuinely centred rather than centred on whichever
-        # equation happens to be the widest.
         # Three bands: title + caption across the top, plane and maths side by
         # side through the middle, takeaway across the bottom. The captions are
         # subtitles spanning the frame, so they stay screen-centred even though
@@ -140,7 +138,7 @@ class S4Energy(BaseScene):
         m4 = MathTex(r"+\;2\cos\theta\sin\theta\,"
                      r"\mathrm{Re}\big\langle E_x E_y^{*}\big\rangle",
                      font_size=theme.MATH_SIZE, color=theme.FG)
-        mblock = VGroup(m1, m2, m3, m4).arrange(
+        VGroup(m1, m2, m3, m4).arrange(
             DOWN, buff=0.5, aligned_edge=LEFT).set_x(1.7).set_y(0.1)
         cap2 = self.caption(
             "Project onto û, which is exactly what a polarizer does"

@@ -23,8 +23,8 @@ from __future__ import annotations
 import numpy as np
 from manim import (
     Circle, DashedVMobject, Dot, DoubleArrow, FadeIn, FadeOut, Line,
-    ParametricFunction, Rectangle, VGroup, ValueTracker, always_redraw,
-    rate_functions, DOWN, LEFT, RIGHT, UP,
+    ParametricFunction, Rectangle, ValueTracker, always_redraw,
+    rate_functions, DOWN, LEFT, UP,
 )
 
 from shared.scenes import BaseScene

@@ -25,10 +25,10 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Create, FadeIn, FadeOut, Text, Tex, MathTex, Transform, VGroup,
+    Create, FadeIn, FadeOut, MathTex, Transform, VGroup,
     Rectangle, ParametricFunction, Dot, DoubleArrow, Line,
     always_redraw, ValueTracker, rate_functions,
-    UP, DOWN, LEFT, RIGHT,
+    UP, DOWN, RIGHT,
 )
 
 from shared.scenes import BaseScene
@@ -45,9 +45,9 @@ def fringe_strip(center, visibility, color, width=3.0, height=0.75, k=7.0, n=44)
     v = float(np.clip(visibility, 0.0, 1.0))
     for i in range(n):
         x = -width / 2 + (i + 0.5) * dx
-        I = 0.5 * (1 + v * np.cos(k * x))
+        brightness = 0.5 * (1 + v * np.cos(k * x))
         bars.add(Rectangle(width=dx * 1.05, height=height, stroke_width=0,
-                           fill_color=color, fill_opacity=I)
+                           fill_color=color, fill_opacity=brightness)
                  .move_to(center + RIGHT * x))
     return bars
 

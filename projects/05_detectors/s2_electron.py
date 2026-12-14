@@ -25,11 +25,9 @@ from __future__ import annotations
 import pathlib
 import sys
 
-import numpy as np
 from manim import (
     DOWN, UP,
-    Arrow, Dot, FadeIn, FadeOut, Line, Polygon, Rectangle, VGroup,
-    ValueTracker, always_redraw, rate_functions,
+    Arrow, Dot, FadeIn, FadeOut, Line, Polygon, Rectangle, ValueTracker, always_redraw, rate_functions,
 )
 
 from shared import theme

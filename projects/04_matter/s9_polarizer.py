@@ -25,8 +25,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Dot, DoubleArrow, FadeIn, FadeOut, Line, Rectangle, VGroup, ValueTracker,
-    always_redraw, rate_functions, DOWN, LEFT, RIGHT, UP,
+    Dot, DoubleArrow, FadeIn, FadeOut, Line, VGroup, ValueTracker,
+    always_redraw, rate_functions, DOWN, UP,
 )
 
 from shared.scenes import BaseScene

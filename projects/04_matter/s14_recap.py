@@ -17,9 +17,9 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Arc, Circle, DashedVMobject, Dot, DoubleArrow, Ellipse, FadeIn, FadeOut,
+    Arc, DashedVMobject, Dot, DoubleArrow, Ellipse, FadeIn, FadeOut,
     Line, ParametricFunction, Rectangle, Transform, VGroup, ValueTracker,
-    Write, always_redraw, rate_functions, DOWN, ORIGIN, RIGHT, UP,
+    always_redraw, rate_functions, DOWN, ORIGIN,
 )
 
 from shared.scenes import BaseScene, MontagePacing

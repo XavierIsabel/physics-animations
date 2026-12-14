@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    NumberPlane, Dot, Arrow, ParametricFunction, Text, DOWN, Create, FadeIn,
+    NumberPlane, Dot, Arrow, ParametricFunction, Create, FadeIn,
     ValueTracker, always_redraw, rate_functions,
 )
 

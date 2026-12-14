@@ -27,8 +27,7 @@ import sys
 import numpy as np
 from manim import (
     DOWN, UP,
-    DashedLine, Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle,
-    VGroup, rate_functions,
+    DashedLine, Dot, FadeIn, FadeOut, Line, Rectangle, VGroup,
 )
 
 from shared import theme
@@ -36,7 +35,6 @@ from shared.detect import cascade, excess_noise_factor
 from shared.scenes import BaseScene
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import _parts as P                                                # noqa: E402
 
 DELTA, STAGES = 4, 10
 MEAN = float(DELTA ** STAGES)

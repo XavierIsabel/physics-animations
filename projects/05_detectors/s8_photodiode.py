@@ -24,9 +24,8 @@ from __future__ import annotations
 import pathlib
 import sys
 
-import numpy as np
 from manim import (
-    DOWN, RIGHT, UP,
+    DOWN, UP,
     Arrow, Dot, FadeIn, FadeOut, Line, Rectangle, RoundedRectangle, VGroup,
     rate_functions,
 )

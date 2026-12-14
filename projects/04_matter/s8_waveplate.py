@@ -27,8 +27,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Axes, Circle, DashedVMobject, Dot, FadeIn, FadeOut, Line, ParametricFunction,
-    VGroup, ValueTracker, always_redraw, rate_functions, DOWN, LEFT, RIGHT, UP,
+    Axes, Circle, DashedVMobject, Dot, FadeIn, FadeOut, ParametricFunction,
+    ValueTracker, always_redraw, rate_functions, DOWN, UP,
 )
 
 from shared.scenes import BaseScene

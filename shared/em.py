@@ -172,6 +172,9 @@ class TwoBeamInterference(VGroup):
     rather than merely fading, which is real and worth drawing.
     """
 
+    FRINGE_K = 6.0        # fringe spatial frequency, radians per unit
+    STRIP_HEIGHT = 1.2
+
     def __init__(self, angle1=0.0, angle2=0.0, x_range=(-3, 3), n=200, **kw):
         super().__init__(**kw)
         self.x_range = x_range
@@ -192,10 +195,10 @@ class TwoBeamInterference(VGroup):
         g = VGroup()
         xs = np.linspace(self.x_range[0], self.x_range[1], self.n)
         for x in xs:
-            I = 0.5 * (1 + self.visibility * np.cos(6 * x))
+            brightness = 0.5 * (1 + self.visibility * np.cos(self.FRINGE_K * x))
             bar = Rectangle(width=(self.x_range[1] - self.x_range[0]) / self.n,
-                            height=1.2, stroke_width=0,
-                            fill_color=theme.ACCENT_1, fill_opacity=I)
+                            height=self.STRIP_HEIGHT, stroke_width=0,
+                            fill_color=theme.ACCENT_1, fill_opacity=brightness)
             bar.move_to(np.array([x, 0, 0]))
             g.add(bar)
         return g

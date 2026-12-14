@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    Create, FadeIn, FadeOut, Text, Dot3D, TracedPath, ValueTracker,
-    DEGREES, UP, DOWN,
+    Create, FadeIn, FadeOut, Dot3D, TracedPath, ValueTracker,
+    DEGREES,
 )
 
 from shared.scenes import Base3DScene
@@ -49,7 +49,7 @@ class S8Poincare(Base3DScene):
             lbl = self.annotation(name, color=col).move_to(pos)
             self.add_fixed_orientation_mobjects(lbl)
             labels.append(lbl)
-        self.play(*[FadeIn(l) for l in labels], run_time=0.81)
+        self.play(*[FadeIn(lbl) for lbl in labels], run_time=0.81)
 
         # Each state carries an explicit 3D label offset. add_state()'s default
         # nudges every label the same way, which stacks them where states sit

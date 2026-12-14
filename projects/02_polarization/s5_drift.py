@@ -41,9 +41,9 @@ from __future__ import annotations
 
 import numpy as np
 from manim import (
-    ParametricFunction, VMobject, VGroup, Rectangle, Line, Dot, Tex, MathTex,
-    DecimalNumber, FadeIn, FadeOut, Create, always_redraw, ValueTracker,
-    rate_functions, UP, DOWN, LEFT, RIGHT,
+    VMobject, VGroup, Rectangle, Line, Dot, MathTex,
+    DecimalNumber, FadeIn, Create, always_redraw, ValueTracker,
+    rate_functions, LEFT, RIGHT,
 )
 
 from shared.scenes import BaseScene

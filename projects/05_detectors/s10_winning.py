@@ -29,7 +29,7 @@ import sys
 import numpy as np
 from manim import (
     DOWN, UP,
-    DashedLine, Dot, FadeIn, FadeOut, Line, Polygon, VGroup,
+    DashedLine, Dot, FadeIn, FadeOut, Line, VGroup,
 )
 
 from shared import theme
