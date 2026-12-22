@@ -1,8 +1,8 @@
-# Reading Matter with Light
+# What can light tell you about matter?
 
 ![A light wave builds up from single quanta, then splits into its electric and magnetic fields](docs/media/light-wave.gif)
 
-Animated explainers about light, and what it can tell you about matter.
+Reading Matter with Light is a series of animated explainers about light and what it reveals about matter.
 Each episode starts from a physical question and builds the answer one step at a time.
 Polarization, how matter changes it, and how a detector turns light into a number.
 
